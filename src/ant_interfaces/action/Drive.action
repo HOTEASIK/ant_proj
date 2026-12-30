@@ -1,0 +1,10 @@
+# [제안] 임무 노드 → drive.py
+geometry_msgs/PoseStamped goal
+string[] group
+---
+bool success
+string reason
+uint8 blocked_count
+---
+string drive_state
+float32 distance_remaining

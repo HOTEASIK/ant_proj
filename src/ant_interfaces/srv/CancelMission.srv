@@ -1,0 +1,6 @@
+string mission_id
+string requester_id
+---
+bool accepted
+string reason
+string stage

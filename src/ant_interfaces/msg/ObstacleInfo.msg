@@ -1,0 +1,12 @@
+uint8 NONE=0
+uint8 PASSABLE=1
+uint8 MOVING=2
+uint8 BLOCKED=3
+uint8 FORWARD=0
+uint8 RETURN=1
+std_msgs/Header header
+uint8 kind
+uint8 direction
+geometry_msgs/Point position
+float32 gap_width
+float32 blocked_s

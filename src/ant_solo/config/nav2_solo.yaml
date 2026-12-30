@@ -1,0 +1,87 @@
+# 단독 주행이 쓰는 Nav2 노드의 값. 기본 Nav2의 bt_navigator, controller_server는 쓰지 않는다 (drive.py, tracker가 대신함).
+# 값의 기준: docs/기준/변수정의.md. 장애물은 깊이 카메라(obstacle_cloud)로만 본다.
+velocity_smoother:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    smoothing_frequency: 20.0
+    scale_velocities: false
+    feedback: "OPEN_LOOP"
+    max_velocity: [0.30, 0.0, 1.0]
+    min_velocity: [0.0, 0.0, -1.0]          # 후진하지 않는다
+    max_accel: [0.5, 0.0, 1.5]
+    max_decel: [-0.5, 0.0, -1.5]
+    odom_topic: "odom"
+    odom_duration: 0.1
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 0.5
+
+collision_monitor:
+  ros__parameters:
+    enable_stamped_cmd_vel: true
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    cmd_vel_in_topic: "cmd_vel_smoothed"
+    cmd_vel_out_topic: "cmd_vel_checked"    # 정지 잠금 노드를 반드시 거친다
+    state_topic: "collision_monitor_state"
+    transform_tolerance: 0.5
+    source_timeout: 1.0                     # depth_timeout_s
+    base_shift_correction: true
+    stop_pub_timeout: 2.0
+    polygons: ["Approach"]
+    Approach:
+      type: "circle"
+      radius: 0.189
+      action_type: "approach"
+      time_before_collision: 2.7            # 후보
+      simulation_time_step: 0.1
+      min_points: 6
+      visualize: false
+      enabled: true
+    observation_sources: ["cloud"]
+    cloud:
+      type: "pointcloud"
+      topic: "obstacle_cloud"
+      min_height: 0.05
+      max_height: 0.60
+      enabled: true
+
+planner_server:                             # 예상 시간 계산에만 쓴다 (compute_path_to_pose)
+  ros__parameters:
+    planner_plugins: ["GridBased"]
+    GridBased:
+      plugin: "nav2_navfn_planner::NavfnPlanner"
+      tolerance: 0.5
+      use_astar: false
+      allow_unknown: true
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_link
+      robot_radius: 0.189
+      resolution: 0.06
+      track_unknown_space: true
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: true
+      obstacle_layer:
+        plugin: "nav2_costmap_2d::ObstacleLayer"
+        observation_sources: cloud
+        cloud:
+          topic: obstacle_cloud
+          data_type: "PointCloud2"
+          min_obstacle_height: 0.05
+          max_obstacle_height: 0.60
+          obstacle_max_range: 2.5
+          raytrace_max_range: 2.5
+          marking: true
+          clearing: true
+      inflation_layer:
+        plugin: "nav2_costmap_2d::InflationLayer"
+        cost_scaling_factor: 4.0            # 현재 값. 후보는 1.00 m / 2.0
+        inflation_radius: 0.45
+      always_send_full_costmap: true

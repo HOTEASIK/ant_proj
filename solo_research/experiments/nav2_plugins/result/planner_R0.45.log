@@ -1,0 +1,173 @@
+[WARN] [1798625483.286019385] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798625483.286031394] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [1798625483.296295023] [map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798625483.296362866] [map_server]: Creating
+[INFO] [1798625483.497590709] [map_server]: Configuring
+[INFO] [1798625483.497674696] [map_io]: Loading yaml file: /home/mu-04/claude/arena_world/maps/mdf_arena/map.yaml
+[INFO] [1798625483.497973376] [map_io]: resolution: 0.05
+[INFO] [1798625483.497983019] [map_io]: origin[0]: -3.5
+[INFO] [1798625483.497986711] [map_io]: origin[1]: -3.5
+[INFO] [1798625483.497991482] [map_io]: origin[2]: 0
+[INFO] [1798625483.497995673] [map_io]: free_thresh: 0.196
+[INFO] [1798625483.497999291] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625483.498047925] [map_io]: mode: trinary
+[INFO] [1798625483.498053015] [map_io]: negate: 0
+[INFO] [1798625483.500835727] [map_io]: Loading image_file: /home/mu-04/claude/arena_world/maps/mdf_arena/map.pgm
+[INFO] [1798625483.502992010] [map_io]: Read map /home/mu-04/claude/arena_world/maps/mdf_arena/map.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625484.368690661] [map_server]: Activating
+[INFO] [1798625484.368931842] [map_server]: Creating bond (map_server) to lifecycle manager.
+[INFO] [1798625484.552710463] [map_server]: Handling LoadMap request
+[INFO] [1798625484.552762187] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m0.yaml
+[INFO] [1798625484.552913088] [map_io]: resolution: 0.05
+[INFO] [1798625484.552920143] [map_io]: origin[0]: -3.5
+[INFO] [1798625484.552923590] [map_io]: origin[1]: -3.5
+[INFO] [1798625484.552927531] [map_io]: origin[2]: 0
+[INFO] [1798625484.552931447] [map_io]: free_thresh: 0.196
+[INFO] [1798625484.552934935] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625484.552938174] [map_io]: mode: trinary
+[INFO] [1798625484.552941564] [map_io]: negate: 0
+[INFO] [1798625484.552953196] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m0.pgm
+[INFO] [1798625484.554163617] [map_io]: Read map /tmp/navstudy_4anbgzx9/m0.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625488.856275381] [map_server]: Handling LoadMap request
+[INFO] [1798625488.856392304] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m0.yaml
+[INFO] [1798625488.856734301] [map_io]: resolution: 0.05
+[INFO] [1798625488.856758408] [map_io]: origin[0]: -3.5
+[INFO] [1798625488.856770875] [map_io]: origin[1]: -3.5
+[INFO] [1798625488.856782561] [map_io]: origin[2]: 0
+[INFO] [1798625488.856794905] [map_io]: free_thresh: 0.196
+[INFO] [1798625488.856806307] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625488.856816834] [map_io]: mode: trinary
+[INFO] [1798625488.856828037] [map_io]: negate: 0
+[INFO] [1798625488.856855259] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m0.pgm
+[INFO] [1798625488.859199158] [map_io]: Read map /tmp/navstudy_4anbgzx9/m0.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625493.906258917] [map_server]: Handling LoadMap request
+[INFO] [1798625493.906335426] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m2.yaml
+[INFO] [1798625493.906466160] [map_io]: resolution: 0.05
+[INFO] [1798625493.906473160] [map_io]: origin[0]: -3.5
+[INFO] [1798625493.906476792] [map_io]: origin[1]: -3.5
+[INFO] [1798625493.906480422] [map_io]: origin[2]: 0
+[INFO] [1798625493.906484174] [map_io]: free_thresh: 0.196
+[INFO] [1798625493.906487317] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625493.906490237] [map_io]: mode: trinary
+[INFO] [1798625493.906493482] [map_io]: negate: 0
+[INFO] [1798625493.906504144] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m2.pgm
+[INFO] [1798625493.906956194] [map_io]: Read map /tmp/navstudy_4anbgzx9/m2.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625496.814549065] [map_server]: Handling LoadMap request
+[INFO] [1798625496.814614122] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m4.yaml
+[INFO] [1798625496.814742815] [map_io]: resolution: 0.05
+[INFO] [1798625496.814749244] [map_io]: origin[0]: -3.5
+[INFO] [1798625496.814752615] [map_io]: origin[1]: -3.5
+[INFO] [1798625496.814756181] [map_io]: origin[2]: 0
+[INFO] [1798625496.814759682] [map_io]: free_thresh: 0.196
+[INFO] [1798625496.814762812] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625496.814765551] [map_io]: mode: trinary
+[INFO] [1798625496.814768814] [map_io]: negate: 0
+[INFO] [1798625496.814778434] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m4.pgm
+[INFO] [1798625496.815226487] [map_io]: Read map /tmp/navstudy_4anbgzx9/m4.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625500.365249927] [map_server]: Handling LoadMap request
+[INFO] [1798625500.365351264] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m6.yaml
+[INFO] [1798625500.365572004] [map_io]: resolution: 0.05
+[INFO] [1798625500.365585868] [map_io]: origin[0]: -3.5
+[INFO] [1798625500.365593592] [map_io]: origin[1]: -3.5
+[INFO] [1798625500.365600912] [map_io]: origin[2]: 0
+[INFO] [1798625500.365608279] [map_io]: free_thresh: 0.196
+[INFO] [1798625500.365615466] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625500.365621384] [map_io]: mode: trinary
+[INFO] [1798625500.365627846] [map_io]: negate: 0
+[INFO] [1798625500.365648448] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m6.pgm
+[INFO] [1798625500.366460797] [map_io]: Read map /tmp/navstudy_4anbgzx9/m6.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625503.073479267] [map_server]: Handling LoadMap request
+[INFO] [1798625503.073599753] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m8.yaml
+[INFO] [1798625503.073907273] [map_io]: resolution: 0.05
+[INFO] [1798625503.073928659] [map_io]: origin[0]: -3.5
+[INFO] [1798625503.073940444] [map_io]: origin[1]: -3.5
+[INFO] [1798625503.073951840] [map_io]: origin[2]: 0
+[INFO] [1798625503.073963878] [map_io]: free_thresh: 0.196
+[INFO] [1798625503.073975095] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625503.073984828] [map_io]: mode: trinary
+[INFO] [1798625503.073994907] [map_io]: negate: 0
+[INFO] [1798625503.074022362] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m8.pgm
+[INFO] [1798625503.075369643] [map_io]: Read map /tmp/navstudy_4anbgzx9/m8.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625505.724600635] [map_server]: Handling LoadMap request
+[INFO] [1798625505.724662390] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m10.yaml
+[INFO] [1798625505.724765791] [map_io]: resolution: 0.05
+[INFO] [1798625505.724770320] [map_io]: origin[0]: -3.5
+[INFO] [1798625505.724771920] [map_io]: origin[1]: -3.5
+[INFO] [1798625505.724773686] [map_io]: origin[2]: 0
+[INFO] [1798625505.724775476] [map_io]: free_thresh: 0.196
+[INFO] [1798625505.724776946] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625505.724778543] [map_io]: mode: trinary
+[INFO] [1798625505.724780533] [map_io]: negate: 0
+[INFO] [1798625505.724788171] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m10.pgm
+[INFO] [1798625505.725096820] [map_io]: Read map /tmp/navstudy_4anbgzx9/m10.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625508.379583614] [map_server]: Handling LoadMap request
+[INFO] [1798625508.379652291] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m12.yaml
+[INFO] [1798625508.379817920] [map_io]: resolution: 0.05
+[INFO] [1798625508.379825557] [map_io]: origin[0]: -3.5
+[INFO] [1798625508.379829187] [map_io]: origin[1]: -3.5
+[INFO] [1798625508.379833011] [map_io]: origin[2]: 0
+[INFO] [1798625508.379836877] [map_io]: free_thresh: 0.196
+[INFO] [1798625508.379840319] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625508.379843558] [map_io]: mode: trinary
+[INFO] [1798625508.379847328] [map_io]: negate: 0
+[INFO] [1798625508.379862585] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m12.pgm
+[INFO] [1798625508.380492318] [map_io]: Read map /tmp/navstudy_4anbgzx9/m12.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625511.033951785] [map_server]: Handling LoadMap request
+[INFO] [1798625511.034034540] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m14.yaml
+[INFO] [1798625511.034239290] [map_io]: resolution: 0.05
+[INFO] [1798625511.034250316] [map_io]: origin[0]: -3.5
+[INFO] [1798625511.034254648] [map_io]: origin[1]: -3.5
+[INFO] [1798625511.034258926] [map_io]: origin[2]: 0
+[INFO] [1798625511.034263345] [map_io]: free_thresh: 0.196
+[INFO] [1798625511.034267461] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625511.034271171] [map_io]: mode: trinary
+[INFO] [1798625511.034275450] [map_io]: negate: 0
+[INFO] [1798625511.034291998] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m14.pgm
+[INFO] [1798625511.035012044] [map_io]: Read map /tmp/navstudy_4anbgzx9/m14.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625513.819437928] [map_server]: Handling LoadMap request
+[INFO] [1798625513.819501676] [map_io]: Loading yaml file: /tmp/navstudy_4anbgzx9/m16.yaml
+[INFO] [1798625513.819616845] [map_io]: resolution: 0.05
+[INFO] [1798625513.819623533] [map_io]: origin[0]: -3.5
+[INFO] [1798625513.819626564] [map_io]: origin[1]: -3.5
+[INFO] [1798625513.819629848] [map_io]: origin[2]: 0
+[INFO] [1798625513.819633030] [map_io]: free_thresh: 0.196
+[INFO] [1798625513.819635915] [map_io]: occupied_thresh: 0.65
+[INFO] [1798625513.819640200] [map_io]: mode: trinary
+[INFO] [1798625513.819643169] [map_io]: negate: 0
+[INFO] [1798625513.819653504] [map_io]: Loading image_file: /tmp/navstudy_4anbgzx9/m16.pgm
+[INFO] [1798625513.820033184] [map_io]: Read map /tmp/navstudy_4anbgzx9/m16.pgm: 182 X 280 map @ 0.05 m/cell
+[INFO] [1798625516.640989415] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798625516.641152366] [map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1798625516.641224738] [map_server]: Deactivating
+[INFO] [1798625516.641259889] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1798625516.651654349] [map_server]: Cleaning up
+[INFO] [1798625516.651751244] [map_server]: Destroying bond (map_server) to lifecycle manager.
+[INFO] [1798625516.653544798] [map_server]: Destroying
+[1798625516.640900717] [global_costmap.global_costmap]: Deactivating
+[INFO] [1798625516.664001007] [lifecycle_manager]: Destroying lifecycle_manager
+[INFO] [1798625517.476610505] [planner_server]: Deactivating plugin SmacLattice of type SmacPlannerLattice
+[INFO] [1798625517.476731808] [planner_server]: Deactivating plugin ThetaStar of type nav2_theta_star_planner
+[INFO] [1798625517.476762290] [planner_server]: Deactivating plugin Smac2D of type SmacPlanner2D
+[INFO] [1798625517.476790448] [planner_server]: Deactivating plugin NavFnAstar of type NavfnPlanner
+[INFO] [1798625517.476817309] [planner_server]: Deactivating plugin SmacHybrid of type SmacPlannerHybrid
+[INFO] [1798625517.476844760] [planner_server]: Deactivating plugin NavFnDijkstra of type NavfnPlanner
+[INFO] [1798625517.476878497] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798625517.487148145] [planner_server]: Cleaning up
+[INFO] [1798625517.492534418] [global_costmap.global_costmap]: Cleaning up
+[INFO] [1798625517.493794791] [planner_server]: Cleaning up plugin SmacLattice of type SmacPlannerLattice
+[INFO] [1798625517.493895418] [planner_server]: CleaningUp plugin ThetaStar of type nav2_theta_star_planner
+[INFO] [1798625517.494003927] [planner_server]: Cleaning up plugin Smac2D of type SmacPlanner2D
+[INFO] [1798625517.494201232] [planner_server]: Cleaning up plugin NavFnAstar of type NavfnPlanner
+[INFO] [1798625517.494276809] [planner_server]: Cleaning up plugin SmacHybrid of type SmacPlannerHybrid
+[INFO] [1798625517.494529447] [planner_server]: Cleaning up plugin NavFnDijkstra of type NavfnPlanner
+[INFO] [1798625517.494584495] [planner_server]: Destroying plugin SmacLattice of type SmacPlannerLattice
+[INFO] [1798625517.494607492] [planner_server]: Destroying plugin Smac2D of type SmacPlanner2D
+[INFO] [1798625517.494617403] [planner_server]: Destroying plugin NavFnAstar of type NavfnPlanner
+[INFO] [1798625517.494627776] [planner_server]: Destroying plugin SmacHybrid of type SmacPlannerHybrid
+[INFO] [1798625517.494647582] [planner_server]: Destroying plugin NavFnDijkstra of type NavfnPlanner
+[INFO] [1798625517.500689511] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[INFO] [1798625517.504369340] [global_costmap.global_costmap]: Destroying
+[INFO] [1798625517.505544188] [planner_server]: Destroying

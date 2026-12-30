@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>로봇 호출</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/base.css">
+<style>
+body{max-width:480px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}main{flex:1;padding:22px 20px 28px}
+section+section{margin-top:28px}h2{margin-bottom:8px}
+.item{display:grid;grid-template-columns:1fr 56px 40px 56px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.item small{display:block;color:var(--soft);font-size:15px}.item button{padding:0;font-size:26px;background:var(--floor)}.item output{text-align:center;font-weight:800;font-size:22px}
+.zones{display:grid;gap:8px}.zones button{background:#fff;border:2px solid var(--line);text-align:left}.zones button[aria-pressed=true]{border-color:var(--ink);background:var(--lane)}
+.weight{display:flex;justify-content:space-between;font-weight:700;margin-top:14px}.bar{height:14px;background:var(--floor);margin:6px 0 20px}.bar i{display:block;height:100%;background:var(--ink);transition:width .2s}.bar.over i{background:var(--stop)}
+.wide{width:100%;min-height:68px;font-size:22px}
+.lane{list-style:none;padding:0;margin:26px 0;position:relative}.lane li{position:relative;padding:0 0 26px 58px;color:var(--soft);font-weight:600}.lane li:last-child{padding-bottom:0}
+.lane li:before{content:"";position:absolute;left:14px;top:4px;bottom:-4px;width:14px;background:var(--floor)}.lane li:last-child:before{bottom:auto;height:22px}
+.lane li.done:before{background:var(--lane)}.lane li.done{color:var(--ink)}
+.lane li.now{color:var(--ink);font-weight:800;font-size:21px}.lane li.now:after{content:"";position:absolute;left:3px;top:0;width:36px;height:36px;border-radius:50%;background:var(--ink);border:9px solid var(--lane)}
+.eta{font-size:22px;font-weight:700;margin-top:6px}.stack{display:grid;gap:12px}.tip{color:var(--soft);font-size:17px}
+#stopbar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:12px 20px}
+.count{background:var(--lane);padding:20px;margin:20px 0}.count b{font-size:56px;line-height:1;display:block;font-variant-numeric:tabular-nums}
+</style>
+<div id="offline" class="note" role="status" hidden></div>
+<main><p id="note" class="note" role="alert" hidden style="margin-bottom:18px"></p>
+<form id="login"><h1>로봇 호출</h1><label for="acc">작업자 번호</label><input id="acc" inputmode="numeric" autocomplete="username" required><label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required><button class="go wide" style="margin-top:22px">로그인</button></form>
+<div id="consent" hidden><h1>위치정보 이용 동의</h1><p style="margin:14px 0 22px">로봇이 찾아가려면 지금 있는 작업 구역이 필요합니다. 구역은 호출할 때만 저장하고, 이름과 얼굴은 저장하지 않습니다.</p><button class="go wide">동의하고 계속</button></div>
+<div id="order" hidden><h1>무엇을 가져올까요?</h1><section><div id="items"></div><div class="weight"><span>적재함 포함 무게</span><span id="kg"></span></div><div class="bar"><i></i></div></section>
+<section><h2>지금 있는 구역</h2><div id="zones" class="zones"></div></section><section><button id="call" class="go wide">로봇 호출</button></section></div>
+<div id="trip" hidden><h1 id="head" aria-live="polite"></h1><p class="eta" id="eta"></p><div class="count" id="count" hidden><b></b><span>뒤에 로봇이 출발합니다</span></div><ol class="lane" id="lane"></ol><div class="stack" id="acts"></div></div></main>
+<div id="stopbar" hidden><button class="stop wide" id="stop">로봇 정지</button></div>
+<script src="/static/base.js"></script><script>
+let cat,qty={},zone=null,cur=null,seen=null,rid=null
+const STEP=[['TO_LOAD','적재 위치로 이동'],['LOADING','물건 싣기'],['TO_WORKER','작업 구역으로 이동'],['APPROACH','호출한 사람 확인'],['HANDOVER','물건 내리기']]
+const kg=()=>cat.box_kg+cat.items.reduce((a,i)=>a+(qty[i.item_id]||0)*i.weight_kg,0)
+function draw(){const w=kg(),over=w>cat.limit_kg+1e-9,n=Object.values(qty).some(x=>x)
+  $('#kg').textContent=`${w.toFixed(2)} / ${cat.limit_kg} kg`;$('.bar').classList.toggle('over',over);$('.bar i').style.width=Math.min(100,w/cat.limit_kg*100)+'%'
+  $('#call').disabled=over||!n||!zone;$('#call').textContent=over?'5 kg을 넘습니다':!n?'제품을 고르세요':!zone?'구역을 고르세요':'로봇 호출'}
+async function start(){
+  if(!sessionStorage.getItem('consent'+KEY)){$('#consent').hidden=false;$('#consent button').onclick=e=>act(e.target,async()=>{await api('POST','/api/consent');sessionStorage.setItem('consent'+KEY,1);$('#consent').hidden=true;start()});return}
+  cat=await api('GET','/api/catalog');$('#stopbar').hidden=false
+  $('#items').replaceChildren(...cat.items.map(i=>{const o=el('output',{textContent:0}),set=d=>{qty[i.item_id]=Math.max(0,Math.min(99,(qty[i.item_id]||0)+d));o.textContent=qty[i.item_id];rid=null;draw()}
+    return el('div',{className:'item'},el('span',{},i.name,el('small',{textContent:`1개 ${i.weight_kg} kg`})),el('button',{textContent:'−',ariaLabel:i.name+' 줄이기',onclick:()=>set(-1)}),o,el('button',{textContent:'+',ariaLabel:i.name+' 늘리기',onclick:()=>set(1)}))}))
+  $('#zones').replaceChildren(...cat.zones.map(z=>{const b=el('button',{textContent:`${z.zone_id}  ${z.name}`,onclick:()=>{zone=z.zone_id;rid=null;document.querySelectorAll('#zones button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()}});b.setAttribute('aria-pressed',false);return b}))
+  draw();live(show)}
+$('#call').onclick=e=>act(e.target,async()=>{rid=rid||crypto.randomUUID();await api('POST','/api/missions',{request_id:rid,zone_id:zone,items:Object.entries(qty).filter(x=>x[1]).map(([item_id,quantity])=>({item_id,quantity}))});rid=null}).then(()=>cat&&draw())
+$('#stop').onclick=e=>act(e.target,()=>api('POST','/api/robots/sim1/stop'))
+const cancel=()=>el('button',{className:'plain',textContent:'호출 취소',onclick:e=>{if(confirm(cur.phase=='QUEUED'||cur.phase=='TO_LOAD'||cur.phase=='LOADING'?'호출을 취소할까요?':'호출을 취소할까요? 로봇이 물건을 다시 가져갑니다.'))act(e.target,()=>api('POST',`/api/missions/${cur.mission_id}/cancel`))}})
+let shown=''
+function show(v){const m=v.mission;cur=m
+  $('#offline').hidden=v.online&&!v.locked;$('#offline').textContent=!v.online?'로봇과 연결이 끊겼습니다. 아래 내용은 마지막으로 받은 상태입니다.':'로봇이 멈춰 있습니다. 관제에서 승인하면 다시 움직입니다.'
+  const trip=m&&seen!==m.mission_id;$('#order').hidden=!!trip;$('#trip').hidden=!trip;if(!trip)return
+  const pend=m.reason=='UNLOAD_PENDING'&&!m.result,at=STEP.findIndex(s=>s[0]==m.phase)
+  $('#head').textContent=m.result=='SUCCESS'?'전달이 끝났습니다':m.result=='CANCELED'?'호출을 취소했습니다':m.result?'전달하지 못했습니다. 관제에 문의하세요':v.locked&&m.phase!='QUEUED'?'로봇이 멈춰 있습니다':m.phase=='QUEUED'?'앞 사람의 일이 끝나면 출발합니다':m.phase=='HANDOVER'?'로봇이 도착했습니다':m.phase=='APPROACH'?'호출한 사람을 확인하고 있습니다':`로봇이 ${m.zone_id} 구역으로 오고 있습니다`
+  $('#eta').textContent=!m.result&&!pend&&m.eta_s>=0&&!v.locked?`약 ${dur(m.eta_s)} 뒤 도착`:m.items||''
+  $('#count').hidden=!pend;if(pend)$('#count b').textContent=Math.ceil(m.eta_s)+'초'
+  $('#lane').replaceChildren(...STEP.map(([k,t],i)=>el('li',{textContent:t,className:m.result=='SUCCESS'||i<at?'done':i==at&&!m.result?'now':''})));$('#lane').hidden=!!m.result&&m.result!='SUCCESS'
+  const key=[m.mission_id,m.phase,m.result,pend,v.locked].join();if(key==shown)return;shown=key
+  const a=[];if(m.result)a.push(el('button',{className:'go wide',textContent:'새로 호출하기',onclick:()=>{seen=m.mission_id;say();show(v)}}))
+  else{if(m.phase=='HANDOVER'&&!v.locked){
+    if(pend)a.push(el('button',{className:'plain wide',textContent:'아직 내리는 중',onclick:e=>act(e.target,()=>api('POST',`/api/missions/${m.mission_id}/hold`))}))
+    else a.push(el('p',{className:'tip',textContent:'물건을 모두 내린 뒤 앞 범퍼를 발로 짧게 두 번 밀거나 아래 버튼을 누르세요.'}),el('button',{className:'ok wide',textContent:'물건을 모두 내렸습니다',onclick:e=>act(e.target,()=>api('POST',`/api/missions/${m.mission_id}/receipt`))}))}
+    if(!pend)a.push(cancel())}
+  $('#acts').replaceChildren(...a)}
+setInterval(()=>{if(lastMsg&&Date.now()-lastMsg>3000){$('#offline').hidden=false;$('#offline').textContent=`서버와 연결이 끊겼습니다 (${Math.round((Date.now()-lastMsg)/1000)}초 전 상태). 지금은 로봇 정지 버튼도 전달되지 않습니다.`}},1000)
+loginForm('WORKER',start)
+</script></html>

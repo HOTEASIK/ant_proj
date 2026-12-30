@@ -1,0 +1,6 @@
+string mission_id
+string requester_id
+string zone_id
+---
+bool accepted
+string reason

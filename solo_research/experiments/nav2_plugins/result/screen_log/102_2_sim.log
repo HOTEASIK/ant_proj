@@ -1,0 +1,1273 @@
+[WARN] [1798627936.115679375] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627936.115706620] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [launch]: All log files can be found below /home/mu-04/.ros/log/2026-12-30-19-52-16-209557-mu-04-176563
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [176579]
+[INFO] [parameter_bridge-2]: process started with pid [176580]
+[INFO] [robot4-3]: process started with pid [176582]
+[parameter_bridge-2] [WARN] [1798627936.479559790] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[parameter_bridge-2] [WARN] [1798627936.479572578] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[parameter_bridge-2] [INFO] [1798627936.488574749] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[robot4-3] [INFO] [launch]: All log files can be found below /home/mu-04/.ros/log/2026-12-30-19-52-16-628503-mu-04-176582
+[robot4-3] [INFO] [launch]: Default logging verbosity is set to INFO
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/tmp/arena_world_am1eb0wj/world.sdf[0m[1;32m].[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/world[@name="mdf_arena"]/model[@name="robot3_parked"]/joint[@name="wheel_drop_left_joint"]/physics/ode/provide_feedback:/tmp/arena_world_am1eb0wj/world.sdf:L1723]: XML Element[provide_feedback], child of element[ode], not defined in SDF. Copying[provide_feedback] as children of [ode].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/world[@name="mdf_arena"]/model[@name="robot3_parked"]/joint[@name="wheel_drop_right_joint"]/physics/ode/provide_feedback:/tmp/arena_world_am1eb0wj/world.sdf:L1843]: XML Element[provide_feedback], child of element[ode], not defined in SDF. Copying[provide_feedback] as children of [ode].
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:697] [0m[1;36mConfiguring Sensors system[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:557] [0m[1;36mSensorsPrivate::Run[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Sensors[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:532] [0m[1;36mSensorsPrivate::RenderThread started[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:337] [0m[1;36mWaiting for init[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Imu[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Physics.cc:1004] [0m[1;36mLoaded [[0m[1;36mgz::physics::dartsim::Plugin[0m[1;36m] from library [[0m[1;36m/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins/libgz-physics-dartsim-plugin.so[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Physics[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/mdf_arena/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/mdf_arena/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/mdf_arena/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/mdf_arena/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/mdf_arena/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/mdf_arena/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/mdf_arena/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/mdf_arena/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/mdf_arena/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/mdf_arena/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/mdf_arena/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/mdf_arena/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/mdf_arena/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[robot4-3] [INFO] [robot_state_publisher-1]: process started with pid [176612]
+[robot4-3] [INFO] [joint_state_publisher-2]: process started with pid [176613]
+[robot4-3] [INFO] [robot_state_publisher-3]: process started with pid [176614]
+[robot4-3] [INFO] [static_transform_publisher-4]: process started with pid [176615]
+[robot4-3] [INFO] [create-5]: process started with pid [176616]
+[robot4-3] [INFO] [create-6]: process started with pid [176617]
+[robot4-3] [INFO] [parameter_bridge-7]: process started with pid [176618]
+[robot4-3] [INFO] [parameter_bridge-8]: process started with pid [176631]
+[robot4-3] [INFO] [parameter_bridge-9]: process started with pid [176637]
+[robot4-3] [INFO] [parameter_bridge-10]: process started with pid [176639]
+[robot4-3] [INFO] [parameter_bridge-11]: process started with pid [176640]
+[robot4-3] [INFO] [parameter_bridge-12]: process started with pid [176642]
+[robot4-3] [INFO] [parameter_bridge-13]: process started with pid [176645]
+[robot4-3] [INFO] [parameter_bridge-14]: process started with pid [176647]
+[robot4-3] [INFO] [parameter_bridge-15]: process started with pid [176650]
+[robot4-3] [INFO] [parameter_bridge-16]: process started with pid [176653]
+[robot4-3] [INFO] [parameter_bridge-17]: process started with pid [176654]
+[robot4-3] [INFO] [parameter_bridge-18]: process started with pid [176655]
+[robot4-3] [INFO] [parameter_bridge-19]: process started with pid [176660]
+[robot4-3] [INFO] [parameter_bridge-20]: process started with pid [176667]
+[robot4-3] [INFO] [parameter_bridge-21]: process started with pid [176670]
+[robot4-3] [INFO] [parameter_bridge-22]: process started with pid [176673]
+[robot4-3] [INFO] [parameter_bridge-23]: process started with pid [176681]
+[robot4-3] [INFO] [parameter_bridge-24]: process started with pid [176696]
+[robot4-3] [INFO] [parameter_bridge-25]: process started with pid [176701]
+[robot4-3] [INFO] [parameter_bridge-26]: process started with pid [176705]
+[robot4-3] [INFO] [parameter_bridge-27]: process started with pid [176715]
+[robot4-3] [INFO] [turtlebot4_node-28]: process started with pid [176716]
+[robot4-3] [INFO] [turtlebot4_gz_hmi_node-29]: process started with pid [176719]
+[robot4-3] [INFO] [spawner-30]: process started with pid [176722]
+[robot4-3] [INFO] [static_transform_publisher-31]: process started with pid [176730]
+[robot4-3] [INFO] [static_transform_publisher-32]: process started with pid [176731]
+[robot4-3] [INFO] [motion_control-33]: process started with pid [176734]
+[robot4-3] [INFO] [hazards_vector_publisher-34]: process started with pid [176735]
+[robot4-3] [INFO] [ir_intensity_vector_publisher-35]: process started with pid [176740]
+[robot4-3] [INFO] [wheel_status_publisher-36]: process started with pid [176745]
+[robot4-3] [INFO] [mock_publisher-37]: process started with pid [176774]
+[robot4-3] [INFO] [robot_state-38]: process started with pid [176797]
+[robot4-3] [INFO] [kidnap_estimator_publisher-39]: process started with pid [176806]
+[robot4-3] [INFO] [ui_mgr-40]: process started with pid [176816]
+[robot4-3] [INFO] [pose_republisher_node-41]: process started with pid [176844]
+[robot4-3] [INFO] [sensors_node-42]: process started with pid [176852]
+[robot4-3] [INFO] [interface_buttons_node-43]: process started with pid [176855]
+[robot4-3] [INFO] [static_transform_publisher-44]: process started with pid [176899]
+[robot4-3] [INFO] [static_transform_publisher-45]: process started with pid [176907]
+[robot4-3] [robot_state_publisher-1] [WARN] [1798627936.976752894] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [robot_state_publisher-1] [WARN] [1798627936.976760710] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [robot_state_publisher-1] [WARN] [1798627937.005146951] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot4-3] [robot_state_publisher-1] [INFO] [1798627937.005423340] [robot4.robot_state_publisher]: Robot initialized
+[robot4-3] [robot_state_publisher-3] [WARN] [1798627936.981151140] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [robot_state_publisher-3] [WARN] [1798627936.981166478] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [robot_state_publisher-3] [WARN] [1798627937.024006000] [kdl_parser]: The root link std_dock_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot4-3] [robot_state_publisher-3] [INFO] [1798627937.024153596] [robot4.dock_state_publisher]: Robot initialized
+[robot4-3] [static_transform_publisher-4] [WARN] [1798627936.982687370] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [static_transform_publisher-4] [WARN] [1798627936.982701769] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-4] [WARN] [1798627936.983052686] []: Old-style arguments are deprecated; see --help for new-style arguments
+[robot4-3] [static_transform_publisher-4] [INFO] [1798627937.005563110] [robot4.tf_odom_std_dock_link_publisher]: Spinning until stopped - publishing transform
+[robot4-3] [static_transform_publisher-4] translation: ('0.157000', '0.000000', '0.000000')
+[robot4-3] [static_transform_publisher-4] rotation: ('0.000000', '0.000000', '1.000000', '0.000000')
+[robot4-3] [static_transform_publisher-4] from 'odom' to 'std_dock_link'
+[robot4-3] [create-5] [WARN] [1798627936.983587309] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [create-5] [WARN] [1798627936.983594416] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [create-5] [INFO] [1798627937.002989423] [robot4.ros_gz_sim]: Waiting messages on topic [robot_description].
+[robot4-3] [create-6] [WARN] [1798627936.996118574] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [create-6] [WARN] [1798627936.996138498] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [create-6] [INFO] [1798627937.020098959] [robot4.ros_gz_sim]: Waiting messages on topic [standard_dock_description].
+[robot4-3] [parameter_bridge-7] [WARN] [1798627937.021983285] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-7] [WARN] [1798627937.022001148] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-7] [INFO] [1798627937.072984155] [robot4.cmd_vel_bridge]: Creating GZ->ROS Bridge: [robot4/cmd_vel (gz.msgs.Twist) -> robot4/cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[robot4-3] [parameter_bridge-7] [INFO] [1798627937.076238616] [robot4.cmd_vel_bridge]: Creating ROS->GZ Bridge: [/model/robot4/turtlebot4/cmd_vel (geometry_msgs/msg/TwistStamped) -> /model/robot4/turtlebot4/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[robot4-3] [parameter_bridge-8] [WARN] [1798627937.032312759] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-8] [WARN] [1798627937.032337919] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-9] [WARN] [1798627937.025461434] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-9] [WARN] [1798627937.025473664] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-9] [INFO] [1798627937.062558827] [robot4.odom_base_tf_bridge]: Creating GZ->ROS Bridge: [/model/robot4/turtlebot4/tf (gz.msgs.Pose_V) -> /model/robot4/turtlebot4/tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[robot4-3] [parameter_bridge-10] [WARN] [1798627937.033552807] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-10] [WARN] [1798627937.033564993] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-11] [WARN] [1798627937.042042406] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-11] [WARN] [1798627937.042060193] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-12] [WARN] [1798627937.031029962] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-12] [WARN] [1798627937.031049845] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-12] [INFO] [1798627937.059992695] [robot4.cliff_front_right_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_right/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [parameter_bridge-13] [WARN] [1798627937.035588266] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-13] [WARN] [1798627937.035601113] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-14] [WARN] [1798627937.023067177] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-14] [WARN] [1798627937.023078257] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-14] [INFO] [1798627937.049826098] [robot4.cliff_side_right_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_right/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [parameter_bridge-15] [WARN] [1798627937.024634184] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-15] [WARN] [1798627937.024644991] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-15] [INFO] [1798627937.050214264] [robot4.ir_intensity_front_center_left_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [parameter_bridge-16] [WARN] [1798627937.039444315] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-16] [WARN] [1798627937.039459127] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-21] [WARN] [1798627937.048279731] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-21] [WARN] [1798627937.048292582] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-25] [WARN] [1798627937.064795962] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-25] [WARN] [1798627937.064813804] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-26] [WARN] [1798627937.065971581] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-26] [WARN] [1798627937.065987383] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [turtlebot4_node-28] [WARN] [1798627937.054913401] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [turtlebot4_node-28] [WARN] [1798627937.054930965] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [turtlebot4_gz_hmi_node-29] [WARN] [1798627937.046058786] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [turtlebot4_gz_hmi_node-29] [WARN] [1798627937.046080012] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-31] [WARN] [1798627937.055944594] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [static_transform_publisher-31] [WARN] [1798627937.055956483] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-31] [WARN] [1798627937.056291907] []: Old-style arguments are deprecated; see --help for new-style arguments
+[robot4-3] [hazards_vector_publisher-34] [WARN] [1798627937.058404162] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [hazards_vector_publisher-34] [WARN] [1798627937.058418506] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [robot_state-38] [WARN] [1798627937.063790292] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [robot_state-38] [WARN] [1798627937.063808586] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-27] [WARN] [1798627937.080208444] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-27] [WARN] [1798627937.080226959] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-10] [INFO] [1798627937.081568259] [robot4.bumper_contact_bridge]: Creating GZ->ROS Bridge: [robot4/bumper_contact (gz.msgs.Contacts) -> robot4/bumper_contact (ros_gz_interfaces/msg/Contacts)] (Lazy 0)
+[robot4-3] [ui_mgr-40] [WARN] [1798627937.081740717] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [ui_mgr-40] [WARN] [1798627937.081758408] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-32] [WARN] [1798627937.082001575] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [static_transform_publisher-32] [WARN] [1798627937.082015594] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-32] [WARN] [1798627937.082354802] []: Old-style arguments are deprecated; see --help for new-style arguments
+[robot4-3] [parameter_bridge-8] [INFO] [1798627937.082354542] [robot4.pose_bridge]: Creating GZ->ROS Bridge: [/model/robot4/turtlebot4/pose (gz.msgs.Pose_V) -> /model/robot4/turtlebot4/pose (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[robot4-3] [parameter_bridge-8] [INFO] [1798627937.087945680] [robot4.pose_bridge]: Creating GZ->ROS Bridge: [/model/robot4/standard_dock/pose (gz.msgs.Pose_V) -> /model/robot4/standard_dock/pose (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[robot4-3] [sensors_node-42] [WARN] [1798627937.083870023] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [sensors_node-42] [WARN] [1798627937.083884537] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-19] [WARN] [1798627937.087319299] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-19] [WARN] [1798627937.087349744] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [kidnap_estimator_publisher-39] [WARN] [1798627937.089698862] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [kidnap_estimator_publisher-39] [WARN] [1798627937.089714937] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-17] [WARN] [1798627937.091334501] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-17] [WARN] [1798627937.091357649] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-44] [WARN] [1798627937.092070758] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [static_transform_publisher-44] [WARN] [1798627937.092085913] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-44] [WARN] [1798627937.092593863] []: Old-style arguments are deprecated; see --help for new-style arguments
+[robot4-3] [motion_control-33] [WARN] [1798627937.095633141] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [motion_control-33] [WARN] [1798627937.095648105] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [pose_republisher_node-41] [WARN] [1798627937.099873035] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [pose_republisher_node-41] [WARN] [1798627937.099889100] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-16] [INFO] [1798627937.099921187] [robot4.ir_intensity_front_center_right_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [parameter_bridge-22] [WARN] [1798627937.104017428] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-22] [WARN] [1798627937.104039138] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.105763056] [robot4.hazards_vector_publisher]: Advertised topic: hazard_detection
+[robot4-3] [parameter_bridge-18] [WARN] [1798627937.106027245] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-18] [WARN] [1798627937.106052051] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [mock_publisher-37] [WARN] [1798627937.106252943] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [mock_publisher-37] [WARN] [1798627937.106280821] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-13] [INFO] [1798627937.106360456] [robot4.cliff_side_left_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_left/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [ir_intensity_vector_publisher-35] [WARN] [1798627937.107945444] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [ir_intensity_vector_publisher-35] [WARN] [1798627937.107967441] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.108130938] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/bumper/event
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627937.109008904] [robot4.turtlebot4_node]: Init Turtlebot4 Node Main
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.109124368] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/cliff_front_left/event
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.109877486] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/cliff_front_right/event
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.110580146] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/cliff_side_left/event
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.111513408] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/cliff_side_right/event
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.112160097] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/wheel_drop/left_wheel/event
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.112585605] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/wheel_drop/right_wheel/event
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627937.112980552] [robot4.hazards_vector_publisher]: Subscription to topic: _internal/backup_limit
+[robot4-3] [wheel_status_publisher-36] [WARN] [1798627937.110724615] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [wheel_status_publisher-36] [WARN] [1798627937.110743888] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-21] [INFO] [1798627937.113092166] [robot4.ir_intensity_side_left_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [static_transform_publisher-45] [WARN] [1798627937.115100236] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [static_transform_publisher-45] [WARN] [1798627937.115121436] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-45] [WARN] [1798627937.115631566] []: Old-style arguments are deprecated; see --help for new-style arguments
+[robot4-3] [parameter_bridge-23] [WARN] [1798627937.118653779] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-23] [WARN] [1798627937.118670796] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [static_transform_publisher-44] [INFO] [1798627937.118917920] [robot4.rplidar_stf]: Spinning until stopped - publishing transform
+[robot4-3] [static_transform_publisher-44] translation: ('0.000000', '0.000000', '0.000000')
+[robot4-3] [static_transform_publisher-44] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[robot4-3] [static_transform_publisher-44] from 'rplidar_link' to 'robot4/turtlebot4/rplidar_link/rplidar'
+[robot4-3] [parameter_bridge-24] [WARN] [1798627937.125509099] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-24] [WARN] [1798627937.125526528] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.128986551] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/power (std_msgs/msg/Int32) -> robot4/hmi/led/power (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [parameter_bridge-20] [WARN] [1798627937.129695392] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [parameter_bridge-20] [WARN] [1798627937.129711298] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.132949897] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/motors (std_msgs/msg/Int32) -> robot4/hmi/led/motors (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [interface_buttons_node-43] [WARN] [1798627937.133886185] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [interface_buttons_node-43] [WARN] [1798627937.133919126] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.135101633] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/comms (std_msgs/msg/Int32) -> robot4/hmi/led/comms (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.136989984] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/wifi (std_msgs/msg/Int32) -> robot4/hmi/led/wifi (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.139751377] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/battery (std_msgs/msg/Int32) -> robot4/hmi/led/battery (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [ui_mgr-40] [INFO] [1798627937.135246088] [robot4.ui_mgr]: Advertised button topic: interface_buttons
+[robot4-3] [ui_mgr-40] [INFO] [1798627937.137241799] [robot4.ui_mgr]: Subscription to topic: cmd_lightring
+[robot4-3] [ui_mgr-40] [INFO] [1798627937.138574808] [robot4.ui_mgr]: Subscription to topic: cmd_audio
+[robot4-3] [robot_state-38] [INFO] [1798627937.139442736] [robot4.robot_state]: Advertised topic: battery_state
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.141163409] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/user1 (std_msgs/msg/Int32) -> robot4/hmi/led/user1 (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.142380393] [robot4.hmi_led_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/led/user2 (std_msgs/msg/Int32) -> robot4/hmi/led/user2 (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [robot_state-38] [INFO] [1798627937.147709244] [robot4.robot_state]: Subscription to topic: dock_status
+[robot4-3] [robot_state-38] [INFO] [1798627937.149313148] [robot4.robot_state]: Advertised topic: stop_status
+[robot4-3] [parameter_bridge-18] [INFO] [1798627937.150474127] [robot4.ir_intensity_front_right_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [robot_state-38] [INFO] [1798627937.154964237] [robot4.robot_state]: Subscription to topic: odom
+[robot4-3] [static_transform_publisher-32] [INFO] [1798627937.159874212] [robot4.tf_namespaced_base_link_publisher]: Spinning until stopped - publishing transform
+[robot4-3] [static_transform_publisher-32] translation: ('0.000000', '0.000000', '0.000000')
+[robot4-3] [static_transform_publisher-32] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[robot4-3] [static_transform_publisher-32] from 'robot4/base_link' to 'base_link'
+[robot4-3] [parameter_bridge-27] [INFO] [1798627937.161017353] [robot4.camera_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/image (gz.msgs.Image) -> /world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[robot4-3] [parameter_bridge-26] [INFO] [1798627937.163360228] [robot4.lidar_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/rplidar_link/sensor/rplidar/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/rplidar_link/sensor/rplidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [static_transform_publisher-31] [INFO] [1798627937.165288269] [robot4.tf_namespaced_odom_publisher]: Spinning until stopped - publishing transform
+[robot4-3] [static_transform_publisher-31] translation: ('0.000000', '0.000000', '0.000000')
+[robot4-3] [static_transform_publisher-31] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[robot4-3] [static_transform_publisher-31] from 'odom' to 'robot4/odom'
+[robot4-3] [parameter_bridge-24] [INFO] [1798627937.168218908] [robot4.hmi_buttons_msg_bridge]: Creating GZ->ROS Bridge: [robot4/hmi/buttons (gz.msgs.Int32) -> robot4/hmi/buttons (std_msgs/msg/Int32)] (Lazy 0)
+[robot4-3] [kidnap_estimator_publisher-39] [INFO] [1798627937.168746305] [robot4.kidnap_estimator_publisher]: Advertised topic: kidnap_status
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.168880901] [robot4.ir_intensity_vector_publisher]: Advertised topic: ir_intensity
+[robot4-3] [parameter_bridge-20] [INFO] [1798627937.169388019] [robot4.ir_intensity_right_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.171385297] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_center_left
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.172160672] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_center_right
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.172784511] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_left
+[robot4-3] [kidnap_estimator_publisher-39] [INFO] [1798627937.172638119] [robot4.kidnap_estimator_publisher]: Subscription to topic: hazard_detection
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.173414251] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_front_right
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.173961126] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_left
+[robot4-3] [parameter_bridge-27] [INFO] [1798627937.174576364] [robot4.camera_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/depth_image (gz.msgs.Image) -> /world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/depth_image (sensor_msgs/msg/Image)] (Lazy 0)
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.174653120] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_right
+[robot4-3] [parameter_bridge-27] [INFO] [1798627937.176114092] [robot4.camera_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/points (gz.msgs.PointCloudPacked) -> /world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/points (sensor_msgs/msg/PointCloud2)] (Lazy 0)
+[robot4-3] [mock_publisher-37] [INFO] [1798627937.177282735] [robot4.mock_publisher]: Advertised mocked topic: slip_status
+[robot4-3] [parameter_bridge-27] [INFO] [1798627937.178145941] [robot4.camera_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/camera_info (gz.msgs.CameraInfo) -> /world/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[robot4-3] [parameter_bridge-11] [INFO] [1798627937.180242582] [robot4.cliff_front_left_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_left/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627937.183957849] [robot4.ir_intensity_vector_publisher]: Subscription to topic: _internal/ir_intensity_side_left
+[robot4-3] [parameter_bridge-22] [INFO] [1798627937.208900510] [robot4.buttons_msg_bridge]: Creating GZ->ROS Bridge: [robot4/create3_buttons (gz.msgs.Int32) -> robot4/create3_buttons (std_msgs/msg/Int32)] (Lazy 0)
+[robot4-3] [parameter_bridge-17] [INFO] [1798627937.209432648] [robot4.ir_intensity_front_left_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [parameter_bridge-23] [INFO] [1798627937.224089998] [robot4.hmi_display_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/display/raw (std_msgs/msg/String) -> robot4/hmi/display/raw (gz.msgs.StringMsg)] (Lazy 0)
+[robot4-3] [parameter_bridge-19] [INFO] [1798627937.226003895] [robot4.ir_intensity_left_bridge]: Creating GZ->ROS Bridge: [/world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan (gz.msgs.LaserScan) -> /world/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[robot4-3] [parameter_bridge-23] [INFO] [1798627937.233576171] [robot4.hmi_display_msg_bridge]: Creating ROS->GZ Bridge: [robot4/hmi/display/selected (std_msgs/msg/Int32) -> robot4/hmi/display/selected (gz.msgs.Int32)] (Lazy 0)
+[robot4-3] [wheel_status_publisher-36] [INFO] [1798627937.244851010] [robot4.wheel_status_publisher]: Advertised topic: wheel_vels
+[robot4-3] [wheel_status_publisher-36] [INFO] [1798627937.245932664] [robot4.wheel_status_publisher]: Advertised topic: wheel_ticks
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627937.259343438] [robot4.turtlebot4_node]: Buttons Init
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627937.265985939] [robot4.turtlebot4_node]: Init Display
+[robot4-3] [motion_control-33] [INFO] [1798627937.271881884] [robot4.motion_control]: Enabling REFLEX_BUMP
+[robot4-3] [motion_control-33] [INFO] [1798627937.275486039] [robot4.motion_control]: Enabling REFLEX_CLIFF
+[robot4-3] [motion_control-33] [INFO] [1798627937.276582106] [robot4.motion_control]: Enabling REFLEX_STUCK
+[robot4-3] [motion_control-33] [INFO] [1798627937.276978100] [robot4.motion_control]: Enabling REFLEX_WHEEL_DROP
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627937.277117251] [robot4.turtlebot4_node]: Leds Init
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627937.318780591] [robot4.turtlebot4_node]: Turtlebot4 standard running.
+[robot4-3] [static_transform_publisher-45] [INFO] [1798627937.328293936] [robot4.camera_stf]: Spinning until stopped - publishing transform
+[robot4-3] [static_transform_publisher-45] translation: ('0.000000', '0.000000', '0.000000')
+[robot4-3] [static_transform_publisher-45] rotation: ('0.499952', '-0.500000', '0.500000', '0.500048')
+[robot4-3] [static_transform_publisher-45] from 'oakd_rgb_camera_optical_frame' to 'robot4/turtlebot4/oakd_rgb_camera_frame/rgbd_camera'
+[robot4-3] [parameter_bridge-25] [INFO] [1798627937.424516713] [robot4.hmi_led_msg_bridge]: Passing message from ROS std_msgs/msg/Int32 to Gazebo gz.msgs.Int32 (showing msg only once per type)
+[robot4-3] [spawner-30] [WARN] [1798627937.456426759] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [spawner-30] [WARN] [1798627937.456442275] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [joint_state_publisher-2] [WARN] [1798627937.459453132] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot4-3] [joint_state_publisher-2] [WARN] [1798627937.459463011] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[robot4-3] [joint_state_publisher-2] [INFO] [1798627937.519868035] [robot4.joint_state_publisher]: Waiting for robot_description to be published on the robot_description topic...
+[robot4-3] [create-5] [INFO] [1798627937.527586613] [robot4.ros_gz_sim]: Entity creation successful.
+[robot4-3] [spawner-30] [INFO] [1798627937.533583289] [robot4.spawner_joint_state_broadcaster]: waiting for service /robot4/controller_manager/list_controllers to become available...
+[robot4-3] [create-6] [INFO] [1798627937.627683730] [robot4.ros_gz_sim]: Entity creation successful.
+[robot4-3] [INFO] [create-5]: process has finished cleanly [pid 176616]
+[robot4-3] [joint_state_publisher-2] [INFO] [1798627937.667036749] [robot4.joint_state_publisher]: Got description, configuring robot
+[robot4-3] [INFO] [create-6]: process has finished cleanly [pid 176617]
+[robot4-3] [parameter_bridge-23] [INFO] [1798627938.320538166] [robot4.hmi_display_msg_bridge]: Passing message from ROS std_msgs/msg/Int32 to Gazebo gz.msgs.Int32 (showing msg only once per type)
+[robot4-3] [parameter_bridge-23] [INFO] [1798627938.320627500] [robot4.hmi_display_msg_bridge]: Passing message from ROS std_msgs/msg/String to Gazebo gz.msgs.StringMsg (showing msg only once per type)
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/mdf_arena/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/mdf_arena/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::UserCommands[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::SceneBroadcaster[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::Contact[0m[1;36m] for entity [[0m[1;36m1[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/mdf_arena[0m[1;32m/control], [[0m[1;32m/world/mdf_arena[0m[1;32m/control/state] and [[0m[1;32m/world/mdf_arena[0m[1;32m/playback/control][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mgui/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mmdf_arena[0m[1;32m] initialized with [[0m[1;32mdefault[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m5[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot4"]/joint[@name="wheel_drop_left_joint"]/physics/ode/provide_feedback:<urdf-string>:L0]: XML Element[provide_feedback], child of element[ode], not defined in SDF. Copying[provide_feedback] as children of [ode].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot4"]/joint[@name="wheel_drop_right_joint"]/physics/ode/provide_feedback:<urdf-string>:L0]: XML Element[provide_feedback], child of element[ode], not defined in SDF. Copying[provide_feedback] as children of [ode].
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/DarkGrey[0m[1;33m[0m
+[gazebo-1] [WARN] [1798627938.685000737] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[gazebo-1] [WARN] [1798627938.685015517] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[gazebo-1] [INFO] [1798627938.698434728] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['bumper_joint'] (Entity='266') is skipped.
+[gazebo-1] [INFO] [1798627938.698504256] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_caster_joint'] (Entity='267') is skipped.
+[gazebo-1] [INFO] [1798627938.698507925] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_left_bottom_weight_block_joint'] (Entity='268') is skipped.
+[gazebo-1] [INFO] [1798627938.698510349] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_left_top_weight_block_joint'] (Entity='269') is skipped.
+[gazebo-1] [INFO] [1798627938.698512899] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_right_bottom_weight_block_joint'] (Entity='270') is skipped.
+[gazebo-1] [INFO] [1798627938.698515447] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_right_top_weight_block_joint'] (Entity='271') is skipped.
+[gazebo-1] [INFO] [1798627938.698517822] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['imu_joint'] (Entity='272') is skipped.
+[gazebo-1] [INFO] [1798627938.698519874] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_center_left_joint'] (Entity='273') is skipped.
+[gazebo-1] [INFO] [1798627938.698522453] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_center_right_joint'] (Entity='274') is skipped.
+[gazebo-1] [INFO] [1798627938.698524483] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_left_joint'] (Entity='275') is skipped.
+[gazebo-1] [INFO] [1798627938.698526834] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_front_right_joint'] (Entity='276') is skipped.
+[gazebo-1] [INFO] [1798627938.698528820] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_left_joint'] (Entity='277') is skipped.
+[gazebo-1] [INFO] [1798627938.698531191] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_right_joint'] (Entity='278') is skipped.
+[gazebo-1] [INFO] [1798627938.698533254] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_intensity_side_left_joint'] (Entity='279') is skipped.
+[gazebo-1] [INFO] [1798627938.698535572] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['ir_omni_joint'] (Entity='280') is skipped.
+[gazebo-1] [INFO] [1798627938.698537741] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['mouse_joint'] (Entity='281') is skipped.
+[gazebo-1] [INFO] [1798627938.698539830] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_left_tower_standoff_joint'] (Entity='282') is skipped.
+[gazebo-1] [INFO] [1798627938.698541877] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['front_right_tower_standoff_joint'] (Entity='283') is skipped.
+[gazebo-1] [INFO] [1798627938.698544092] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_camera_bracket_joint'] (Entity='284') is skipped.
+[gazebo-1] [INFO] [1798627938.698546240] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_joint'] (Entity='285') is skipped.
+[gazebo-1] [INFO] [1798627938.698548193] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_imu_joint'] (Entity='286') is skipped.
+[gazebo-1] [INFO] [1798627938.698550363] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_left_camera_joint'] (Entity='287') is skipped.
+[gazebo-1] [INFO] [1798627938.698552995] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_left_camera_optical_joint'] (Entity='288') is skipped.
+[gazebo-1] [INFO] [1798627938.698555153] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_rgb_camera_joint'] (Entity='289') is skipped.
+[gazebo-1] [INFO] [1798627938.698557224] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_rgb_camera_optical_joint'] (Entity='290') is skipped.
+[gazebo-1] [INFO] [1798627938.698559702] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_right_camera_joint'] (Entity='291') is skipped.
+[gazebo-1] [INFO] [1798627938.698561851] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['oakd_right_camera_optical_joint'] (Entity='292') is skipped.
+[gazebo-1] [INFO] [1798627938.698564052] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['rear_left_tower_standoff_joint'] (Entity='293') is skipped.
+[gazebo-1] [INFO] [1798627938.698565962] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['rear_right_tower_standoff_joint'] (Entity='294') is skipped.
+[gazebo-1] [INFO] [1798627938.698591223] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['rplidar_joint'] (Entity='295') is skipped.
+[gazebo-1] [INFO] [1798627938.698594145] [robot4.gz_ros_control]: [gz_ros2_control] Fixed joint ['tower_sensor_plate_joint'] (Entity='296') is skipped.
+[gazebo-1] [INFO] [1798627938.699372788] [robot4.gz_ros_control]: Loading controller_manager
+[gazebo-1] [INFO] [1798627938.709951793] [robot4.controller_manager]: Using ROS clock for triggering controller manager cycles.
+[gazebo-1] [WARN] [1798627938.709973704] [robot4.controller_manager]: The resource manager is not yet initialized, will wait for the robot description to initialize it..
+[gazebo-1] [INFO] [1798627938.714346697] [robot4.controller_manager]: Subscribing to '/robot4/robot_description' topic for robot description.
+[gazebo-1] [WARN] [1798627938.714376165] [robot4.gz_ros_control]: Waiting RM to load and initialize hardware...
+[gazebo-1] [INFO] [1798627939.115133382] [robot4.controller_manager]: Received robot description from topic.
+[gazebo-1] [INFO] [1798627939.115267731] [robot4.controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[gazebo-1] [INFO] [1798627939.122150806] [robot4.gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1798627939.122200099] [robot4.gz_ros_control]: Loading joint: left_wheel_joint
+[gazebo-1] [INFO] [1798627939.122205638] [robot4.gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798627939.122209369] [robot4.gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798627939.122212011] [robot4.gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798627939.122217301] [robot4.gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798627939.122219031] [robot4.gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798627939.122339172] [robot4.gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1798627939.122348195] [robot4.gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1798627939.122352833] [robot4.gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1798627939.122453043] [robot4.controller_manager]: Initialize hardware 'left_wheel_controller' 
+[gazebo-1] [WARN] [1798627939.122466833] [robot4.controller_manager.hardware_component.system.left_wheel_controller]: Executor is not available during hardware component initialization for 'left_wheel_controller'. Skipping node creation!
+[gazebo-1] [INFO] [1798627939.122509097] [robot4.controller_manager]: Successful initialization of hardware 'left_wheel_controller'
+[gazebo-1] [INFO] [1798627939.122566949] [robot4.gz_ros_control]: The position_proportional_gain has been set to: 0.1
+[gazebo-1] [INFO] [1798627939.122576837] [robot4.gz_ros_control]: Loading joint: right_wheel_joint
+[gazebo-1] [INFO] [1798627939.122579361] [robot4.gz_ros_control]: 	State:
+[gazebo-1] [INFO] [1798627939.122581607] [robot4.gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798627939.122591047] [robot4.gz_ros_control]: 		 position
+[gazebo-1] [INFO] [1798627939.122593577] [robot4.gz_ros_control]: 	Command:
+[gazebo-1] [INFO] [1798627939.122595269] [robot4.gz_ros_control]: 		 velocity
+[gazebo-1] [INFO] [1798627939.122602897] [robot4.gz_ros_control]: Loading sensor: imu
+[gazebo-1] [INFO] [1798627939.122604955] [robot4.gz_ros_control]: 	State:
+[gazebo-1] [WARN] [1798627939.122606904] [robot4.gz_ros_control]: IMU sensor 'imu' not found in hardware_info, skipping.
+[gazebo-1] [INFO] [1798627939.122617806] [robot4.controller_manager]: Initialize hardware 'right_wheel_controller' 
+[gazebo-1] [WARN] [1798627939.122621085] [robot4.controller_manager.hardware_component.system.right_wheel_controller]: Executor is not available during hardware component initialization for 'right_wheel_controller'. Skipping node creation!
+[gazebo-1] [INFO] [1798627939.122629789] [robot4.controller_manager]: Successful initialization of hardware 'right_wheel_controller'
+[gazebo-1] [INFO] [1798627939.122670540] [robot4.controller_manager]: Activating component 'right_wheel_controller'.
+[gazebo-1] [INFO] [1798627939.122677604] [resource_manager]: 'configure' hardware 'right_wheel_controller' 
+[gazebo-1] [INFO] [1798627939.122680463] [robot4.gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1798627939.122682814] [resource_manager]: Successful 'configure' of hardware 'right_wheel_controller'
+[gazebo-1] [INFO] [1798627939.122687658] [resource_manager]: 'activate' hardware 'right_wheel_controller' 
+[gazebo-1] [INFO] [1798627939.122698192] [resource_manager]: Successful 'activate' of hardware 'right_wheel_controller'
+[gazebo-1] [INFO] [1798627939.122768530] [robot4.controller_manager]: Activating component 'left_wheel_controller'.
+[gazebo-1] [INFO] [1798627939.122771272] [resource_manager]: 'configure' hardware 'left_wheel_controller' 
+[gazebo-1] [INFO] [1798627939.122772357] [robot4.gz_ros_control]: System Successfully configured!
+[gazebo-1] [INFO] [1798627939.122774379] [resource_manager]: Successful 'configure' of hardware 'left_wheel_controller'
+[gazebo-1] [INFO] [1798627939.122775715] [resource_manager]: 'activate' hardware 'left_wheel_controller' 
+[gazebo-1] [INFO] [1798627939.122777259] [resource_manager]: Successful 'activate' of hardware 'left_wheel_controller'
+[gazebo-1] [WARN] [1798627939.122786908] [robot4.controller_manager]: Component 'right_wheel_controller' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [WARN] [1798627939.122792003] [robot4.controller_manager]: Component 'left_wheel_controller' does not have read or write statistics initialized, skipping registration.
+[gazebo-1] [INFO] [1798627939.122798010] [robot4.controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz_ros2_control::GazeboSimROS2ControlPlugin[0m[1;36m] for entity [[0m[1;36m183[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::PosePublisher[0m[1;36m] for entity [[0m[1;36m183[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m183[0m[1;36m] named [[0m[1;36mrobot4/turtlebot4[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::PosePublisher[0m[1;36m] for entity [[0m[1;36m301[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m301[0m[1;36m] named [[0m[1;36mrobot4/standard_dock[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mContact system publishing on [0m[1;32mrobot4/bumper_contact[0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mbase_link_fixed_joint_lump__shell_collision_collision_1[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mbumper_collision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mbase_link_fixed_joint_lump__shell_collision_collision_1[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:365] [0m[1;36mDartsim did not construct the mesh during this SDF construction [0m[1;36mstage. A physics consumer may still attach it later through [0m[1;36mAttachMeshShapeFeature.[0m
+[gazebo-1] [1;36m[Dbg] [SDFFeatures.cc:898] [0m[1;36mConstructSdfCollision did not create the geometry element of [0m[1;36mcollision [[0m[1;36mbumper_collision[0m[1;36m] at this stage. Mesh and [0m[1;36mheightmap geometry may still be attached later by the physics [0m[1;36mconsumer.[0m
+[gazebo-1] [1;36m[Dbg] [SimulationFeatures.cc:93] [0m[1;36mSimulation timestep set to: [0m[1;36m0.003[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:349] [0m[1;36mInitializing render context[0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [ImuSensor.cc:150] [0m[1;36mIMU data for [[0m[1;36mrobot4/turtlebot4::imu_link::imu[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/imu_link/sensor/imu/imu[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [ERROR] [1798627940.900069237] [robot4.gz_ros_control]: Desired controller update period (0.001 s) is faster than the gazebo simulation period (0.003 s).
+[gazebo-1] [1;33m[Wrn] [OBJLoader.cc:202] [0m[1;33mMissing material for shape[[0m[1;33m] [0m[1;33min OBJ file[[0m[1;33m/home/mu-04/claude/arena_world/models/mdf_arena/floor.obj[0m[1;33m][0m[1;33m[0m
+[gazebo-1] [INFO] [1798627941.295107846] [robot4.controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[gazebo-1] [INFO] [1798627941.295231148] [robot4.controller_manager]: Loading controller 'joint_state_broadcaster'
+[gazebo-1] [WARN] [1798627941.302445294] [robot4.controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.
+[gazebo-1] [INFO] [1798627941.302500371] [robot4.controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/arena_robot_k2_4f54g/control.yaml --ros-args --remap ~/odom:=odom --remap /tf:=tf --remap /tf_static:=tf_static --remap /diagnostics:=diagnostics -p use_sim_time:=true --param use_sim_time:=true 
+[gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2676] [0m[1;33mTriangle input semantic: '[0m[1;33mCOLOR[0m[1;33m' is currently[0m[1;33m not supported[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2676] [0m[1;33mTriangle input semantic: '[0m[1;33mCOLOR[0m[1;33m' is currently[0m[1;33m not supported[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2676] [0m[1;33mTriangle input semantic: '[0m[1;33mCOLOR[0m[1;33m' is currently[0m[1;33m not supported[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [ColladaLoader.cc:2676] [0m[1;33mTriangle input semantic: '[0m[1;33mCOLOR[0m[1;33m' is currently[0m[1;33m not supported[0m[1;33m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/mdf_arena/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/mdf_arena/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/mdf_arena/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/mdf_arena[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m
+[gazebo-1] [Dbg] [SimulationRunner.cc:654] [0m[1;36m[0m
+[gazebo-1] [1;36m2[0m[1;36m2[0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m1[0m[1;36m)[0m[1;36m2[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[0m
+[gazebo-1] [1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m8[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m5[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m6[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [RenderUtil.cc:2646] [0m[1;36mCreate scene [[0m[1;36mscene[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:953] [0m[1;36mInitialization needed[0m[1;36mRendering Thread initialized[0m[1;36m[0m
+[gazebo-1] [1;36m[0m
+[gazebo-1] [1;36m[Dbg] [RgbdCameraSensor.cc:210] [0m[1;36mRGB images for [[0m[1;36mrobot4/turtlebot4::oakd_rgb_camera_frame::rgbd_camera[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera[0m[1;36m/image][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [RgbdCameraSensor.cc:224] [0m[1;36mDepth images for [[0m[1;36mrobot4/turtlebot4::oakd_rgb_camera_frame::rgbd_camera[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera[0m[1;36m/depth_image][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [RgbdCameraSensor.cc:238] [0m[1;36mPoints for [[0m[1;36mrobot4/turtlebot4::oakd_rgb_camera_frame::rgbd_camera[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera[0m[1;36m/points][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [CameraSensor.cc:721] [0m[1;36mCamera info for [[0m[1;36mrobot4/turtlebot4::oakd_rgb_camera_frame::rgbd_camera[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/oakd_rgb_camera_frame/sensor/rgbd_camera/camera_info[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_front_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_left/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_front_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_left/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_front_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_right/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_front_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_front_right/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_side_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_left/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_side_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_left/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_side_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_right/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::base_link::cliff_side_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/base_link/sensor/cliff_side_right/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_center_left::ir_intensity_front_center_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_center_left::ir_intensity_front_center_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_left/sensor/ir_intensity_front_center_left/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_center_right::ir_intensity_front_center_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_center_right::ir_intensity_front_center_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_center_right/sensor/ir_intensity_front_center_right/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_left::ir_intensity_front_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_left::ir_intensity_front_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_left/sensor/ir_intensity_front_left/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_right::ir_intensity_front_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_front_right::ir_intensity_front_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_front_right/sensor/ir_intensity_front_right/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_left::ir_intensity_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_left::ir_intensity_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_left/sensor/ir_intensity_left/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_right::ir_intensity_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_right::ir_intensity_right[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_right/sensor/ir_intensity_right/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::ir_intensity_side_left::ir_intensity_side_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::ir_intensity_side_left::ir_intensity_side_left[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/ir_intensity_side_left/sensor/ir_intensity_side_left/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/turtlebot4::rplidar_link::rplidar[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/rplidar_link/sensor/rplidar/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/turtlebot4::rplidar_link::rplidar[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/turtlebot4/link/rplidar_link/sensor/rplidar/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/standard_dock::green_buoy_link::green_buoy[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/green_buoy_link/sensor/green_buoy/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/standard_dock::green_buoy_link::green_buoy[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/green_buoy_link/sensor/green_buoy/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/standard_dock::halo_link::halo[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/halo_link/sensor/halo/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/standard_dock::halo_link::halo[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/halo_link/sensor/halo/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/standard_dock::red_buoy_link::red_buoy[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/red_buoy_link/sensor/red_buoy/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/standard_dock::red_buoy_link::red_buoy[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/red_buoy_link/sensor/red_buoy/scan/points[0m[1;36m][0m[1;36m[0m
+[robot4-3] [spawner-30] [INFO] [1798627941.937401330] [robot4.spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[gazebo-1] [INFO] [1798627941.940646920] [robot4.controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[gazebo-1] [INFO] [1798627941.940977370] [robot4.joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[robot4-3] [parameter_bridge-7] [INFO] [1798627941.949959797] [robot4.cmd_vel_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gazebo-1] [INFO] [1798627941.955462741] [robot4.controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[gazebo-1] [INFO] [1798627941.956143470] [robot4.controller_manager]: Successfully switched controllers!
+[robot4-3] [spawner-30] [INFO] [1798627941.959607132] [robot4.spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[robot4-3] [spawner-30] [INFO] [1798627941.965561582] [robot4.spawner_joint_state_broadcaster]: Setting controller param "params_file" to "['/tmp/arena_robot_k2_4f54g/control.yaml']" for diffdrive_controller
+[gazebo-1] [INFO] [1798627941.969348947] [robot4.controller_manager]: Loading controller : 'diffdrive_controller' of type 'diff_drive_controller/DiffDriveController'
+[gazebo-1] [INFO] [1798627941.969383407] [robot4.controller_manager]: Loading controller 'diffdrive_controller'
+[gazebo-1] [WARN] [1798627941.973091373] [robot4.controller_manager]: The use of remapping arguments to the controller_manager node is deprecated. Please use the '--controller-ros-args' argument of the spawner to pass remapping arguments to the controller node.
+[gazebo-1] [INFO] [1798627941.973123170] [robot4.controller_manager]: Controller 'diffdrive_controller' node arguments: --ros-args --params-file /tmp/arena_robot_k2_4f54g/control.yaml --ros-args --remap ~/odom:=odom --remap /tf:=tf --remap /tf_static:=tf_static --remap /diagnostics:=diagnostics -p use_sim_time:=true --params-file /tmp/arena_robot_k2_4f54g/control.yaml --param use_sim_time:=true 
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627941.973882309] [robot4.turtlebot4_node]: OAKD stopped
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627941.973940853] [robot4.turtlebot4_node]: RPLIDAR stopped
+[robot4-3] [spawner-30] [INFO] [1798627942.014073181] [robot4.spawner_joint_state_broadcaster]: Loaded diffdrive_controller
+[gazebo-1] [INFO] [1798627942.014548995] [robot4.controller_manager]: Configuring controller: 'diffdrive_controller'
+[gazebo-1] [WARN] [1798627942.014687996] [robot4.diffdrive_controller]: [deprecated] has_jerk_limits parameter is deprecated, instead set the respective limits to NAN
+[gazebo-1] [WARN] [1798627942.014710352] [robot4.diffdrive_controller]: [deprecated] has_jerk_limits parameter is deprecated, instead set the respective limits to NAN
+[gazebo-1] [WARN] [1798627942.024766556] [robot4.diffdrive_controller]: Can't accept new commands. subscriber is inactive
+[gazebo-1] [INFO] [1798627942.026033976] [robot4.controller_manager]: Activating controllers: [ diffdrive_controller ]
+[gazebo-1] [INFO] [1798627942.028032409] [robot4.controller_manager]: Successfully switched controllers!
+[robot4-3] [spawner-30] [INFO] [1798627942.031792247] [robot4.spawner_joint_state_broadcaster]: Configured and activated diffdrive_controller
+[gazebo-1] [WARN] [1798627942.048958831] [robot4.diffdrive_controller]: Received TwistStamped with zero timestamp, setting it to current time, this message will only be shown once
+[robot4-3] [INFO] [spawner-30]: process has finished cleanly [pid 176722]
+[WARN] [1798627942.354256027] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627942.354275405] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[gazebo-1] [WARN] [1798627942.924632163] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627943.425593327] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [1;36m[Dbg] [Lidar.cc:139] [0m[1;36mLaser scans for [[0m[1;36mrobot4/standard_dock::yellow_buoy_link::yellow_buoy[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/yellow_buoy_link/sensor/yellow_buoy/scan[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [GpuLidarSensor.cc:164] [0m[1;36mLidar points for [[0m[1;36mrobot4/standard_dock::yellow_buoy_link::yellow_buoy[0m[1;36m] advertised on [[0m[1;36mworld/mdf_arena/model/robot4/standard_dock/link/yellow_buoy_link/sensor/yellow_buoy/scan/points[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [WARN] [1798627943.950491330] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627944.475963190] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627945.000511327] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627945.525667597] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[WARN] [1798627945.682104307] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627945.682126124] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[gazebo-1] [WARN] [1798627946.050519456] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627946.575747543] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627947.100534625] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627947.626408380] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627948.150564895] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+SIM: 준비됨
+[gazebo-1] [WARN] [1798627948.675928314] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[WARN] [1798627948.768483228] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627948.768512137] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[WARN] [1798627948.774370443] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627948.774408440] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[INFO] [1798627948.791003338] [robot4.map_server]: 
+	map_server lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798627948.791131036] [robot4.map_server]: Creating
+[INFO] [1798627948.792829327] [robot4.amcl]: 
+	amcl lifecycle node launched. 
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1798627948.793288628] [robot4.amcl]: Creating
+[INFO] [launch]: All log files can be found below /home/mu-04/.ros/log/2026-12-30-19-52-28-828089-mu-04-177454
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [177506]
+[INFO] [smoother_server-2]: process started with pid [177507]
+[INFO] [planner_server-3]: process started with pid [177508]
+[INFO] [route_server-4]: process started with pid [177509]
+[INFO] [behavior_server-5]: process started with pid [177510]
+[INFO] [bt_navigator-6]: process started with pid [177511]
+[INFO] [waypoint_follower-7]: process started with pid [177512]
+[INFO] [velocity_smoother-8]: process started with pid [177513]
+[INFO] [collision_monitor-9]: process started with pid [177514]
+[INFO] [opennav_docking-10]: process started with pid [177515]
+[INFO] [lifecycle_manager-11]: process started with pid [177516]
+[velocity_smoother-8] [WARN] [1798627949.062673536] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[velocity_smoother-8] [WARN] [1798627949.062691134] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[waypoint_follower-7] [WARN] [1798627949.062989837] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[waypoint_follower-7] [WARN] [1798627949.063000448] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[opennav_docking-10] [WARN] [1798627949.065929743] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[opennav_docking-10] [WARN] [1798627949.065949316] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[behavior_server-5] [WARN] [1798627949.068755897] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[behavior_server-5] [WARN] [1798627949.068788907] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[route_server-4] [WARN] [1798627949.071163272] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[route_server-4] [WARN] [1798627949.071180742] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[controller_server-1] [WARN] [1798627949.073682783] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[controller_server-1] [WARN] [1798627949.073706939] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[bt_navigator-6] [WARN] [1798627949.074343873] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[bt_navigator-6] [WARN] [1798627949.074358727] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[smoother_server-2] [WARN] [1798627949.075227480] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[smoother_server-2] [WARN] [1798627949.076689183] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[lifecycle_manager-11] [WARN] [1798627949.079338659] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[lifecycle_manager-11] [WARN] [1798627949.079966876] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[planner_server-3] [WARN] [1798627949.080949536] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[planner_server-3] [WARN] [1798627949.080974103] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[collision_monitor-9] [WARN] [1798627949.095446582] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[collision_monitor-9] [WARN] [1798627949.095483470] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+[opennav_docking-10] [INFO] [1798627949.122987249] [robot4.docking_server]: 
+[opennav_docking-10] 	docking_server lifecycle node launched. 
+[opennav_docking-10] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-10] [INFO] [1798627949.124085536] [robot4.docking_server]: Creating docking_server
+[velocity_smoother-8] [INFO] [1798627949.124370100] [robot4.velocity_smoother]: 
+[velocity_smoother-8] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-8] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-2] [INFO] [1798627949.125722873] [robot4.smoother_server]: 
+[smoother_server-2] 	smoother_server lifecycle node launched. 
+[smoother_server-2] 	Waiting on external lifecycle transitions to activate
+[smoother_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-2] [INFO] [1798627949.128074990] [robot4.smoother_server]: Creating smoother server
+[waypoint_follower-7] [INFO] [1798627949.134909589] [robot4.waypoint_follower]: 
+[waypoint_follower-7] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-7] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-7] [INFO] [1798627949.135828230] [robot4.waypoint_follower]: Creating
+[bt_navigator-6] [INFO] [1798627949.136170181] [robot4.bt_navigator]: 
+[bt_navigator-6] 	bt_navigator lifecycle node launched. 
+[bt_navigator-6] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[route_server-4] [INFO] [1798627949.137060737] [robot4.route_server]: 
+[route_server-4] 	route_server lifecycle node launched. 
+[route_server-4] 	Waiting on external lifecycle transitions to activate
+[route_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-6] [INFO] [1798627949.138015847] [robot4.bt_navigator]: Creating
+[lifecycle_manager-11] [INFO] [1798627949.142382444] [robot4.lifecycle_manager_navigation]: Creating
+[controller_server-1] [INFO] [1798627949.142460566] [robot4.controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-11] [INFO] [1798627949.146892390] [robot4.lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-1] [INFO] [1798627949.147976512] [robot4.controller_server]: Creating controller server
+[planner_server-3] [INFO] [1798627949.157505748] [robot4.planner_server]: 
+[planner_server-3] 	planner_server lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[behavior_server-5] [INFO] [1798627949.157839383] [robot4.behavior_server]: 
+[behavior_server-5] 	behavior_server lifecycle node launched. 
+[behavior_server-5] 	Waiting on external lifecycle transitions to activate
+[behavior_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1798627949.159244841] [robot4.planner_server]: Creating
+[controller_server-1] [INFO] [1798627949.165572361] [robot4.local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1798627949.166225774] [robot4.local_costmap.local_costmap]: Creating Costmap
+[collision_monitor-9] [INFO] [1798627949.166856584] [robot4.collision_monitor]: 
+[collision_monitor-9] 	collision_monitor lifecycle node launched. 
+[collision_monitor-9] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1798627949.174298082] [robot4.global_costmap.global_costmap]: 
+[planner_server-3] 	global_costmap lifecycle node launched. 
+[planner_server-3] 	Waiting on external lifecycle transitions to activate
+[planner_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-3] [INFO] [1798627949.174861258] [robot4.global_costmap.global_costmap]: Creating Costmap
+[gazebo-1] [WARN] [1798627949.258138887] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798627949.854937275] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[lifecycle_manager-11] [INFO] [1798627950.272524184] [robot4.lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-11] [INFO] [1798627950.272578440] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1798627950.273148732] [robot4.controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1798627950.273174766] [robot4.controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1798627950.273734887] [robot4.controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1798627950.273761252] [robot4.controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-1] [INFO] [1798627950.273794620] [robot4.local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1798627950.293116948] [robot4.local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1798627950.297615067] [robot4.local_costmap.local_costmap]: Subscribing to the map topic (/robot4/map) with transient local durability
+[controller_server-1] [INFO] [1798627950.300233396] [robot4.local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1798627950.300265179] [robot4.local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-1] [INFO] [1798627950.302294457] [robot4.local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-1] [INFO] [1798627950.320117646] [robot4.local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-1] [INFO] [1798627950.320160462] [robot4.local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1798627950.322995035] [robot4.local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1798627950.363558205] [robot4.controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-1] [INFO] [1798627950.364520419] [robot4.controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1798627950.365466518] [robot4.controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1798627950.366593979] [robot4.controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1798627950.369372573] [robot4.controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-1] [INFO] [1798627950.373128275] [robot4.controller_server]: Setting transform_tolerance to 0.100000
+[gazebo-1] [WARN] [1798627950.380143491] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[controller_server-1] [INFO] [1798627950.394503726] [robot4.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-1] [INFO] [1798627950.396201082] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.396539356] [robot4.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-1] [INFO] [1798627950.398067487] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.398535967] [robot4.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-1] [INFO] [1798627950.399195910] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.399554725] [robot4.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-1] [INFO] [1798627950.400490175] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.400882118] [robot4.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-1] [INFO] [1798627950.401949721] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.402412259] [robot4.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-1] [INFO] [1798627950.403078763] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.403437704] [robot4.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-1] [INFO] [1798627950.404267379] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.405352355] [robot4.controller_server]: Created controller : DWB of type dwb_core::DWBLocalPlanner
+[controller_server-1] [INFO] [1798627950.408823122] [robot4.controller_server]: Setting transform_tolerance to 0.100000
+[controller_server-1] [INFO] [1798627950.430620880] [robot4.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-1] [INFO] [1798627950.432351864] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.432760243] [robot4.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-1] [INFO] [1798627950.434498081] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.434942199] [robot4.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-1] [INFO] [1798627950.435727989] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.436158644] [robot4.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-1] [INFO] [1798627950.437440663] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.437870508] [robot4.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-1] [INFO] [1798627950.439887532] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.440436402] [robot4.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-1] [INFO] [1798627950.441174510] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.441555362] [robot4.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-1] [INFO] [1798627950.442408920] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.443812301] [robot4.controller_server]: Created controller : MPPI_s1a5 of type nav2_mppi_controller::MPPIController
+[controller_server-1] [INFO] [1798627950.451822292] [robot4.controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-1] [INFO] [1798627950.454519596] [robot4.controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-1] [INFO] [1798627950.454568445] [robot4.controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-1] [WARN] [1798627950.458368996] [robot4.controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[controller_server-1] [INFO] [1798627950.458411542] [robot4.controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[controller_server-1] [INFO] [1798627950.458425144] [robot4.controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-1] [INFO] [1798627950.460137725] [robot4.controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.460176364] [robot4.controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-1] [INFO] [1798627950.461916704] [robot4.controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-1] [INFO] [1798627950.461950535] [robot4.controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-1] [INFO] [1798627950.465614319] [robot4.controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-1] [INFO] [1798627950.465665757] [robot4.controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-1] [INFO] [1798627950.468010701] [robot4.controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-1] [INFO] [1798627950.470812845] [robot4.controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-1] [INFO] [1798627950.470854296] [robot4.controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-1] [INFO] [1798627950.472569651] [robot4.controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.472617937] [robot4.controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-1] [INFO] [1798627950.474738700] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798627950.481090122] [MPPIController]: Configured MPPI Controller: MPPI_s1a5
+[controller_server-1] [INFO] [1798627950.481599701] [robot4.controller_server]: Created controller : MPPI_s2a5 of type nav2_mppi_controller::MPPIController
+[controller_server-1] [INFO] [1798627950.489938007] [robot4.controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-1] [INFO] [1798627950.492135228] [robot4.controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-1] [INFO] [1798627950.492177369] [robot4.controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-1] [WARN] [1798627950.496212891] [robot4.controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[controller_server-1] [INFO] [1798627950.496254413] [robot4.controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[controller_server-1] [INFO] [1798627950.496265645] [robot4.controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-1] [INFO] [1798627950.497903173] [robot4.controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.497934787] [robot4.controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-1] [INFO] [1798627950.500089359] [robot4.controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-1] [INFO] [1798627950.500141817] [robot4.controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-1] [INFO] [1798627950.503450649] [robot4.controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-1] [INFO] [1798627950.503492752] [robot4.controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-1] [INFO] [1798627950.505396087] [robot4.controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-1] [INFO] [1798627950.508020840] [robot4.controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-1] [INFO] [1798627950.508058309] [robot4.controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-1] [INFO] [1798627950.509626647] [robot4.controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.509667880] [robot4.controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-1] [INFO] [1798627950.511778271] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798627950.518091601] [MPPIController]: Configured MPPI Controller: MPPI_s2a5
+[controller_server-1] [INFO] [1798627950.518545893] [robot4.controller_server]: Created controller : MPPI_s1a30 of type nav2_mppi_controller::MPPIController
+[controller_server-1] [INFO] [1798627950.528285648] [robot4.controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-1] [INFO] [1798627950.530944269] [robot4.controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-1] [INFO] [1798627950.530997296] [robot4.controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-1] [WARN] [1798627950.535767870] [robot4.controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[controller_server-1] [INFO] [1798627950.535808087] [robot4.controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[controller_server-1] [INFO] [1798627950.535819213] [robot4.controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-1] [INFO] [1798627950.537392944] [robot4.controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.537432484] [robot4.controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-1] [INFO] [1798627950.539911790] [robot4.controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-1] [INFO] [1798627950.539957744] [robot4.controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-1] [INFO] [1798627950.543745374] [robot4.controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-1] [INFO] [1798627950.543794732] [robot4.controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-1] [INFO] [1798627950.546368367] [robot4.controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-1] [INFO] [1798627950.549746861] [robot4.controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-1] [INFO] [1798627950.549801892] [robot4.controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-1] [INFO] [1798627950.552394991] [robot4.controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.552437625] [robot4.controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-1] [INFO] [1798627950.554501954] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798627950.561345016] [MPPIController]: Configured MPPI Controller: MPPI_s1a30
+[controller_server-1] [INFO] [1798627950.561868902] [robot4.controller_server]: Created controller : MPPI_s2a30 of type nav2_mppi_controller::MPPIController
+[controller_server-1] [INFO] [1798627950.572916961] [robot4.controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-1] [INFO] [1798627950.575778055] [robot4.controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-1] [INFO] [1798627950.575822948] [robot4.controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-1] [WARN] [1798627950.581155865] [robot4.controller_server]: Inconsistent configuration in collision checking. Please verify the robot's shape settings in both the costmap and the cost critic.
+[controller_server-1] [INFO] [1798627950.581195776] [robot4.controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[controller_server-1] [INFO] [1798627950.581206950] [robot4.controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-1] [INFO] [1798627950.582604768] [robot4.controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.582642623] [robot4.controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-1] [INFO] [1798627950.584309615] [robot4.controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-1] [INFO] [1798627950.584356063] [robot4.controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-1] [INFO] [1798627950.587067494] [robot4.controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-1] [INFO] [1798627950.587110160] [robot4.controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-1] [INFO] [1798627950.588683197] [robot4.controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-1] [INFO] [1798627950.591295824] [robot4.controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-1] [INFO] [1798627950.591345608] [robot4.controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-1] [INFO] [1798627950.593041701] [robot4.controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1798627950.593077946] [robot4.controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-1] [INFO] [1798627950.595086960] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798627950.601369748] [MPPIController]: Configured MPPI Controller: MPPI_s2a30
+[controller_server-1] [INFO] [1798627950.602713295] [robot4.controller_server]: Created controller : RPP of type nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1798627950.623573397] [robot4.controller_server]: Created controller : Graceful of type nav2_graceful_controller::GracefulController
+[controller_server-1] [INFO] [1798627950.637034377] [robot4.controller_server]: Configured Graceful Motion Controller: Graceful
+[controller_server-1] [INFO] [1798627950.640596294] [robot4.controller_server]: Created controller : ShimDWB of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-1] [INFO] [1798627950.646260851] [robot4.controller_server]: Created internal controller for rotation shimming: ShimDWB of type dwb_core::DWBLocalPlanner
+[controller_server-1] [INFO] [1798627950.649746532] [robot4.controller_server]: Setting transform_tolerance to 0.100000
+[controller_server-1] [INFO] [1798627950.669449752] [robot4.controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-1] [INFO] [1798627950.671292388] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.671689626] [robot4.controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-1] [INFO] [1798627950.673541679] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.673944098] [robot4.controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-1] [INFO] [1798627950.674578208] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.674927744] [robot4.controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-1] [INFO] [1798627950.675994476] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.676459659] [robot4.controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-1] [INFO] [1798627950.677537920] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.677904236] [robot4.controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-1] [INFO] [1798627950.678643901] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.679123316] [robot4.controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-1] [INFO] [1798627950.679911379] [robot4.controller_server]: Critic plugin initialized
+[controller_server-1] [INFO] [1798627950.679949707] [robot4.controller_server]: Controller Server has FollowPath DWB MPPI_s1a5 MPPI_s2a5 MPPI_s1a30 MPPI_s2a30 RPP Graceful ShimDWB  controllers available.
+[lifecycle_manager-11] [INFO] [1798627950.697922452] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-2] [INFO] [1798627950.698249937] [robot4.smoother_server]: Configuring smoother server
+[smoother_server-2] [INFO] [1798627950.715221936] [robot4.smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-2] [INFO] [1798627950.717486610] [robot4.smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-11] [INFO] [1798627950.730275475] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-3] [INFO] [1798627950.730654330] [robot4.planner_server]: Configuring
+[planner_server-3] [INFO] [1798627950.730705047] [robot4.global_costmap.global_costmap]: Configuring
+[planner_server-3] [INFO] [1798627950.746904827] [robot4.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-3] [INFO] [1798627950.752776874] [robot4.global_costmap.global_costmap]: Subscribing to the map topic (/robot4/map) with transient local durability
+[planner_server-3] [INFO] [1798627950.755374041] [robot4.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-3] [INFO] [1798627950.755417120] [robot4.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-3] [INFO] [1798627950.757530578] [robot4.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-3] [INFO] [1798627950.767439609] [robot4.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-3] [INFO] [1798627950.767492468] [robot4.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-3] [INFO] [1798627950.769258364] [robot4.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-3] [INFO] [1798627950.810081956] [robot4.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-3] [INFO] [1798627950.810117491] [robot4.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1798627950.811519122] [robot4.planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-11] [INFO] [1798627950.830423054] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-4] [INFO] [1798627950.830810975] [robot4.route_server]: Configuring
+[route_server-4] [INFO] [1798627950.876736357] [robot4.route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-4] [INFO] [1798627950.876770014] [robot4.route_server]: Configuring geojson graph file loader
+[route_server-4] [INFO] [1798627950.876775344] [robot4.route_server]: No graph file provided to load yet.
+[route_server-4] [INFO] [1798627950.883165825] [robot4.route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-4] [INFO] [1798627950.883200134] [robot4.route_server]: Configuring distance scorer.
+[route_server-4] [INFO] [1798627950.883892703] [robot4.route_server]: Created edge cost function plugin DynamicEdgesScorer of type nav2_route::DynamicEdgesScorer
+[route_server-4] [INFO] [1798627950.883918115] [robot4.route_server]: Configuring adjust edges scorer.
+[route_server-4] [INFO] [1798627950.891156373] [robot4.route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-4] [INFO] [1798627950.891189855] [robot4.route_server]: Configuring Adjust speed limit operation.
+[route_server-4] [INFO] [1798627950.893598565] [robot4.route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-4] [INFO] [1798627950.893635282] [robot4.route_server]: Configuring Rerouting service operation.
+[lifecycle_manager-11] [INFO] [1798627950.898839765] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-5] [INFO] [1798627950.899090378] [robot4.behavior_server]: Configuring
+[behavior_server-5] [INFO] [1798627950.908701387] [robot4.behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-5] [INFO] [1798627950.910476228] [robot4.behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-5] [INFO] [1798627950.911966041] [robot4.behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-5] [INFO] [1798627950.913448698] [robot4.behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[gazebo-1] [WARN] [1798627950.914488728] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[behavior_server-5] [INFO] [1798627950.915488197] [robot4.behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-5] [INFO] [1798627950.924534975] [robot4.behavior_server]: Configuring spin
+[behavior_server-5] [INFO] [1798627950.940408513] [robot4.behavior_server]: Configuring backup
+[behavior_server-5] [INFO] [1798627950.949947436] [robot4.behavior_server]: Configuring drive_on_heading
+[behavior_server-5] [INFO] [1798627950.960248686] [robot4.behavior_server]: Configuring assisted_teleop
+[behavior_server-5] [INFO] [1798627950.975289156] [robot4.behavior_server]: Configuring wait
+[lifecycle_manager-11] [INFO] [1798627950.985215697] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-8] [INFO] [1798627950.985480297] [robot4.velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-11] [INFO] [1798627950.994803690] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-9] [INFO] [1798627950.995053538] [robot4.collision_monitor]: Configuring
+[collision_monitor-9] [INFO] [1798627951.007890356] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-9] [INFO] [1798627951.011976008] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-9] [INFO] [1798627951.012340056] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-9] [INFO] [1798627951.015698186] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on local_costmap/published_footprint topic
+[lifecycle_manager-11] [INFO] [1798627951.032095288] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-6] [INFO] [1798627951.032447126] [robot4.bt_navigator]: Configuring
+[bt_navigator-6] [INFO] [1798627951.042510431] [robot4.bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-6] [INFO] [1798627951.133452370] [robot4.bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-11] [INFO] [1798627951.191482603] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-7] [INFO] [1798627951.191747512] [robot4.waypoint_follower]: Configuring
+[waypoint_follower-7] [INFO] [1798627951.230561045] [robot4.waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-11] [INFO] [1798627951.232262914] [robot4.lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-10] [INFO] [1798627951.232761231] [robot4.docking_server]: Configuring docking_server
+[opennav_docking-10] [INFO] [1798627951.232840724] [robot4.docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-10] [INFO] [1798627951.276723307] [robot4.docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-10] [WARN] [1798627951.289237040] [robot4.docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-10] [INFO] [1798627951.289285654] [robot4.docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-11] [INFO] [1798627951.292296949] [robot4.lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1798627951.293085934] [robot4.controller_server]: Activating
+[controller_server-1] [INFO] [1798627951.293118848] [robot4.local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1798627951.293124506] [robot4.local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1798627951.293260465] [robot4.local_costmap.local_costmap]: start
+[gazebo-1] [WARN] [1798627951.439179247] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[controller_server-1] [INFO] [1798627951.494843733] [robot4.controller_server]: Activating controller: ShimDWB of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-1] [INFO] [1798627951.494901208] [robot4.controller_server]: Activating controller: Graceful of type nav2_graceful_controller::GracefulController
+[controller_server-1] [INFO] [1798627951.494917007] [robot4.controller_server]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [WARN] [1798627951.494953809] [robot4.controller_server]: Parameter controller_server.verbose not found
+[controller_server-1] [INFO] [1798627951.496645261] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798627951.497184516] [MPPIController]: Activated MPPI Controller: MPPI_s2a30
+[controller_server-1] [INFO] [1798627951.497202251] [MPPIController]: Activated MPPI Controller: MPPI_s2a5
+[controller_server-1] [INFO] [1798627951.497206093] [MPPIController]: Activated MPPI Controller: MPPI_s1a5
+[controller_server-1] [INFO] [1798627951.497212485] [MPPIController]: Activated MPPI Controller: MPPI_s1a30
+[controller_server-1] [INFO] [1798627951.497227068] [robot4.controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798627951.605704682] [robot4.lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798627951.605766040] [robot4.lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-2] [INFO] [1798627951.606313965] [robot4.smoother_server]: Activating
+[smoother_server-2] [INFO] [1798627951.606348498] [robot4.smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798627951.714198821] [robot4.lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-11] [INFO] [1798627951.714259968] [robot4.lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-3] [INFO] [1798627951.714766401] [robot4.planner_server]: Activating
+[planner_server-3] [INFO] [1798627951.714797119] [robot4.global_costmap.global_costmap]: Activating
+[planner_server-3] [INFO] [1798627951.714802710] [robot4.global_costmap.global_costmap]: Checking transform
+[planner_server-3] [INFO] [1798627951.714831122] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627951.964152890] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627952.214909818] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627952.497373399] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627952.714879961] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627953.146428852] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627953.214878857] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627953.293835102] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627953.671543267] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m317[0m[1;36m] named [[0m[1;36mbox[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mVelocityControl subscribing to twist messages on [[0m[1;32m/model/person/cmd_vel[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;36m[Dbg] [SystemManager.cc:80] [0m[1;36mLoaded system [[0m[1;36mgz::sim::systems::VelocityControl[0m[1;36m] for entity [[0m[1;36m321[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [UserCommands.cc:1093] [0m[1;36mCreated entity [[0m[1;36m321[0m[1;36m] named [[0m[1;36mperson[0m[1;36m][0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36m[Dbg] [SimulationRunner.cc:654] [Dbg] [SimulationRunner.cc:654] [0m[1;36m[Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread ([0m[1;36mExiting postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m)Exiting postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m
+[gazebo-1] [0m
+[gazebo-1] [1;36m)Exiting postupdate worker thread ([0m[1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36m6[0m[1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36m6[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m)[0m[1;36m
+[gazebo-1] 0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[0m
+[gazebo-1] [1;36m)[0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:627] [0m[1;36mCreating PostUpdate worker threads: [0m[1;36m9[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m5[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m6[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:638] [0m[1;36mCreating postupdate worker thread ([0m[1;36m7[0m[1;36m)[0m[1;36m[0m
+[planner_server-3] [INFO] [1798627953.714893155] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627954.201617976] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627954.214895376] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-3] [INFO] [1798627954.714887375] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627954.729315021] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627955.214892481] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627955.251388440] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[controller_server-1] [WARN] [1798627955.293756650] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-3] [INFO] [1798627955.714885889] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627955.776432799] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[planner_server-3] [INFO] [1798627956.214892871] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627956.310167875] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627956.714890311] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627956.835134273] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627957.214892307] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627957.293768783] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627957.360286439] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627957.714888881] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627957.888209211] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627958.214881665] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627958.410126333] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627958.714890142] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[gazebo-1] [WARN] [1798627958.944683061] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627959.214883161] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627959.293760015] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627959.469737987] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627959.714890638] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627959.994769619] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627960.214896421] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627960.519745502] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627960.714880012] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627961.059526504] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627961.214890088] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627961.293765478] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627961.584412500] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627961.714888443] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[gazebo-1] [WARN] [1798627962.129011738] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627962.214894337] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627962.654130245] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627962.714893594] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627963.182935857] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627963.214899207] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627963.293784481] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627963.708052338] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627963.714880169] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[planner_server-3] [INFO] [1798627964.214883824] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627964.233162541] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627964.714879495] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627964.757975200] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[planner_server-3] [INFO] [1798627965.214891878] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627965.291058050] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[controller_server-1] [WARN] [1798627965.293754882] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-3] [INFO] [1798627965.714892725] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627965.816122755] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627966.214883523] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627966.340967096] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627966.714893992] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627966.866070287] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627967.214891009] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627967.293767409] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627967.394824341] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627967.714892007] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[gazebo-1] [WARN] [1798627967.936377751] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627968.214887404] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627968.464388182] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627968.714918562] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627968.986401227] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627969.214927166] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627969.293752865] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627969.511302430] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627969.714888644] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627970.036149305] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627970.214881823] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627970.561393913] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627970.714894783] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[gazebo-1] [WARN] [1798627971.096183392] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627971.214882538] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627971.293767142] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627971.621300891] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627971.714880437] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[robot4-3] [turtlebot4_node-28] [ERROR] [1798627971.984321503] [robot4.turtlebot4_node]: Service oakd/stop_camera unavailable.
+[robot4-3] [turtlebot4_node-28] [ERROR] [1798627971.994679351] [robot4.turtlebot4_node]: Service stop_motor unavailable.
+[gazebo-1] [WARN] [1798627972.146130263] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627972.214881986] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627972.671291647] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627972.714882959] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627973.196391127] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627973.214893201] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627973.293761611] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[planner_server-3] [INFO] [1798627973.714889003] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627973.721267482] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [1;33m[Wrn] [UserCommands.cc:997] [0m[1;33mEntity named [[0m[1;33mperson[0m[1;33m] already exists and [0m[1;33m[allow_renaming] is false. Entity not spawned.[0m[1;33m[0m
+[planner_server-3] [INFO] [1798627974.214896180] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627974.255048124] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627974.714889693] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627974.779989321] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627975.214882370] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627975.293784232] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627975.305062919] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627975.714890147] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627975.830190234] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627976.214882296] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627976.355270309] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627976.714888677] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627976.879980523] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627977.214880012] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-1] [WARN] [1798627977.293774508] [robot4.local_costmap.local_costmap]: Can't update static costmap layer, no map received
+[gazebo-1] [WARN] [1798627977.408453078] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798627977.714883749] [robot4.global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [WARN] [1798627977.933297580] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[parameter_bridge-2] [INFO] [1798627978.129086778] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-7] [INFO] [1798627978.129097593] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-13] [INFO] [1798627978.129103896] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798627978.137625963] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798627978.137805017] [robot4.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1798627978.137851839] [robot4.map_server]: Destroying bond (map_server) to lifecycle manager.
+[robot4-3] [robot_state_publisher-1] [INFO] [1798627978.129108318] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-18] [INFO] [1798627978.129109077] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-17] [INFO] [1798627978.129118762] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-21] [INFO] [1798627978.129121051] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-22] [INFO] [1798627978.129127366] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798627978.138700416] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-4] [INFO] [1798627978.136472778] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-4] [INFO] [1798627978.136609944] [robot4.route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-4] [INFO] [1798627978.136682170] [robot4.route_server]: Cleaning up
+[INFO] [1798627978.138880390] [robot4.amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[INFO] [1798627978.138929130] [robot4.amcl]: Destroying bond (amcl) to lifecycle manager.
+[collision_monitor-9] [INFO] [1798627978.137629599] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-9] [INFO] [1798627978.137779315] [robot4.collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-9] [INFO] [1798627978.137875718] [robot4.collision_monitor]: Cleaning up
+[collision_monitor-9] [INFO] [1798627978.137915850] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-9] [INFO] [1798627978.137928337] [collision_monitor]: [scan]: Destroying Scan
+[velocity_smoother-8] [INFO] [1798627978.138217518] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-8] [INFO] [1798627978.138345266] [robot4.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-8] [INFO] [1798627978.138403539] [robot4.velocity_smoother]: Cleaning up
+[velocity_smoother-8] [INFO] [1798627978.138429171] [robot4.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[smoother_server-2] [INFO] [1798627978.138387951] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-2] [INFO] [1798627978.138515153] [robot4.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-2] [INFO] [1798627978.138611379] [robot4.smoother_server]: Deactivating
+[smoother_server-2] [INFO] [1798627978.138645734] [robot4.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[behavior_server-5] [INFO] [1798627978.139092546] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-5] [INFO] [1798627978.139205848] [robot4.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-5] [INFO] [1798627978.139280810] [robot4.behavior_server]: Cleaning up
+[waypoint_follower-7] [INFO] [1798627978.140034629] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-7] [INFO] [1798627978.140167677] [robot4.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-7] [INFO] [1798627978.140236641] [robot4.waypoint_follower]: Cleaning up
+[controller_server-1] [INFO] [1798627978.140961708] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798627978.149586203] [robot4.map_server]: Destroying
+[robot4-3] [parameter_bridge-23] [INFO] [1798627978.129127793] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1798627978.141073640] [robot4.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1798627978.143688661] [robot4.controller_server]: Deactivating
+[controller_server-1] [INFO] [1798627978.143739591] [robot4.controller_server]: Deactivating controller: ShimDWB of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-1] [INFO] [1798627978.143787619] [robot4.controller_server]: Deactivating controller: Graceful of type nav2_graceful_controller::GracefulController
+[INFO] [1798627978.153462216] [robot4.amcl]: Destroying
+[lifecycle_manager-11] [INFO] [1798627978.141000424] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1798627978.141155577] [robot4.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[robot4-3] [static_transform_publisher-4] [INFO] [1798627978.129137246] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [turtlebot4_node-28] [INFO] [1798627978.129144237] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-6] [INFO] [1798627978.141247242] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-6] [INFO] [1798627978.141378524] [robot4.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-6] [INFO] [1798627978.141477655] [robot4.bt_navigator]: Cleaning up
+[opennav_docking-10] [INFO] [1798627978.143546365] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-10] [INFO] [1798627978.143706150] [robot4.docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_docking-10] [INFO] [1798627978.143801158] [robot4.docking_server]: Cleaning up docking_server
+[planner_server-3] [INFO] [1798627978.144370077] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO] [1798627978.144553149] [robot4.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-3] [INFO] [1798627978.144615726] [robot4.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-1] [INFO] [1798627978.146436173] [robot4.controller_server]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1798627978.146475865] [MPPIController]: Deactivated MPPI Controller: MPPI_s2a30
+[controller_server-1] [INFO] [1798627978.146481397] [MPPIController]: Deactivated MPPI Controller: MPPI_s2a5
+[controller_server-1] [INFO] [1798627978.146484288] [MPPIController]: Deactivated MPPI Controller: MPPI_s1a5
+[controller_server-1] [INFO] [1798627978.146489985] [MPPIController]: Deactivated MPPI Controller: MPPI_s1a30
+[controller_server-1] [INFO] [1798627978.146527755] [robot4.local_costmap.local_costmap]: Deactivating
+[planner_server-3] [INFO] [1798627978.152454709] [robot4.global_costmap.global_costmap]: start
+[planner_server-3] [ERROR] [1798627978.152733504] [robot4.global_costmap.global_costmap]: Caught exception in callback for transition 13
+[planner_server-3] [ERROR] [1798627978.152744214] [robot4.global_costmap.global_costmap]: Original error: could not create subscription: rcl node's context is invalid, at ./src/rcl/node.c:404
+[planner_server-3] [ERROR] [1798627978.152774561] [robot4.global_costmap.global_costmap]: Failed to finish transition 3. Current state is now: errorprocessing (Could not publish transition: publisher's context is invalid, at ./src/rcl/publisher.c:423, at ./src/rcl_lifecycle.c:368)
+[planner_server-3] [ERROR] [1798627978.152795659] [robot4.planner_server]: Failed to finish transition 3. Current state is now: inactive (Could not publish transition: publisher's context is invalid, at ./src/rcl/publisher.c:423, at ./src/rcl_lifecycle.c:368)
+[robot4-3] [parameter_bridge-24] [INFO] [1798627978.129150197] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [motion_control-33] [INFO] [1798627978.129155383] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-2] [INFO] [1798627978.155285399] [robot4.smoother_server]: Cleaning up
+[collision_monitor-9] [INFO] [1798627978.158062080] [robot4.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[velocity_smoother-8] [INFO] [1798627978.167541889] [robot4.velocity_smoother]: Destroying
+[behavior_server-5] [INFO] [1798627978.171020436] [robot4.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[robot4-3] [robot_state_publisher-3] [INFO] [1798627978.129086963] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-11] [INFO] [1798627978.129200659] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-32] [INFO] [1798627978.129249076] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-26] [INFO] [1798627978.129247516] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [mock_publisher-37] [INFO] [1798627978.129252445] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-16] [INFO] [1798627978.129645175] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-19] [INFO] [1798627978.129110503] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-27] [INFO] [1798627978.130139140] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-25] [INFO] [1798627978.130182250] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [turtlebot4_gz_hmi_node-29] [INFO] [1798627978.130500896] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798627978.131197749] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-12] [INFO] [1798627978.131343981] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798627978.132202499] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-15] [INFO] [1798627978.132615603] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-20] [INFO] [1798627978.133577803] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [robot_state-38] [INFO] [1798627978.135103803] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [wheel_status_publisher-36] [INFO] [1798627978.135426482] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-10] [INFO] [1798627978.135829914] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-9] [INFO] [1798627978.136423717] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-44] [INFO] [1798627978.138338862] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-14] [INFO] [1798627978.139270320] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-31] [INFO] [1798627978.140070612] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [pose_republisher_node-41] [INFO] [1798627978.141305779] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO] [1798627978.224541270] [robot4.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[robot4-3] [interface_buttons_node-43] [INFO] [1798627978.142720936] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [kidnap_estimator_publisher-39] [INFO] [1798627978.144802987] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [sensors_node-42] [INFO] [1798627978.145239439] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [ui_mgr-40] [INFO] [1798627978.146263868] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-45] [INFO] [1798627978.146990766] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-8] [INFO] [1798627978.149595373] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-9] [INFO] [1798627978.265787929] [robot4.collision_monitor]: Destroying
+[opennav_docking-10] [INFO] [1798627978.271710981] [robot4.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[waypoint_follower-7] [INFO] [1798627978.274121942] [robot4.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[route_server-4] [INFO] [1798627978.278100502] [robot4.route_server]: Destroying bond (route_server) to lifecycle manager.
+[controller_server-1] [INFO] [1798627978.293727473] [robot4.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1798627978.306500474] [robot4.controller_server]: Cleaning up
+[controller_server-1] [INFO] [1798627978.306554755] [robot4.controller_server]: Cleaning up controller: ShimDWB of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-1] [INFO] [1798627978.306681943] [robot4.controller_server]: Cleaning up controller: Graceful of type graceful_controller::GracefulController
+[controller_server-1] [INFO] [1798627978.306720085] [robot4.controller_server]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1798627978.316685139] [MPPIController]: Cleaned up MPPI Controller: MPPI_s2a30
+[controller_server-1] [INFO] [1798627978.324400448] [MPPIController]: Cleaned up MPPI Controller: MPPI_s2a5
+[controller_server-1] [INFO] [1798627978.329464538] [MPPIController]: Cleaned up MPPI Controller: MPPI_s1a5
+[opennav_docking-10] [INFO] [1798627978.335493925] [robot4.docking_server]: Destroying
+[controller_server-1] [INFO] [1798627978.335547989] [MPPIController]: Cleaned up MPPI Controller: MPPI_s1a30
+[route_server-4] [INFO] [1798627978.337577702] [robot4.route_server]: Destroying
+[controller_server-1] [INFO] [1798627978.337653555] [robot4.local_costmap.local_costmap]: Cleaning up
+[smoother_server-2] [INFO] [1798627978.340661303] [robot4.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[waypoint_follower-7] [INFO] [1798627978.340860600] [robot4.waypoint_follower]: Destroying
+[smoother_server-2] [INFO] [1798627978.345899309] [robot4.smoother_server]: Destroying
+[robot4-3] [INFO] [parameter_bridge-23]: process has finished cleanly [pid 176681]
+[planner_server-3] Warning: class_loader.ClassLoader: SEVERE WARNING!!! Attempting to unload library while objects created by this loader exist in the heap! You should delete your objects before attempting to unload the library or destroying the ClassLoader. The library will NOT be unloaded.
+[planner_server-3]          at line 127 in ./src/class_loader.cpp
+[planner_server-3] terminate called without an active exception
+[behavior_server-5] [INFO] [1798627978.356173602] [robot4.behavior_server]: Destroying
+[bt_navigator-6] [INFO] [1798627978.362152664] [robot4.bt_navigator]: Completed Cleaning up
+[bt_navigator-6] [INFO] [1798627978.362244864] [robot4.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-6] [INFO] [1798627978.368150582] [robot4.bt_navigator]: Destroying
+[controller_server-1] [INFO] [1798627978.368706991] [robot4.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[robot4-3] [INFO] [parameter_bridge-25]: process has finished cleanly [pid 176701]
+[controller_server-1] [INFO] [1798627978.377956908] [robot4.local_costmap.local_costmap]: Destroying
+[robot4-3] [INFO] [parameter_bridge-7]: process has finished cleanly [pid 176618]
+[controller_server-1] [INFO] [1798627978.380620709] [robot4.controller_server]: Destroying
+[robot4-3] [INFO] [parameter_bridge-22]: process has finished cleanly [pid 176673]
+[robot4-3] [INFO] [static_transform_publisher-31]: process has finished cleanly [pid 176730]
+[robot4-3] [INFO] [parameter_bridge-21]: process has finished cleanly [pid 176670]
+[robot4-3] [INFO] [static_transform_publisher-4]: process has finished cleanly [pid 176615]
+[robot4-3] [INFO] [parameter_bridge-10]: process has finished cleanly [pid 176639]
+[robot4-3] [INFO] [static_transform_publisher-44]: process has finished cleanly [pid 176899]
+[robot4-3] [INFO] [parameter_bridge-17]: process has finished cleanly [pid 176654]
+[robot4-3] [INFO] [parameter_bridge-19]: process has finished cleanly [pid 176660]
+[gazebo-1] [INFO] [1798627978.415073102] [robot4.controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1798627978.415140357] [robot4.controller_manager.pal_statistics]: publish_async_failures_ 0
+[robot4-3] [INFO] [mock_publisher-37]: process has finished cleanly [pid 176774]
+[gazebo-1] [INFO] [1798627978.416694695] [robot4.controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1798627978.416720298] [robot4.controller_manager.pal_statistics]: publish_async_failures_ 0
+[robot4-3] [INFO] [parameter_bridge-14]: process has finished cleanly [pid 176647]
+[robot4-3] [INFO] [parameter_bridge-12]: process has finished cleanly [pid 176642]
+[robot4-3] [INFO] [turtlebot4_gz_hmi_node-29]: process has finished cleanly [pid 176719]
+[robot4-3] [INFO] [parameter_bridge-16]: process has finished cleanly [pid 176653]
+[robot4-3] [INFO] [parameter_bridge-8]: process has finished cleanly [pid 176631]
+[robot4-3] [INFO] [robot_state_publisher-3]: process has finished cleanly [pid 176614]
+[robot4-3] [INFO] [static_transform_publisher-45]: process has finished cleanly [pid 176907]
+[robot4-3] [INFO] [parameter_bridge-26]: process has finished cleanly [pid 176705]
+[robot4-3] [INFO] [kidnap_estimator_publisher-39]: process has finished cleanly [pid 176806]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 176580]
+[robot4-3] [INFO] [static_transform_publisher-32]: process has finished cleanly [pid 176731]
+[robot4-3] [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 176612]
+[robot4-3] [INFO] [pose_republisher_node-41]: process has finished cleanly [pid 176844]
+[robot4-3] [INFO] [parameter_bridge-18]: process has finished cleanly [pid 176655]
+[robot4-3] [INFO] [ir_intensity_vector_publisher-35]: process has finished cleanly [pid 176740]
+[robot4-3] [INFO] [parameter_bridge-24]: process has finished cleanly [pid 176696]
+[robot4-3] [INFO] [interface_buttons_node-43]: process has finished cleanly [pid 176855]
+[robot4-3] [INFO] [parameter_bridge-15]: process has finished cleanly [pid 176650]
+[robot4-3] [INFO] [hazards_vector_publisher-34]: process has finished cleanly [pid 176735]
+[robot4-3] [INFO] [parameter_bridge-9]: process has finished cleanly [pid 176637]
+[robot4-3] [INFO] [parameter_bridge-20]: process has finished cleanly [pid 176667]
+[INFO] [collision_monitor-9]: process has finished cleanly [pid 177514]
+[robot4-3] [INFO] [wheel_status_publisher-36]: process has finished cleanly [pid 176745]
+[robot4-3] [INFO] [parameter_bridge-27]: process has finished cleanly [pid 176715]
+[robot4-3] [INFO] [parameter_bridge-11]: process has finished cleanly [pid 176640]
+[INFO] [velocity_smoother-8]: process has finished cleanly [pid 177513]
+[robot4-3] [INFO] [parameter_bridge-13]: process has finished cleanly [pid 176645]
+[robot4-3] [INFO] [robot_state-38]: process has finished cleanly [pid 176797]
+[robot4-3] [INFO] [ui_mgr-40]: process has finished cleanly [pid 176816]
+[INFO] [route_server-4]: process has finished cleanly [pid 177509]
+[INFO] [opennav_docking-10]: process has finished cleanly [pid 177515]
+[INFO] [waypoint_follower-7]: process has finished cleanly [pid 177512]
+[INFO] [smoother_server-2]: process has finished cleanly [pid 177507]
+[robot4-3] [INFO] [sensors_node-42]: process has finished cleanly [pid 176852]
+[gazebo-1] [1;36m[Dbg] [SignalHandler.cc:142] [0m[1;36mReceived signal[[0m[1;36m2[0m[1;36m].[0m
+[gazebo-1] [1;36m[Dbg] [ServerPrivate.cc:122] [0m[1;36mServer received signal[[0m[1;36m2[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:551] [0m[1;36mSensorsPrivate::RenderThread stopped[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [gz.cc:434] [0m[1;36mShutting down gz-sim-server[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m5[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m7[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m6[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[robot4-3] [INFO] [turtlebot4_node-28]: process has finished cleanly [pid 176716]
+[INFO] [behavior_server-5]: process has finished cleanly [pid 177510]
+[robot4-3] [INFO] [motion_control-33]: process has finished cleanly [pid 176734]
+[INFO] [bt_navigator-6]: process has finished cleanly [pid 177511]
+[INFO] [controller_server-1]: process has finished cleanly [pid 177506]
+[INFO] [gazebo-1]: process has finished cleanly [pid 176579]
+[ERROR] [planner_server-3]: process has died [pid 177508, exit code -6, cmd '/opt/ros/jazzy/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -r __ns:=/robot4 -p use_sim_time:=True --params-file /tmp/launch_params_n6p7ckan -r /robot4/global_costmap/scan:=/robot4/scan -r /robot4/local_costmap/scan:=/robot4/scan -r /tf:=tf -r /tf_static:=tf_static'].
+[robot4-3] [joint_state_publisher-2] Traceback (most recent call last):
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/joint_state_publisher/joint_state_publisher", line 33, in <module>
+[robot4-3] [joint_state_publisher-2]     sys.exit(load_entry_point('joint-state-publisher==2.4.3', 'console_scripts', 'joint_state_publisher')())
+[robot4-3] [joint_state_publisher-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/joint_state_publisher/joint_state_publisher.py", line 567, in main
+[robot4-3] [joint_state_publisher-2]     rclpy.spin(jsp)
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[robot4-3] [joint_state_publisher-2]     executor.spin_once()
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[robot4-3] [joint_state_publisher-2]     self._spin_once_impl(timeout_sec)
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[robot4-3] [joint_state_publisher-2]     handler, entity, node = self.wait_for_ready_callbacks(
+[robot4-3] [joint_state_publisher-2]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[robot4-3] [joint_state_publisher-2]     return next(self._cb_iter)
+[robot4-3] [joint_state_publisher-2]            ^^^^^^^^^^^^^^^^^^^
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[robot4-3] [joint_state_publisher-2]     raise ExternalShutdownException()
+[robot4-3] [joint_state_publisher-2] rclpy.executors.ExternalShutdownException
+[robot4-3] [ERROR] [joint_state_publisher-2]: process has died [pid 176613, exit code 1, cmd '/opt/ros/jazzy/lib/joint_state_publisher/joint_state_publisher --ros-args -r __node:=joint_state_publisher -r __ns:=/robot4 --params-file /tmp/launch_params_5l1mgszj -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [robot4-3]: process has finished cleanly [pid 176582]
+[lifecycle_manager-11] [ERROR] [1798627980.157247144] [robot4.lifecycle_manager_navigation]: Failed to change state for node: planner_server. Exception: planner_server/get_state service client: async_send_request failed.
+[lifecycle_manager-11] [ERROR] [1798627980.157376670] [robot4.lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[lifecycle_manager-11] [INFO] [1798627980.190193921] [robot4.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [lifecycle_manager-11]: process has finished cleanly [pid 177516]

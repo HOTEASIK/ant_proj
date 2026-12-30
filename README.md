@@ -1,7 +1,17 @@
 # ant_proj
 
-AMR 1대의 단독 주행. `로직 요약.drawio`의 **AMR(단독)** 쪽을 도면의 스크립트 구성대로 만들었다.
+AMR 1대의 단독 주행. [`로직 요약.drawio`](<solo_research/docs/flowcharts/로직 요약.drawio>)의 **AMR(단독)** 쪽을 도면의 스크립트 구성대로 만들었다.
 시뮬레이션까지만 확인했다. **실제 로봇에서는 아직 켜 본 적이 없다.**
+
+## 폴더
+| 폴더 | 내용 |
+|---|---|
+| `src/ant_solo/` | 단독 주행 코드, 실행 파일, 시뮬레이션 점검, 시험 |
+| `src/ant_interfaces/` | PC 안에서만 쓰는 메시지, 서비스, 액션 |
+| `maps/` | SLAM으로 만든 지도 (2026-12-30) |
+| `solo_research/` | 조사, 기준 문서, 도면, 실험 기록. 소개는 [`solo_research/README.md`](solo_research/README.md) |
+
+`solo_research/`에는 `COLCON_IGNORE`가 있어 빌드하지 않는다. 코드를 처음 읽는다면 `drive_logic.py`부터 본다.
 
 ## 파일과 도면
 | 도면 | 파일 (`src/ant_solo/ant_solo/`) | 하는 일 |
@@ -14,7 +24,7 @@ AMR 1대의 단독 주행. `로직 요약.drawio`의 **AMR(단독)** 쪽을 도�
 | 공통 1, 2, 3, 4, 5, 8, 9 | `depart_check`, `undock`, `dock`, `localize_check`, `wait_clear`, `report_stop`, `cancel_goals` | 도면의 공통 부품 |
 | 장애물 분류 | `obstacle.py` | 점 → 묶음 → 속도, 남은 틈 |
 | (관제의 대역) | `solo_planner.py`, 계산은 `path_core.py` | 관제 `fleet_planner.py`가 생길 때까지 경로를 만듦 |
-| 지도, 일치율 | `map_db`, `map_loader`, `match_node` | `단독주행_기술조사/주행/`과 같은 동작 (읽기 쉽게 다시 씀) |
+| 지도, 일치율 | `map_db`, `map_loader`, `match_node` | `solo_research/driving/`과 같은 동작 (읽기 쉽게 다시 씀) |
 
 값은 모두 `params.py`에 있다. 문서에 없어 새로 정한 값에는 `제안`이라고 적었다.
 
@@ -25,7 +35,7 @@ source /opt/ros/jazzy/setup.bash && colcon build --symlink-install && source ins
 # 계산과 순서 시험 (ROS 통신 없음, 약 2초)
 PYTHONPATH=$PWD/src/ant_solo:$PWD/src/ant_solo/test:$PYTHONPATH PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /usr/bin/python3 -m pytest -q src/ant_solo/test
 
-# 시뮬레이션 (도메인 79, 이 PC 안에서만 통신)
+# 시뮬레이션 (도메인 79, 이 PC 안에서만 통신). ~/claude/arena_world와 solo_research/가 필요하다
 src/ant_solo/sim/sim.sh                                      # 터미널 1. "SIM: 준비됨"까지 기다림
 src/ant_solo/sim/sim.sh env /usr/bin/python3 check.py        # 터미널 2. 전체 점검
 ```
@@ -46,3 +56,15 @@ src/ant_solo/sim/sim.sh env /usr/bin/python3 check.py        # 터미널 2. 전�
 - 경로는 꺾이는 점마다 멈춰서 돈다. 부드러운 곡선보다 느리지만 따라가기 쉽다.
 - 낮은 물체 찾기 [후보]는 값(`low_height_max`, `scan_match_dist`)이 미정이라 만들지 않았다.
 - `rotate_clear_m` 0.30 m, `dock_retry_max` 3회는 문서에서 미정인 값이다. 시작값으로 넣었으니 정해야 한다.
+
+## Controller 비교 실험 (진행 중)
+Nav2 기본 Controller 5가지를 Gazebo에서 비교한다. 계획, 실행, 결과는 `solo_research/experiments/nav2_plugins/`에 있다.
+
+| 단계 | 상태 (2026-12-30) |
+|---|---|
+| 예선 80회 | 끝. 충돌 0회. MPPI, RPP, Graceful 통과. DWB와 Rotation Shim + DWB는 좁은 틈에서 탈락 |
+| 맵별 주행과 녹화 | 예정 |
+| 본선 360회 | 예정 |
+| 가림 단계 180회 (가는 길을 막는 정도) | 예정 |
+
+모두 시뮬레이션 결과이고 LiDAR로 했다. 깊이 카메라로 바꾼 뒤 다시 확인해야 한다. 영상(`*.mp4`)은 커서 git에 올리지 않는다.

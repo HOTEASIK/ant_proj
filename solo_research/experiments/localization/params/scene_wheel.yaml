@@ -1,0 +1,20 @@
+objects:
+- model: turtlebot4_parked
+  name: robot3_parked
+  x: 1.11
+  y: 8.53
+  yaw: 1.5708
+robots:
+- camera:
+    height: 32
+    hz: 1
+    width: 32
+  name: robot4
+  type: real
+  wheels:
+    radius: 1.03
+    separation: 1.05
+  x: 2.53
+  y: 8.53
+  yaw: 1.5708
+world: mdf_arena

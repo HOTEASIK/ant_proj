@@ -1,7 +1,7 @@
 #!/bin/bash
 # 경기장 시뮬레이션 + 단독 주행 전체. 도메인 79, 이 PC 안에서만 통신한다. 끝내기: Ctrl+C
-# 필요한 것: ~/claude/arena_world, 단독주행_기술조사/실험 (EXP로 위치를 바꿀 수 있음)
-cd "$(dirname "$0")"; EXP=${EXP:-$HOME/Desktop/단독주행_기술조사/실험}; W=$HOME/claude/arena_world
+# 필요한 것: ~/claude/arena_world, solo_research/experiments (EXP로 위치를 바꿀 수 있음)
+cd "$(dirname "$0")"; EXP=${EXP:-$(cd ../../../solo_research/experiments && pwd)}; W=$HOME/claude/arena_world
 source "$EXP/nav2_plugins/env.sh"; source ../../../install/setup.bash; export GZ_PARTITION=antsolo
 mkdir -p ~/.cache/antsolo; cp "$EXP/localization/loopback.xml" ~/.cache/antsolo/; export FASTRTPS_DEFAULT_PROFILES_FILE=$HOME/.cache/antsolo/loopback.xml
 [ "$1" = env ] && { shift; exec "$@"; }      # sim.sh env <명령>: 같은 격리 환경에서 명령 하나만 실행
@@ -18,6 +18,6 @@ for i in 1 2 3; do
 done
 /usr/bin/python3 "$EXP/arena/wait_odom.py" 5 || { echo "SIM: 실패 - odom 없음"; exit 1; }
 /usr/bin/python3 fake_inputs.py --ros-args -r __ns:=/robot4 -r /tf:=tf -r /tf_static:=tf_static -p use_sim_time:=true &
-ros2 launch ant_solo nav2.launch.py db:="${DB:-$EXP/../데이터/ant.db}" namespace:=robot4 use_sim_time:=true lock:=true &
+ros2 launch ant_solo nav2.launch.py db:="${DB:-$EXP/../data/ant.db}" namespace:=robot4 use_sim_time:=true lock:=true &
 echo "SIM: 준비됨"
 wait

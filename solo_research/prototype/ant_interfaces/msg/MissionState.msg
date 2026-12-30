@@ -1,0 +1,9 @@
+std_msgs/Header header
+string mission_id
+string phase
+string state
+string reason
+bool has_cargo
+uint8 blocked_count
+float32 distance_remaining
+float32 eta_s

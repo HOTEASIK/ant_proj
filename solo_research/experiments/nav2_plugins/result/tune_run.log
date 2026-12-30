@@ -1,0 +1,29 @@
+19:13:19 블록 1000 시도 1: 오류 1: [WARN] [1798625581.044114625] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798625581.044141648] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 4, 34초
+19:16:52 블록 1000 시도 2: 끝, 남은 것 0, 213초
+19:20:19 블록 1001 시도 1: 끝, 남은 것 0, 207초
+19:20:52 블록 1002 시도 1: 오류 1: [WARN] [1798626033.890648033] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798626033.890687459] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 4, 33초
+19:24:22 블록 1002 시도 2: 끝, 남은 것 0, 210초
+19:25:10 블록 1003 시도 1: 오류 1: [WARN] [1798626277.165448993] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798626277.165485546] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 4, 48초
+19:28:33 블록 1003 시도 2: 끝, 남은 것 0, 203초
+못 끝낸 블록: 없음
+# tune: 16회, 방식 4개
+
+| 방식 | 상황 | 횟수 | 성공 (95% 구간) | 충돌 | 멈춘 로봇에 사람이 부딪힘 | 최소 거리 m | 시간 s | 가감속 | 회전 흔들림 | 최고 속도 | CPU % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| MPPI_s1a30 | T1 | 4 | 4/4 (40–100%) | 0 | 0 | 0.36 | 48.88 | 0.04 | 4.75 | 0.17 | 21.55 |
+| MPPI_s1a5 | T1 | 4 | 4/4 (40–100%) | 0 | 0 | 0.31 | 52.50 | 0.03 | 3.73 | 0.18 | 20.70 |
+| MPPI_s2a30 | T1 | 4 | 4/4 (40–100%) | 0 | 0 | 0.34 | 29.25 | 0.11 | 4.03 | 0.30 | 21.70 |
+| MPPI_s2a5 | T1 | 4 | 4/4 (40–100%) | 0 | 0 | 0.35 | 31.44 | 0.07 | 2.92 | 0.30 | 20.95 |
+
+탈락: MPPI_s1a30 (최고 속도 0.17 m/s (기준 0.27)); MPPI_s1a5 (최고 속도 0.18 m/s (기준 0.27))
+1위: MPPI_s2a5
+2위: MPPI_s2a30

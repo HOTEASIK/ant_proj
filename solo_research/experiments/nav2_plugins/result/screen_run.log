@@ -1,0 +1,78 @@
+19:36:09 블록 100 시도 1: 오류 1: [WARN] [1798626939.073203404] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798626939.073273943] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 41초
+19:36:53 블록 100 시도 2: 오류 1: [WARN] [1798626984.228604982] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798626984.228648684] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 44초
+19:48:30 블록 100 시도 3: 오류 1: v': '0', 'cpu_pct': '10.1', 'rtf': '1.0', 'config': '4ae16c0348'}
+{'controller': 'Graceful', 'scene': 'T2', 'block': '100', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.236', 'time_s': '29.44', 'goal_err': '0.223', 'acc95': '0.181', 'wz_rough': '7.28', 'vmax': '0.3', 'recov': '0', 'cpu_pct': '10.2', 'rtf': '1.0', 'config': '4ae16c0348'}
+gz set_pose 실패
+, 남은 것 4, 697초
+19:49:22 블록 101 시도 1: 오류 1: [WARN] [1798627724.192418561] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627724.192458604] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 51초
+19:50:04 블록 101 시도 2: 오류 1: [WARN] [1798627773.597681548] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627773.597718083] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 42초
+19:50:49 블록 101 시도 3: 오류 1: [WARN] [1798627818.925781191] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627818.925841668] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 45초
+19:51:30 블록 102 시도 1: 오류 1: [WARN] [1798627861.038562424] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627861.038602135] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 41초
+19:52:15 블록 102 시도 2: 오류 1: [WARN] [1798627905.140378434] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627905.140411095] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 45초
+19:53:03 블록 102 시도 3: 오류 1: [WARN] [1798627950.085249589] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627950.085295390] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 48초
+19:53:50 블록 103 시도 1: 오류 1: [WARN] [1798627997.665670285] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798627997.665702122] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 47초
+19:54:37 블록 103 시도 2: 오류 1: [WARN] [1798628044.635105264] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798628044.635150981] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+gz create 실패
+, 남은 것 20, 48초
+19:56:46 블록 103 시도 3: 오류 1:  '0', 'cpu_pct': '10.2', 'rtf': '1.0', 'config': '4ae16c0348'}
+{'controller': 'MPPI_s2a5', 'scene': 'T2', 'block': '103', 'dir': '1', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.282', 'time_s': '34.66', 'goal_err': '0.157', 'acc95': '0.079', 'wz_rough': '3.64', 'vmax': '0.303', 'recov': '0', 'cpu_pct': '20.0', 'rtf': '1.0', 'config': '4ae16c0348'}
+gz set_pose 실패
+, 남은 것 18, 129초
+못 끝낸 블록: [100, 101, 102, 103]
+# screen: 18회, 방식 5개
+
+| 방식 | 상황 | 횟수 | 성공 (95% 구간) | 충돌 | 멈춘 로봇에 사람이 부딪힘 | 최소 거리 m | 시간 s | 가감속 | 회전 흔들림 | 최고 속도 | CPU % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| DWB | T1 | 1 | 1/1 (2–100%) | 0 | 0 | 0.38 | 28.20 | 0.10 | 11.56 | 0.30 | 13.00 |
+| DWB | T3 | 1 | 0/1 (0–98%) | 0 | 0 | 0.45 | 90.00 | 0.05 | 24.67 | 0.30 | 13.20 |
+| DWB | T4 | 1 | 1/1 (2–100%) | 0 | 0 | 0.35 | 28.01 | 0.28 | 11.02 | 0.30 | 13.00 |
+| Graceful | T1 | 1 | 1/1 (2–100%) | 0 | 0 | 0.31 | 28.79 | 0.15 | 5.96 | 0.31 | 10.10 |
+| Graceful | T2 | 2 | 2/2 (16–100%) | 0 | 0 | 0.26 | 32.27 | 0.23 | 6.55 | 0.30 | 10.20 |
+| Graceful | T3 | 1 | 1/1 (2–100%) | 0 | 0 | 0.34 | 23.78 | 0.40 | 5.77 | 0.30 | 10.10 |
+| Graceful | T4 | 1 | 1/1 (2–100%) | 0 | 0 | 0.34 | 31.65 | 0.22 | 8.43 | 0.30 | 10.10 |
+| MPPI_s2a5 | T1 | 1 | 1/1 (2–100%) | 0 | 0 | 0.35 | 30.59 | 0.06 | 2.99 | 0.30 | 19.80 |
+| MPPI_s2a5 | T2 | 1 | 1/1 (2–100%) | 0 | 0 | 0.28 | 34.66 | 0.08 | 3.64 | 0.30 | 20.00 |
+| MPPI_s2a5 | T3 | 1 | 1/1 (2–100%) | 0 | 0 | 0.32 | 21.92 | 0.06 | 2.62 | 0.29 | 19.40 |
+| MPPI_s2a5 | T4 | 1 | 1/1 (2–100%) | 0 | 0 | 0.31 | 38.00 | 0.08 | 4.31 | 0.31 | 19.10 |
+| RPP | T1 | 1 | 1/1 (2–100%) | 0 | 0 | 0.38 | 26.99 | 0.10 | 4.08 | 0.30 | 10.20 |
+| RPP | T3 | 1 | 1/1 (2–100%) | 0 | 0 | 0.29 | 17.00 | 0.12 | 3.59 | 0.30 | 10.20 |
+| RPP | T4 | 1 | 1/1 (2–100%) | 0 | 0 | 0.32 | 28.80 | 0.36 | 5.53 | 0.30 | 10.20 |
+| ShimDWB | T1 | 1 | 1/1 (2–100%) | 0 | 0 | 0.30 | 26.83 | 0.11 | 8.54 | 0.30 | 12.80 |
+| ShimDWB | T3 | 1 | 0/1 (0–98%) | 0 | 0 | 0.34 | 90.00 | 0.05 | 41.76 | 0.30 | 12.80 |
+| ShimDWB | T4 | 1 | 1/1 (2–100%) | 0 | 0 | 0.33 | 31.46 | 0.29 | 13.04 | 0.30 | 12.50 |
+
+탈락: 없음
+**아직 횟수를 다 채우지 못했다. 아래 순위는 참고용이고 판정이 아니다.**
+1위: DWB (최소 거리)
+2위: MPPI_s2a5 (회전 흔들림)
+3위: RPP (회전 흔들림)
+4위: ShimDWB (가감속)
+5위: Graceful (남은 하나)

@@ -1,0 +1,6 @@
+[WARN] [1798628092.209151766] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798628092.209189516] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+준비
+{'controller': 'Graceful', 'scene': 'T2', 'block': '103', 'dir': '1', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.276', 'time_s': '35.1', 'goal_err': '0.248', 'acc95': '0.274', 'wz_rough': '5.83', 'vmax': '0.301', 'recov': '0', 'cpu_pct': '10.2', 'rtf': '1.0', 'config': '4ae16c0348'}
+{'controller': 'MPPI_s2a5', 'scene': 'T2', 'block': '103', 'dir': '1', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.282', 'time_s': '34.66', 'goal_err': '0.157', 'acc95': '0.079', 'wz_rough': '3.64', 'vmax': '0.303', 'recov': '0', 'cpu_pct': '20.0', 'rtf': '1.0', 'config': '4ae16c0348'}
+gz set_pose 실패

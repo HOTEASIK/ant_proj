@@ -3,3 +3,10 @@ install/
 log/
 __pycache__/
 .pytest_cache/
+
+# solo_research
+.venv/
+solo_research/prototype/data/
+*.db-shm
+*.db-wal
+*.mp4

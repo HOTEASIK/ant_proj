@@ -1,0 +1,7 @@
+[WARN] [1798628564.806817233] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798628564.806876067] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+준비
+{'controller': 'MPPI_s2a5', 'scene': 'T2', 'block': '100', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.235', 'time_s': '31.94', 'goal_err': '0.228', 'acc95': '0.057', 'wz_rough': '3.1', 'vmax': '0.304', 'recov': '0', 'cpu_pct': '21.2', 'rtf': '0.99', 'config': '4ae16c0348'}
+{'controller': 'ShimDWB', 'scene': 'T2', 'block': '100', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.238', 'time_s': '27.62', 'goal_err': '0.16', 'acc95': '0.122', 'wz_rough': '9.1', 'vmax': '0.306', 'recov': '0', 'cpu_pct': '15.0', 'rtf': '1.0', 'config': '4ae16c0348'}
+{'controller': 'RPP', 'scene': 'T2', 'block': '100', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.202', 'time_s': '27.09', 'goal_err': '0.154', 'acc95': '0.11', 'wz_rough': '4.07', 'vmax': '0.3', 'recov': '0', 'cpu_pct': '12.1', 'rtf': '1.0', 'config': '4ae16c0348'}
+{'controller': 'DWB', 'scene': 'T2', 'block': '100', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.228', 'time_s': '26.64', 'goal_err': '0.179', 'acc95': '0.116', 'wz_rough': '10.83', 'vmax': '0.3', 'recov': '0', 'cpu_pct': '15.4', 'rtf': '1.0', 'config': '4ae16c0348'}

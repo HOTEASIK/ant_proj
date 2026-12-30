@@ -15,7 +15,7 @@ from ant_interfaces.action import Drive
 from ant_interfaces.msg import FleetProgress
 from ant_interfaces.srv import ResumeMission
 from ant_solo.ros_util import LATCHED, pose3, to_pose
-sys.path.insert(0, os.path.expanduser('~/Desktop/단독주행_기술조사/실험/nav2_plugins')); import arena
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), '../../../solo_research/experiments/nav2_plugins')); import arena
 from gz.transport13 import Node as Gz
 from gz.msgs10.boolean_pb2 import Boolean
 from gz.msgs10.entity_factory_pb2 import EntityFactory

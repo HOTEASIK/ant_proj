@@ -1,0 +1,5 @@
+[WARN] [1798631818.304453215] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798631818.304504816] [rcl]: 'localhost_only' is disabled, 'automatic_discovery_range' and 'static_peers' will be used.
+준비
+{'controller': 'MPPI_s2a5', 'scene': 'arena_M1', 'block': '3000', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.28', 'time_s': '26.16', 'goal_err': '0.089', 'acc95': '0.097', 'wz_rough': '2.77', 'vmax': '0.303', 'recov': '0', 'cpu_pct': '21.7', 'rtf': '0.8', 'config': '4ae16c0348'}
+{'controller': 'ShimDWB', 'scene': 'arena_M1', 'block': '3000', 'dir': '0', 'status': 'ok', 'success': '1', 'collision': '0', 'bumped': '0', 'min_gap': '0.263', 'time_s': '24.05', 'goal_err': '0.123', 'acc95': '0.201', 'wz_rough': '6.55', 'vmax': '0.304', 'recov': '0', 'cpu_pct': '15.1', 'rtf': '0.99', 'config': '4ae16c0348'}

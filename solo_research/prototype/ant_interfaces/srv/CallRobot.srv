@@ -1,0 +1,10 @@
+string request_id
+string worker_id
+ItemQuantity[] items
+string zone_id
+builtin_interfaces/Time requested_at
+---
+bool accepted
+string mission_id
+string reason
+float32 eta_s

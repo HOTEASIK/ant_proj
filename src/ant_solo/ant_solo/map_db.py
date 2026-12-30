@@ -17,8 +17,9 @@ import time
 
 import yaml
 
-# 새 DB를 만들 때 쓰는 테이블 정의 (단독주행_기술조사/데이터/schema.sql)
-SCHEMA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '데이터', 'schema.sql')
+# 새 DB를 만들 때 쓰는 테이블 정의 (solo_research/data/schema.sql)
+HERE = os.path.dirname(os.path.realpath(__file__))
+SCHEMA = os.path.join(HERE, '..', '..', '..', 'solo_research', 'data', 'schema.sql')
 
 # 지도 한 장을 넣는 명령. ?의 자리에 값이 차례로 들어간다
 INSERT_MAP = """

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ static_url('style.css') }}">
+</head>
+<body class="{% block page %}{% endblock %}"
+      data-robot-connected="{{ robot_connected | lower }}"
+      data-max-payload="{{ max_payload }}"
+      data-robot-timeout="{{ robot_timeout }}">
+  {% block content %}{% endblock %}
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="{{ static_url('common.js') }}"></script>
+  {% block script %}{% endblock %}
+</body>
+</html>

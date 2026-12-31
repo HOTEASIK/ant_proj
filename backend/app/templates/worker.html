@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}작업자 화면{% endblock %}
+{% block page %}worker{% endblock %}
+{% block content %}
+<header class="top">
+  <div>
+    <h1>작업자 화면</h1>
+    <p id="who">&nbsp;</p>
+  </div>
+  <div class="top-side">
+    <span id="session" class="badge">연결 중</span>
+    <button id="logout" class="plain">로그아웃</button>
+  </div>
+</header>
+<main>
+  <div class="stack">
+  <section class="card">
+    <h2>터틀봇 호출</h2>
+    <form id="call-form">
+      <label>내가 있는 구역<select name="dest_zone" required></select></label>
+      <label>필요한 자재<select name="material_id" required></select></label>
+      <label>수량<input name="quantity" type="number" inputmode="numeric" min="1" value="1" required></label>
+      <p class="hint" id="call-hint"></p>
+      <button class="primary">호출하기</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>내 배송</h2>
+    <div id="deliveries"><p class="empty">불러오는 중입니다</p></div>
+  </section>
+  </div>
+  <div class="stack">
+  <section class="card">
+    <h2>터틀봇 현재 위치</h2>
+    <p class="hint">구역을 누르면 호출할 구역으로 선택됩니다</p>
+    {% include "map.html" %}
+  </section>
+  </div>
+</main>
+<div class="stop-bar">
+  <p id="stop-note"></p>
+  <button id="stop" class="stop">비상정지</button>
+  <button id="release" class="release" hidden>비상정지 해제</button>
+</div>
+{% endblock %}
+{% block script %}<script src="{{ static_url('worker.js') }}"></script>{% endblock %}

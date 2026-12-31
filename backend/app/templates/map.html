@@ -1,0 +1,15 @@
+{# 현장 지도. DB에 맵이 있으면 common.js의 loadMap이 map-default를 숨기고 그 맵을 반듯하게 그린다.
+   map-default는 맵이 없을 때의 기본 그림: 1m = 100, 왼쪽 아래가 (0, 0). 구역은 drawZones, 로봇은 drawRobots가 그린다 #}
+<svg id="map" class="map" viewBox="-12 -12 774 257" role="img" aria-label="현장 지도와 로봇 위치">
+  <path id="map-floor" class="floor"/>
+  <g id="map-default">
+  <path class="floor" d="M0 0H333V18H404V0H750V233H0Z"/>
+  <path class="wall" d="M404 0V141M404 5H454V0"/>
+  <text x="368" y="46">기둥</text>
+  <circle class="stand" cx="416" cy="188" r="4"/><text x="416" y="221">스탠드</text>
+  </g>
+  <g id="map-zones"></g>
+  <g id="map-draft"></g>
+  <g id="map-robots"></g>
+</svg>
+<p class="hint" id="map-note"></p>

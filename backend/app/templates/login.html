@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}로그인 · 자재 배송 터틀봇{% endblock %}
+{% block page %}login{% endblock %}
+{% block content %}
+<main class="login-box">
+  <div class="brand">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="15" rx="2"/><path d="M24 6v15M5 26h38"/><circle cx="24" cy="34" r="9"/><circle cx="24" cy="34" r="2"/></svg>
+    <h1>자재 배송 터틀봇</h1>
+    <p>이름과 인부 ID로 들어오세요</p>
+  </div>
+  <form id="login-form" class="card">
+    <label>이름<input name="name" autocomplete="name" required maxlength="200" autofocus></label>
+    <label>인부 ID<input name="worker_id" type="number" inputmode="numeric" min="0" max="2147483647" required></label>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="primary">로그인</button>
+  </form>
+</main>
+{% endblock %}
+{% block script %}<script src="{{ static_url('login.js') }}"></script>{% endblock %}

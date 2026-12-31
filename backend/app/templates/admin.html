@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}관리자 화면{% endblock %}
+{% block page %}admin{% endblock %}
+{% block content %}
+<header class="top">
+  <div>
+    <h1>관리자 화면</h1>
+    <p><span id="who"></span> · <span id="session">연결 중</span></p>
+  </div>
+  <div class="stop-group">
+    <button id="logout" class="plain">로그아웃</button>
+    <div class="stop-box">
+      <button id="stop" class="stop">전체 비상정지</button>
+      <button id="release" class="release" hidden>비상정지 해제</button>
+      <p id="stop-note"></p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="card wide mode-card">
+    <div><h2>모드 전환</h2><p class="big" id="mode-now">-</p></div>
+    <div class="mode-buttons">
+      <button data-mode="밤">밤 모드로 전환 <small>밤 10시쯤</small></button>
+      <button data-mode="낮">낮 모드로 전환 <small>아침 6시쯤</small></button>
+    </div>
+  </section>
+  <section class="card refill">
+    <h2>보충할 자재 신청</h2>
+    <form id="refill-form">
+      <label>자재<select name="material_id" required></select></label>
+      <label>수량<input name="quantity" type="number" min="1" value="1" required></label>
+      <label>내려놓을 구역<select name="dest_zone" required></select></label>
+      <p class="hint" id="refill-hint"></p>
+      <button class="primary">신청하기</button>
+    </form>
+  </section>
+  <div class="stack">
+    <section class="card">
+      <h2>로봇 상태</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>로봇</th><th>상태</th><th>배터리</th><th>위치 (m)</th><th>마지막 수신</th><th>비상정지</th></tr></thead>
+        <tbody id="robots"></tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <h2>자재 재고</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>자재</th><th>남은 수량</th><th>전체 수량</th><th>1개 무게</th><th>옮기는 로봇</th></tr></thead>
+        <tbody id="materials"></tbody>
+      </table></div>
+    </section>
+  </div>
+  <section class="card wide">
+    <h2>로봇 카메라</h2>
+    <div id="cameras" class="cameras"></div>
+  </section>
+  <section class="card wide">
+    <h2>구역 지정</h2>
+    <div class="zoning">
+      <div>{% include "map.html" %}</div>
+      <div class="zone-side">
+        <form id="zone-form">
+          <p id="zone-step" role="status"></p>
+          <label>구역 이름<input name="name" required maxlength="30" autocomplete="off" placeholder="예: 1층 입구"></label>
+          <div class="row"><button type="button" class="plain" id="zone-clear">다시 그리기</button><button class="primary">저장</button></div>
+        </form>
+        <div class="scroll"><table>
+          <thead><tr><th>구역</th><th></th></tr></thead>
+          <tbody id="zones"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </section>
+  <section class="card wide">
+    <h2>배송 기록</h2>
+    <form id="filter" class="filter">
+      <label>날짜<select name="session_id"></select></label>
+      <label id="other-day" hidden>다른 날짜<input type="date" name="other_day"></label>
+      <label>모드<select name="mode"><option value="">전체</option><option>낮</option><option>밤</option></select></label>
+    </form>
+    <div class="scroll"><table>
+      <thead><tr><th>요청</th><th>모드</th><th>자재</th><th>수량</th><th>구역</th><th>인부</th><th>로봇</th><th>상태</th><th>도착</th><th>실패 이유</th><th>처리</th></tr></thead>
+      <tbody id="deliveries"></tbody>
+    </table></div>
+  </section>
+  <section class="card wide">
+    <h2>성능 분석</h2>
+    <div class="stats">
+      <div><p>ArUco 인식률</p><p class="big" id="aruco-rate">-</p><p id="aruco-count"></p></div>
+      <div><p>터틀봇 평균 이동 시간</p><p class="big" id="trip-avg">-</p><p id="trip-count"></p></div>
+    </div>
+  </section>
+</main>
+<dialog id="load-dialog">
+  <form id="load-form">
+    <h2>적재 확인</h2>
+    <p id="load-what"></p>
+    <label>적재 담당자<input name="operator" required maxlength="200"></label>
+    <label>실제로 실은 수량<input name="quantity" type="number" min="1" required></label>
+    <label class="check"><input name="allow_short" type="checkbox"> 모자라도 그대로 출발</label>
+    <p class="error" id="load-error" role="alert"></p>
+    <div class="row"><button type="button" class="plain" id="load-close">닫기</button><button class="primary">확인</button></div>
+  </form>
+</dialog>
+{% endblock %}
+{% block script %}<script src="{{ static_url('admin.js') }}"></script>{% endblock %}

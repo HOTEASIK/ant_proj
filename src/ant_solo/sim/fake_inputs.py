@@ -2,6 +2,7 @@
 
   1) obstacle_cloud: LiDAR 점 가운데 깊이 카메라가 볼 수 있는 것만 보낸다.
      진짜 깊이 영상이 아니므로, 이걸로 통과해도 실제 카메라에서 다시 확인해야 한다.
+     obstacle_clear_cloud: 같은 시야의 점을 먼 것까지 보낸다. 코스트맵이 치운 물체를 지울 때 쓴다.
   2) safety/heartbeat: 임무 노드가 보내는 '살아 있다' 신호
 """
 import math
@@ -22,6 +23,7 @@ from ant_solo.ros_util import transform
 PERIOD_S = 0.2                          # 5 Hz
 RANGE_MIN_M = 0.8                       # 깊이 카메라가 보는 거리
 RANGE_MAX_M = 2.5
+CLEAR_MAX_M = 3.0                       # 지우기용 점은 이 거리까지. 더 먼 점은 여기로 당긴다
 HALF_VIEW = math.radians(19.95)         # 좌우로 보는 각도의 절반
 POINT_HEIGHT_M = 0.19
 
@@ -34,6 +36,7 @@ class FakeInputs(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
 
         self.cloud_pub = self.create_publisher(PointCloud2, 'obstacle_cloud', qos_profile_sensor_data)
+        self.clear_pub = self.create_publisher(PointCloud2, 'obstacle_clear_cloud', 1)
         self.heartbeat_pub = self.create_publisher(Header, 'safety/heartbeat', qos_profile_sensor_data)
         self.create_subscription(LaserScan, 'scan', self.scan_callback, qos_profile_sensor_data)
 
@@ -68,12 +71,18 @@ class FakeInputs(Node):
         # 깊이 카메라가 볼 수 있는 점만 남긴다
         distance = np.hypot(points[:, 0], points[:, 1])
         angle = np.arctan2(points[:, 1], points[:, 0])
-        seen = (distance > RANGE_MIN_M) & (distance < RANGE_MAX_M) & (np.abs(angle) < HALF_VIEW)
-        points = points[seen]
+        seen = (distance > RANGE_MIN_M) & (np.abs(angle) < HALF_VIEW)
+        points, distance = points[seen], distance[seen]
 
-        header = Header(stamp=scan.header.stamp, frame_id='base_link')
+        # 지우기용 점: 먼 점은 같은 방향의 CLEAR_MAX_M 자리로 당긴다
+        clear = points * np.minimum(1.0, CLEAR_MAX_M / distance)[:, None]
+        self.publish_points(self.clear_pub, scan.header.stamp, clear)
+        self.publish_points(self.cloud_pub, scan.header.stamp, points[distance < RANGE_MAX_M])
+
+    def publish_points(self, publisher, stamp, points):
+        header = Header(stamp=stamp, frame_id='base_link')
         xyz = np.c_[points, np.full(len(points), POINT_HEIGHT_M)].astype(np.float32)
-        self.cloud_pub.publish(create_cloud_xyz32(header, xyz))
+        publisher.publish(create_cloud_xyz32(header, xyz))
 
 
 def main(args=None):

@@ -36,7 +36,7 @@ class Params:
     path_clear_soft_m: float = 0.50      # 제안: 가능하면 이만큼 띄운다
     look_ahead_m: float = 2.0            # 제안: 경로 위 장애물을 보는 거리
     map_wall_tol_m: float = 0.12         # 제안: 지도 벽에서 이 안의 점은 벽으로 본다
-    min_points: int = 6
+    min_points: int = 4                  # 10 cm 상자가 2 m에서 점 6–10개. 일부만 경로에 걸려도 잡게 4
     cluster_gap_m: float = 0.15
     track_window_s: float = 0.5
     moving_speed_min: float = 0.15

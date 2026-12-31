@@ -21,6 +21,7 @@ LOW = [n for n in SCENES if n not in ZONE]                # 아래쪽 방에서�
 LOWER = np.array([0.0, 4.35 - 8.78])                    # 1번 → 2번 웹캠의 자리 차이. 방향이 같아 장면을 그대로 옮기면 된다
 
 
+# path는 (시각, x, y)의 목록이고 그 사이는 곧게 걷는다
 def position(person, t):
     """그 시각의 (x, y, 보는 방향). 걷지 않으면 마지막으로 걷던 쪽을 본다."""
     path = person['path']; yaw = person.get('yaw', 0.0); x, y = path[0][1:]
@@ -52,6 +53,7 @@ def visible_fraction(cam, who, positions, boxes):
 
 def make(name, seed=0):
     """장면 하나. seed마다 자리, 속도, 시작 시각이 조금씩 다르다. 'low-'가 붙으면 같은 장면을 아래쪽 방(2번 웹캠 앞)에서 한다."""
+    # 아래쪽 방의 장면은 위쪽 방의 장면을 두 웹캠의 자리 차이만큼 옮긴 것이다
     if name.startswith('low-'):
         s = make(name[4:], seed); d = LOWER; s['name'] = name
         for p in s['people'].values():
@@ -65,6 +67,7 @@ def make(name, seed=0):
 
     def across(t, v, a=A, b=B, along=front):
         return [(0, *at(along, a)), (t, *at(along, a)), (t + abs(b - a) / v, *at(along, b))]
+    # P: 이름 → (옷, 움직임). worker가 작업자, a와 b가 다른 사람, cart는 카트
     P = {}
     if name == 'clear':
         P['worker'] = ('orange', [(0, .7, 8.0), (3, .7, 8.0), (3 + 2.6 / u(.5, .8), 1.9, 5.7)])

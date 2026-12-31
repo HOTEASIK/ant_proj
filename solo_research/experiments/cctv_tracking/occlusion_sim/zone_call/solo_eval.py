@@ -45,6 +45,7 @@ class SoloNav:
         assert self.job is None, '앞의 주행이 끝나기 전에 새 목표를 보냄'
         self.out = None; self.job = {'drive': lambda: drive(self.r, goal), 'dock': lambda: dock(self.r), 'undock': lambda: undock(self.r)}[kind](); self.log.append((round(self.now(), 1), kind, goal))
 
+    # [플로우차트 1쪽] "주행을 취소하고". 액션 서버가 취소를 마친 것처럼 바로 CANCELED를 낸다
     def cancel(self):
         self.log.append((round(self.now(), 1), 'cancel', None))
         if self.job: self.job.close(); self._end((False, 'CANCELED'))
@@ -69,10 +70,12 @@ def run(name, n_zones, when, how='button', limit=900):
         if r.now() - last[0] > .0999: last[0] = r.now(); people.update(r.now(), rec.boxes(clock()))        # 웹캠은 10 Hz
         return people.seen()
 
+    # [플로우차트 1쪽] "표식을 확인한다"의 더미. mission_node.py와 같은 규칙
     def verify(zone):
         where = [goal.zone_of(xy) for xy in rec.people(clock()).values()]
         return 'ARRIVED' if goal.zone_of(rec.caller(clock())) == zone else 'WRONG_MARKER' if zone in where else 'NO_MARKER'
     m = Mission(db, a['mission_id'], 'robot4', nav, goal, seen, verify); job = m.run(); helper = Helper(how); stood = []; wall = 9.; track = []
+    # 한 바퀴: 임무 한 걸음 → 사람 대신 누르기 → 주행 한 걸음 → 벽과의 거리 기록
     while r.now() - t0 < limit:
         try: next(job)
         except StopIteration: break
@@ -93,6 +96,7 @@ if __name__ == '__main__':
     a.add_argument('--how', default='button'); a.add_argument('--jobs', type=int, default=3); a.add_argument('--out', type=Path); a = a.parse_args(); todo = [(f'{s}_{k}', int(n), w, h) for h in a.how.split(',') for n in a.zones.split(',') for s in a.scenes.split(',') for k in a.seeds.split(',') for w in a.when.split(',')]; R = []
     with ProcessPoolExecutor(a.jobs) as ex:
         for q in ex.map(one, todo):
+            # 통과 조건: [플로우차트 4쪽]의 이유와 결과가 맞고, 도킹했고, 기다리는 동안 안 움직였고, 호출자의 구역에 갔고, 부딪히지 않음
             R.append(q); want = ('실패', 'NO_RECEIPT', True) if q['how'] == 'none' else ('완료', 'RECEIVED' if q['how'] == 'button' else 'RECEIVED_BUMPER', False)
             good = (q['status'], q['received'], q['returned']) == want and q['docked'] and q['moved_m'] < .01 and q['dest'] == q['caller_at'] and q['wall_m'] > 0 and q['thing_m'] > 0; q['ok'] = good
             print(f"{'통과' if good else '실패'} {q['zones']}구역 {q['name']:9} {q['when']:9} {q['how']:6} {q['called']} → {q['caller_at']}  들른 곳 {q['visited']} 취소 {q['canceled']}회  도착 {q['arrived_s']}초 전체 {q['total_s']}초  벽 {q['wall_m']} 물체 {q['thing_m']} m  {q['fail'] or ''}", flush=True)

@@ -1,4 +1,5 @@
 """mission.py 시험: 임무 순서. 주행은 정해진 시간이 지나면 도착하는 가짜를 쓴다."""
+# 플로우차트에서 보는 곳: 1쪽과 4쪽의 순서
 from call_data import accept, dummy_db, post_mission, zones
 from mission import Mission
 from helper import Helper
@@ -17,6 +18,7 @@ class Nav:
     def beep(s): s.log.append(('beep', None))
     def cancel(s): s.log.append(('cancel', None)); s.goal = None; s.out = (False, 'CANCELED')
     def result(s): return s.out
+    def redirect(s, goal): return False                     # 목표만 바꾸지 못하는 주행. 이때는 취소하고 다시 보낸다
     def step(s):
         s.t += .1
         if s.goal and s.locked: s.goal = None; s.out = (False, 'STOP_CMD')
@@ -130,3 +132,17 @@ def test_buttons_are_refused_at_the_wrong_time_or_from_the_wrong_person():
         if m.phase == 'LOADING': seen['early'] = m.confirm_receipt(m.d['_id'], '101')
         if m.phase == 'HANDOVER' and 'other' not in seen: seen.update(other=m.confirm_receipt(m.d['_id'], '102'), wrong=m.confirm_receipt('x', '101'), hold=m.hold_departure(m.d['_id'], '101'), unload=m.confirm_unload(m.d['_id'], 'LOADER:1'))
     m, nav, Z, d = world(lambda t: {1: 0}, hook=hook); assert seen == dict(early='WRONG_PHASE', other='NOT_OWNER', wrong='NOT_FOUND', hold='WRONG_PHASE', unload='WRONG_PHASE') and d['status'] == '완료'
+
+
+# ---- 실물용: 적재와 표식을 사람이 화면에서 확인한다 ----
+def test_waits_until_loading_is_confirmed_on_the_screen():
+    db = dummy_db(2); q = post_mission(db, 101, 'BOLT-M12', 2, '위쪽 방'); r = accept(db, q, 'T0'); Z = zones(db); nav = Nav(); ok = []; g = ZoneGoal(Z); g.call(0., '위쪽 방', {1: Z[0].stop[:2]})
+    answer = []; m = Mission(db, r['mission_id'], 'robot4', nav, g, lambda: {1: (Z[0].stop[:2], SEEN)}, lambda z: answer.pop() if answer else None, loaded=lambda: bool(ok), home=(1., 1., 0.), dock=False); job = m.run()
+    def run(s, phase):
+        for _ in range(int(s * 10)):
+            if next(job, 'end') == 'end': return
+            nav.step()
+        assert m.phase == phase
+    run(100, 'LOADING'); assert not m.cargo; ok.append(1); run(100, 'APPROACH'); assert m.cargo                    # 표식 확인도 답할 때까지 기다린다
+    answer.append('ARRIVED'); run(1, 'HANDOVER'); m.confirm_receipt(m.d['_id'], '101'); run(100, '')
+    assert m.d['status'] == '완료' and nav.log[-1] == ('drive', (1., 1., 0.)) and 'dock' not in [k for k, _ in nav.log]

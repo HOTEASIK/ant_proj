@@ -13,9 +13,11 @@ class Helper:
         if m.phase == 'HANDOVER':
             if self.how == 'button':
                 if s >= self.unload_s and m.receipt: m.confirm_receipt(m.d['_id'], m.requester)
+            # push: 두 번 밀기를 시작하는 때. 보류한 뒤에는 3초 쉬고 다시 두 번 민다
             elif self.how in ('bumper', 'hold'):
                 push = self.unload_s if self.held is None else self.held + 3
                 holding = self.how == 'hold' and self.held is None and 0 <= s - push - 3 < .2       # 두 번 민 뒤 약 2초에 다시 민다
                 m.bump(t, holding or any(a <= s - push < b for a, b in PUSH))
                 if self.how == 'hold' and self.held is None and s > push + 3.5: self.held = s
+        # [플로우차트 4쪽] "적재 담당이 '짐 내림 완료'를 누른다". loader=False면 누르지 않는다
         elif m.phase == 'UNLOADING' and self.loader and s >= self.unload_s: m.confirm_unload(m.d['_id'], 'LOADER:1')

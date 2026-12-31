@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>robot4 배송 시험</title>
+<style>
+body{font:18px/1.5 "Noto Sans KR","Noto Sans CJK KR",sans-serif;margin:0 auto;max-width:560px;padding:12px 12px 40px;color:#1a1a1a;background:#fff;word-break:keep-all}
+button{font:inherit;font-weight:700;width:100%;padding:16px;margin:5px 0;border:2px solid #1d4ed8;border-radius:8px;background:#eff6ff;color:#1d4ed8}
+#stop{position:sticky;top:8px;z-index:1;background:#b91c1c;border-color:#7f1d1d;color:#fff;font-size:24px;padding:20px}
+.warn{border-color:#c2410c;background:#fff7ed;color:#c2410c}h2{font-size:18px;margin:20px 0 4px}#now{font-size:22px;font-weight:700}.box{border:1px solid #ccc;border-radius:8px;padding:10px 14px;margin:10px 0}small,#log{color:#555;font-size:14px}[hidden]{display:none}
+</style>
+<button id="stop" onclick="go('stop')">정지</button>
+<div class="box"><div id="now">연결 중</div><div id="sub"></div><small id="who"></small></div>
+<div id="msg" class="box warn" hidden></div>
+<button id="resume" class="warn" onclick="confirm('풀면 로봇이 바로 이어서 움직일 수 있습니다. 주변이 비었나요?')&&go('resume')" hidden>정지 풀기</button>
+<div data-can="call" hidden><h2>호출: 작업자가 있는 구역</h2><div class="zones" data-do="call"></div></div>
+<div data-can="loaded" hidden><h2>적재 담당</h2><button onclick="go('loaded')">다 실었습니다 (누르면 출발)</button></div>
+<div data-can="moved" hidden><h2>작업자가 다른 구역으로 갔으면</h2><div class="zones" data-do="moved"></div></div>
+<div data-can="marker" hidden><h2>호출한 작업자가 여기 있나요?</h2><button onclick="go('marker','ok')">맞습니다</button><button class="warn" onclick="go('marker','none')">없습니다</button></div>
+<div data-can="go" hidden><button class="warn" onclick="confirm('막는 것이 사람이 아니고 로봇에 닿지 않는 것을 눈으로 확인했나요? 누르면 바로 움직입니다.')&&go('go')">물체를 확인했습니다 (누르면 출발)</button></div>
+<div data-can="receipt" hidden><h2>작업자</h2><button onclick="go('receipt')">모두 내렸습니다 (누르면 출발)</button><small>또는 앞 범퍼를 발로 짧게 두 번 밀기</small></div>
+<div data-can="hold" hidden><button class="warn" onclick="go('hold')">아직 내리는 중</button></div>
+<div data-can="unload" hidden><h2>적재 담당</h2><button onclick="go('unload')">짐 내림 완료 (누르면 출발)</button></div>
+<h2>기록</h2><div id="log"></div>
+<script>
+const K=new URLSearchParams(location.search).get('k')||'',$=i=>document.getElementById(i);let sig='',bad=0;
+const P={'':'대기 중',TO_LOAD:'적재 위치로 가는 중',LOADING:'싣는 중',TO_WORKER:'작업자에게 가는 중',APPROACH:'호출자 확인',HANDOVER:'물건 내리는 중',TO_RETURN:'짐을 되가져가는 중',UNLOADING:'되가져온 짐 내리는 중',TO_DOCK:'돌아가는 중'};
+const R={CENTER_BLOCKED:'구역 가운데에 물체가 있어 둘레 세 곳에서 찾음',CORNER_MOVED:'찾을 자리에 물체가 있어 더 바깥으로 감',CORNER_VIA:'물체 사이의 경유점을 지나서 감',CORNER_BLOCKED:'막힌 자리를 건너뜀',ZONE_BLOCKED:'물체 때문에 구역을 보지 못함',UNLOAD_PENDING:'내림 확인을 기다림',RECEIVED_BUMPER:'범퍼로 확인함',RECEIVED_MOTION:'모션으로 확인함',TOO_CLOSE:'물체가 너무 가까움. 치우거나 로봇을 옮길 것',RECEIVED:'버튼으로 확인함',UNLOAD_HELD:'출발을 보류함',NO_RECEIPT:'내림 확인이 없음',STOP_CMD:'정지됨',ZONE_MISMATCH:'작업자가 구역을 옮김',NO_MARKER:'호출자가 없음',PERSON_NOT_SEEN:'작업자를 못 찾음',BLOCKED:'길이 막힘 또는 주행 실패',LOST:'위치를 잃음',CANCELED:'취소됨',WRONG_PHASE:'지금은 누를 수 없음',NOT_FOUND:'진행 중인 배송이 없음',DOCK_FAILED:'도킹 실패',OBSTACLE:'둘레에 물체나 사람이 있어 출발을 기다림',SENSOR_LOST:'LiDAR가 끊겨 출발을 기다림'};
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+async function go(what,arg){try{const r=await fetch('/do?k='+encodeURIComponent(K),{method:'POST',body:JSON.stringify({what,arg})});if(!r.ok)throw 0;const j=await r.json();say(j.why?'거절: '+(R[j.why]||j.why):'')}catch{say(what=='stop'?'정지가 전달되지 않았습니다. PC에서 Ctrl+C를 누르세요':'전달되지 않았습니다')}tick()}
+async function tick(){let s;try{const r=await fetch('/state?k='+encodeURIComponent(K));if(!r.ok)throw 0;s=await r.json();bad=0}catch{if(++bad>2){$('now').textContent='연결 끊김';$('sub').textContent='화면의 정지 버튼이 듣지 않을 수 있습니다'}return}
+$('now').textContent=(s.locked?'[잠김] ':'')+(P[s.phase]??s.phase)+(s.phase=='TO_WORKER'&&s.going?' → '+s.going:'');
+$('sub').textContent=[R[s.reason]||'',s.left!=null?s.left+'초 뒤 출발':'',s.note?(R[s.note]||s.note)+(s.near?' ('+s.near+')':''):'',!s.phase&&s.last?'지난 결과: '+(R[s.last]||s.last):'',s.message].filter(Boolean).join(' · ');$('who').textContent=s.people;$('resume').hidden=!s.locked||s.bench;
+const g=JSON.stringify([s.can,s.zones]);if(g!=sig){sig=g;document.querySelectorAll('[data-can]').forEach(e=>e.hidden=!s.can.includes(e.dataset.can));document.querySelectorAll('.zones').forEach(e=>e.replaceChildren(...s.zones.map(z=>{const b=document.createElement('button');b.textContent=z;b.onclick=()=>go(e.dataset.do,z);return b})))}
+$('log').replaceChildren(...s.log.reverse().map(l=>{const d=document.createElement('div');d.textContent=(P[l[0]]??l[0])+' · '+l[1]+(l[2]?' · '+(R[l[2]]||l[2]):'');return d}))}
+setInterval(tick,400);tick();
+</script></html>

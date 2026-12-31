@@ -5,8 +5,10 @@
 """
 from zone_goal import Zone
 
+# 적재함 무게도 적재 한도에 들어간다
 PAYLOAD_MAX_KG, BOX_KG = 5.0, 0.5       # 적재 한도는 결정된 값, 적재함 무게는 가정
 W = 3.05                                # 경기장 안쪽 너비 m
+# [플로우차트 3쪽] "구역 자료". 구역 수 → (이름, 경계 y_min, y_max, 정차 위치 x y yaw). 시험용으로 나눈 값
 SPLIT = {2: [('위쪽 방', 4.85, 8.96, (1.6, 6.6, -1.57)), ('아래쪽 방', 0.0, 4.85, (1.6, 2.6, -1.57))],
          4: [('A구역', 6.9, 8.96, (1.9, 7.5, 3.14)), ('B구역', 4.85, 6.9, (1.6, 5.9, 3.14)), ('C구역', 2.4, 4.85, (1.6, 3.5, 3.14)), ('D구역', 0.0, 2.4, (1.6, 1.3, 3.14))]}
 
@@ -35,6 +37,7 @@ def post_mission(db, worker_id, material, quantity, zone):
     return dict(material_id=find(db['material_list'], name=material)['_id'], quantity=quantity, dest_zone=find(db['zone_list'], name=zone)['_id'], marker_id=find(db['worker_list'], worker_id=worker_id)['marker_id'])
 
 
+# [플로우차트 1쪽] "할 수 있는 임무인가?". 배터리와 경로는 여기서 보지 않는다. 배터리는 ant_solo의 depart_check.py가 출발 전에 본다
 def accept(db, q, now):
     """게이트웨이와 임무 노드의 확인. 받으면 delivery_log에 '요청됨'을 쌓고 재고를 줄인다. 응답은 CallRobot.srv의 이름을 따른다."""
     m, no = find(db['material_list'], _id=q['material_id']), lambda why: dict(accepted=False, mission_id='', reason=why)
@@ -43,5 +46,6 @@ def accept(db, q, now):
     if q['quantity'] > m['available_qty']: return no('SHORT_ITEM')
     if BOX_KG + q['quantity'] * m['property']['mass_kg'] > PAYLOAD_MAX_KG: return no('OVERWEIGHT')
     m['available_qty'] -= q['quantity']; i = f"{5:08x}{len(db['delivery_log']):016x}"
+    # [플로우차트 3쪽] 시각은 date가 아니라 숫자(초)이고, eta_at은 채우는 곳이 아직 없다
     db['delivery_log'].append(dict(_id=i, session_id='2026-12-31', mode='낮', **q, robot_id=None, robot_id_2=None, status='요청됨', requested_at=now, eta_at=None, departed_at=None, arrived_at=None, completed_at=None, fail_reason=None))
     return dict(accepted=True, mission_id=i, reason='')

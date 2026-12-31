@@ -1,4 +1,5 @@
 """zone_goal.py 시험: 호출한 뒤 사람들이 구역을 옮길 때 어느 구역으로 갈지."""
+# 플로우차트에서 보는 곳: 1쪽의 구역 고르기
 from zone_goal import LOST, SEEN, Zone, ZoneGoal
 
 A, B, C, D = (Zone(n, (i * 3., 0., i * 3. + 2.5, 3.), (i * 3. + 1, 1., 0.)) for i, n in enumerate('ABCD'))      # 구역 사이에 0.5 m 통로

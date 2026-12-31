@@ -15,6 +15,7 @@ import evaluate as ev
 from scenes import SCENES, visible_fraction
 
 HERE = Path(__file__).parent; OUT = HERE / 'results/영상'
+# 이 세 파일은 주석만 바뀌어도 값이 달라져, 다음 실행에서 모든 영상을 다시 만든다
 CODE = hashlib.md5(b''.join((HERE / f).read_bytes() for f in ('person_tracker.py', 'evaluate.py', 'gallery.py'))).hexdigest()
 PEOPLE = 3              # 사용자 기준: 작업자 1명 + 다른 사람 2명. 사람 수가 다른 옛 녹화는 페이지에 넣지 않는다
 KIND = {'ok': ('맞는 위치', '#2f8f4e'), 'bad': ('틀린 위치를 "보임"으로 냄', '#c62f2f'), 'hid': ('가려짐', '#d98a14'), 'ask': ('확인 필요', '#7b6bb0')}
@@ -49,10 +50,12 @@ def spans(state, xy, W):
     return out
 
 
+# 카트를 뺀 사람 수
 def people(truth):
     return sum(look != 'cart' for look in truth['looks'].values())
 
 
+# 녹화 하나를 영상, 대표 그림, 요약(json)으로 만든다
 def render(d, stem=None, note='', code=CODE):
     cv2.setNumThreads(1); d = Path(d); stem = stem or d.name; meta = OUT / f'{stem}.json'
     if meta.exists() and json.loads(meta.read_text())['code'] == code and (OUT / f'{stem}.mp4').exists():
@@ -69,6 +72,7 @@ def render(d, stem=None, note='', code=CODE):
     return stem
 
 
+# 요약을 모아 보기 페이지를 만든다. 장면 순서는 scenes.py를 따른다
 def page(metas):
     order = list(SCENES); base = lambda m: m['scene'].removeprefix('low-'); e = html.escape
     metas = sorted(metas, key=lambda m: (m['scene'].startswith('low-'), order.index(base(m)), m['seed'], not m['note'])); body = ''; last = None

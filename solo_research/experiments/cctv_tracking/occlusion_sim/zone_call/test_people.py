@@ -1,4 +1,5 @@
 """people.py 시험: 추적 결과를 구역 판단에 넣을 형식으로 바꾸는지. 카메라 두 대와 상자를 만들어 넣는다."""
+# 플로우차트에서 보는 곳: 2쪽의 상태를 1쪽의 후보로 옮기는 부분
 import sys, pathlib
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))

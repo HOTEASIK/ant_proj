@@ -50,6 +50,7 @@ class Config:
     close: float = 0.6              # 닮은 사람과 이보다 가까운 채로 놓치면 UNSURE m
 
 
+# [플로우차트 2쪽] "발 위치를 지도 좌표로 바꾼다: 카메라의 위치와 각도로 계산"
 class Camera:
     """왜곡이 없는 고정 카메라. 각도는 라디안, yaw는 +x가 0, tilt는 아래쪽이 +."""
 
@@ -124,6 +125,7 @@ class Obs:
     apart: bool = True              # 어떤 상자와도 닿지 않음
 
 
+# [플로우차트 2쪽] "발이 제대로 보이는가?"의 화면 밖(cut)과 다른 사람(covered). 자재에 가린 것은 Track.feet_hidden이 본다
 def observe(cam, boxes, confs, looks, cfg=Config()):
     """한 카메라의 사람 상자들을 지도 위 관측으로 바꾼다."""
     out = []
@@ -139,6 +141,7 @@ def observe(cam, boxes, confs, looks, cfg=Config()):
                 near = o[3] > b[3]                                        # 상자 아래가 더 낮으면 더 가까운 사람
                 covered |= near and wide > 0.25 and o[1] < b[3]
                 overlap |= near and wide > 0.25
+        # along: 시선 방향 오차(멀수록 커짐), across: 옆 방향 오차. 발이 안 보이면 along 대신 hidden_err를 쓴다
         cut = b[3] >= cam.h - cfg.bottom
         slant = math.hypot(dist, cam.z)
         along, across = cfg.px_err * slant ** 2 / (cam.f * cam.z) + 0.05, cfg.px_err * slant / cam.f + cfg.side_err
@@ -167,6 +170,7 @@ class Track:
         """발을 못 본 동안 위치가 벌어졌을 수 있는 거리 m."""
         return c.walk * (t - self.feet) if t - self.feet > c.blink_s else 0.0
 
+    # [플로우차트 2쪽] "화면 아래로 잘렸던 발이 돌아왔는가?" (follow_14 수정). 작업자에게만 쓴다
     def back_in_view(self, o, c):
         """화면 아래로 발이 잘려 있던 상자가 화면 안으로 돌아왔는지. 자재에 가려진 발은 실제보다 멀리 보이지만 이 발은 믿을 수 있다."""
         b, t = self.boxes.get(o.cam.name, (None, 0))
@@ -198,6 +202,7 @@ class Track:
         w, h = min(b[2], o.box[2]) - max(b[0], o.box[0]), min(b[3], o.box[3]) - max(b[1], o.box[1]); area = lambda q: (q[2] - q[0]) * (q[3] - q[1])
         return w * h / (area(b) + area(o.box) - w * h) if w > 0 and h > 0 else 0.0
 
+    # [플로우차트 2쪽] "발이 제대로 보이는가?"의 자재
     def feet_hidden(self, o, c):
         """뒤로 물러난 것처럼 보이지만 사실은 발이 자재에 가려진 것인지. 아래 셋 중 하나면 그렇다."""
         cam = np.array((o.cam.x, o.cam.y)); d = self.x[:2] - cam; ray = d / np.linalg.norm(d); e = o.xy - cam
@@ -215,9 +220,11 @@ class Track:
             self.feet = t
         if hidden and self.covered_at is None:
             self.covered_at = self.x[:2].copy()
+        # [플로우차트 2쪽] "같은 사람으로 보고 위치를 새로 잡는다"
         elif not self.ray_only and (self.covered_at is not None or reset):              # 발이 다시 보인다. 그동안 못 잰 거리를 새로 잡는다
             self.x[:2], self.P[:2, :2], self.covered_at = o.xy, o.cov, None
         xy, cov, look = o.xy, o.cov_ray if self.ray_only else o.cov, o.look if o.clean and not crowded else None
+        # [플로우차트 2쪽] "방향만 쓰고 거리는 그대로 둔다"
         if self.ray_only:                                                    # 거리는 알 수 없으니 그대로 두고 방향만 새로 맞춘다
             cam = np.array((o.cam.x, o.cam.y)); e = xy - cam; xy = cam + e / np.linalg.norm(e) * min(np.linalg.norm(self.x[:2] - cam), np.linalg.norm(e))      # 가려진 발은 늘 더 멀리 보인다. 더 가까우면 그만큼은 당긴다
         if not self.ray_only and o.height is not None:
@@ -272,6 +279,7 @@ class WorkerTracker:
     def _near(self, k, r):
         return any(np.linalg.norm(m.x[:2] - k.x[:2]) < r for m in [self.worker, *self.others] if m is not k)
 
+    # [플로우차트 2쪽] "모든 웹캠의 사람을 지도에서 합쳐 추적한다". 웹캠마다 차례로 같은 사람 목록에 짝지으므로 결과가 하나로 합쳐진다
     def _match(self, t, obs):
         """한 카메라의 관측을 사람들과 짝짓는다. 남은 관측을 돌려준다."""
         c = self.cfg
@@ -305,6 +313,7 @@ class WorkerTracker:
                 cost[i, j] = d + c.look_weight * look + k.spread(o.cov_hidden if hidden[i, j] else o.cov)
             if (~hidden[i] & (cost[i] < 1e6)).any():                         # 정상으로 설명되는 상자가 있으면 "발이 가려졌다"는 설명은 버린다
                 cost[i, hidden[i]] = 1e6
+        # 비용의 합이 가장 작은 짝을 고른다. 1e6은 "짝이 될 수 없음"
         used = set()
         for i, j in zip(*linear_sum_assignment(cost)):
             if cost[i, j] < 1e6:
@@ -329,6 +338,7 @@ class WorkerTracker:
         for o in observations:
             o.t = t
             cams.setdefault(o.cam.name, []).append(o)
+        # 아무와도 짝이 안 된 상자는 발과 옷이 잘 보일 때만 새 사람이 된다
         for obs in cams.values():
             for o in self._match(t, obs):
                 known = [w, *self.others] if self.state == 'VISIBLE' else self.others
@@ -347,14 +357,17 @@ class WorkerTracker:
         cam = np.array((o.cam.x, o.cam.y)); e = o.xy - cam; d = p - cam; far = np.linalg.norm(e)
         return 0.2 + abs(e[0] * d[1] - e[1] * d[0]) / far if e @ d > 0 and far > np.linalg.norm(d) - self.cfg.slack else np.inf
 
+    # [플로우차트 2쪽] "작업자가 보이는가?"부터 끝까지. 아래 if의 순서가 플로우차트의 순서다 (보임만 코드에서 뒤에 있음)
     def _decide(self, t):
         c, w = self.cfg, self.worker
         gone = t - w.seen
         twins = [k for k in self.others if k.hits >= c.hits and self._is_twin(k)]
         if self.state == 'UNSURE':
             return
+        # [플로우차트 2쪽] "닮은 사람과 붙은 채로 놓쳤는가?"의 예. 이번 사진에서 놓쳤으면 0.3초를 기다리지 않는다
         if gone > 1e-6 and self.twin_near(twins):
             self.state, self.reason = 'UNSURE', '닮은 사람과 붙은 채로 놓침'
+        # [플로우차트 2쪽] "가려진 지 10초가 지났는가?"의 예
         elif gone > c.occluded_s:
             self.state, self.reason = 'UNSURE', '너무 오래 안 보임'
         elif gone <= c.blink_s:
@@ -364,7 +377,9 @@ class WorkerTracker:
             self.twins += [k for k in twins if k not in self.twins]          # 작업자와 동시에 보인 닮은 사람이 있었다
         else:
             self.state, self.reason = 'OCCLUDED', '가려짐'
+            # [플로우차트 2쪽] "같은 옷의 사람이 다시 나타났는가?". 작업자를 놓친 뒤에 생긴 사람만, 걸어갈 수 있는 거리 안에서 본다
             back = [k for k in twins if k.born > w.seen and np.linalg.norm(k.last - w.last) < self._reach(t)]
+            # [플로우차트 2쪽] "닮은 다른 사람일 수도 있는가?". 예면 UNSURE, 아니오면 아래에서 "다시 이어 본다"
             if back and (len(back) > 1 or any(self._could_be(k, back[0]) for k in self.twins)):
                 self.state, self.reason = 'UNSURE', '닮은 사람이 있어 구분할 수 없음'
             elif back:

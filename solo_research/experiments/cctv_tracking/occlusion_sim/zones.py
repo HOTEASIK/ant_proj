@@ -10,6 +10,7 @@ import numpy as np
 LINE, WITHIN = 4.85, 5.0                                  # 가벽의 y m, 다시 이어야 하는 시간 s
 
 
+# 구역은 가벽을 기준으로 위아래 둘뿐이다
 def zone(y):
     return '아래쪽' if y < LINE else '위쪽'
 
@@ -25,6 +26,7 @@ def crossings(t, state, xy, W):
     return out
 
 
+# 지도 추적기와 기준(ByteTrack)을 같은 녹화로 비교한다
 def main():
     import evaluate as ev
     from scenes import ZONE

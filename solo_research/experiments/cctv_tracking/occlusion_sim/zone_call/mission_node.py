@@ -67,6 +67,7 @@ class RosNav:
         self.handle.get_result_async().add_done_callback(self._done)
         if self.want_cancel: self.handle.cancel_goal_async()
 
+    # drive는 성공 여부와 이유를 주지만, 도크 액션은 is_docked만 주므로 이유를 여기서 만든다
     def _done(self, f):
         r = f.result().result
         self.out = (r.success, r.reason) if self.kind == 'drive' else ((r.is_docked == (self.kind == 'dock')), 'ARRIVED' if r.is_docked == (self.kind == 'dock') else 'STOP_CMD' if self.locked is not False else 'DOCK_FAILED')
@@ -98,15 +99,19 @@ class MissionNode(Node):
         self.create_service(CallRobot, 'mission/call', self.call)
         self.create_service(ConfirmReceipt, 'mission/confirm_receipt', lambda q, r: self.answer(r, 'confirm_receipt', q.mission_id, q.requester_id)); self.create_service(HoldDeparture, 'mission/hold_departure', lambda q, r: self.answer(r, 'hold_departure', q.mission_id, q.requester_id))
         self.create_service(ConfirmUnload, 'mission/confirm_unload', lambda q, r: self.answer(r, 'confirm_unload', q.mission_id, q.operator_id)); self.create_subscription(HazardDetectionVector, 'hazard_detection', self.hazard, qos_profile_sensor_data)
+        # [플로우차트 3쪽] cctv/zone_people은 1 Hz이고 위치만 보낸다. 임무 단계가 바뀔 때도 한 번 더 보낸다 (설계도는 5 Hz, stay_s와 상태 포함)
         self.create_timer(0.05, self.step); self.create_timer(1.0, self.publish)
 
+    # 녹화의 시각. 정한 단계(when)가 되기 전에는 호출한 순간에 멈춰 둔다
     def clock(self): return CALL_AT if self.moved is None else min(CALL_AT + self.nav.now() - self.moved, self.rec.length)
 
+    # 녹화를 쓰므로 None(끊김)을 돌려주는 일이 없다. [플로우차트 1쪽] "웹캠이 연결돼 있는가?"의 아니오는 이 노드로는 시험되지 않는다
     def seen(self):
         t = self.nav.now()
         if t - self.last > 0.0999: self.last = t; self.people.update(t, self.rec.boxes(self.clock()))
         return self.people.seen()
 
+    # [플로우차트 1쪽] "표식을 확인한다: 3초 뒤 정답으로 답하는 더미". 기다리는 3초는 mission.py의 VERIFY_S
     def verify(self, zone):
         """follow_and_verify의 더미. 정답 위치로 답한다."""
         where = [self.goal.zone_of(xy) for xy in self.rec.people(self.clock()).values()]
@@ -118,10 +123,12 @@ class MissionNode(Node):
         if self.job: r.reason = 'WRONG_PHASE'; return r
         if not self.nav.ready(): r.reason = 'STOP_CMD' if self.nav.locked is not False else 'LOST'; return r
         worker, zone = find(self.db['worker_list'], worker_id=int(q.worker_id) if q.worker_id.isdigit() else None), find(self.db['zone_list'], _id=q.zone_id)
+        # [플로우차트 3쪽] "한 종류만 받음". q.request_id는 읽지 않는다
         if len(q.items) != 1 or not find(self.db['material_list'], name=q.items[0].item_id): r.reason = 'WRONG_ITEM'; return r
         if not worker or not zone: r.reason = 'NOT_FOUND'; return r
         t = self.nav.now(); a = accept(self.db, post_mission(self.db, worker['worker_id'], q.items[0].item_id, q.items[0].quantity, zone['name']), t); r.accepted, r.mission_id, r.reason = a['accepted'], a['mission_id'], a['reason']
         if not r.accepted: return r
+        # [플로우차트 1쪽] "모두 후보로 기억한다". 추적기가 사람을 알아보게 호출 전 1초를 먼저 넣는다
         for i in range(round(CALL_AT * 10) + 1): self.people.update(t - CALL_AT + i / 10, self.rec.boxes(i / 10))      # 호출 전 1초
         self.last = t; self.goal.call(t, zone['name'], self.people.visible()); self.people.call(t, list(self.goal.people))
         self.m = Mission(self.db, r.mission_id, 'robot4', self.nav, self.goal, self.seen, self.verify); self.job = self.m.run(); return r
@@ -130,6 +137,7 @@ class MissionNode(Node):
         """화면의 버튼 하나를 임무에 넘기고 답을 채운다."""
         r.reason = getattr(self.m, name)(*args) if self.job else 'NOT_FOUND'; r.accepted = not r.reason; return r
 
+    # [플로우차트 4쪽] "앞 범퍼 3곳의 눌림 값을 읽는다"
     def hazard(self, msg):
         if self.job: self.m.bump(self.nav.now(), any(d.type == HazardDetection.BUMP and d.header.frame_id in FRONT for d in msg.detections))
 
@@ -142,6 +150,7 @@ class MissionNode(Node):
         if not self.job:
             d = self.m.d; self.report_pub.publish(String(data=json.dumps(dict(delivery=d, dest=find(self.db['zone_list'], _id=d['dest_zone'])['name'], caller_at=self.goal.zone_of(self.rec.caller(self.clock())), visited=self.m.visited, nav=self.nav.log, log=self.m.log), ensure_ascii=False)))
 
+    # [플로우차트 3쪽] "임무 상태". eta_s는 [플로우차트 4쪽]의 출발까지 남은 시간일 때만 채우고, 그 밖에는 -1
     def publish(self):
         s = MissionState(); s.header.stamp = self.get_clock().now().to_msg(); s.eta_s = -1.0
         if self.m: s.mission_id, s.phase, s.state, s.reason, s.has_cargo = self.m.d['_id'], self.m.phase, self.m.state, self.m.reason, self.m.cargo

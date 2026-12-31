@@ -13,7 +13,7 @@ stop() { trap '' INT TERM; trap - EXIT; local all=$(tree $$); kill -INT $all 2>/
 trap stop EXIT INT TERM
 for p in $(pgrep -f '^gz sim'); do tr '\0' '\n' < /proc/$p/environ 2>/dev/null | grep -qx "ROS_DOMAIN_ID=79" && { echo 'SIM: 실패 - 도메인 79 시뮬레이션이 이미 켜져 있음'; exit 1; }; done
 WAIT="/usr/bin/python3 $STUDY/../arena/wait_odom.py"
-ros2 launch $W/launch/arena.launch.py config:="$STUDY/params/scene.yaml" headless:=${HEADLESS:-true} rviz:=false localization:=false nav2:=false &
+ros2 launch $W/launch/arena.launch.py config:="${SCENE:-$STUDY/params/scene.yaml}" headless:=${HEADLESS:-true} rviz:=false localization:=false nav2:=false &
 $WAIT 45
 for i in 1 2 3; do $WAIT 5 && break; timeout 40 ros2 run controller_manager spawner joint_state_broadcaster diffdrive_controller -c /robot4/controller_manager; done
 $WAIT 5 || { echo "SIM: 실패 - odom 없음"; exit 1; }

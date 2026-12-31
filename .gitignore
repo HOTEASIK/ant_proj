@@ -7,6 +7,7 @@ log/
 *.egg-info/
 COLCON_IGNORE
 
+
 # ROS 1 (catkin, 필요 시 대비)
 devel/
 .catkin_workspace
@@ -32,6 +33,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+__pycache__
 
 # Virtual Environments
 .venv/

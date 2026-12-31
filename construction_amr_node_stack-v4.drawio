@@ -1,0 +1,109 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="amr_stack_v4" name="노드 구성도">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1840" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" value="건설현장 AMR 시스템 노드 구성도 (ROS 2 Jazzy · 4-PC 구조)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontSize=24;fontStyle=1;" vertex="1">
+          <mxGeometry x="40" y="20" width="1740" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pc3" parent="1" value="PC3 — 웹 · DB 전용 (ROS 미설치)" style="swimlane;whiteSpace=wrap;html=1;startSize=44;rounded=1;arcSize=4;fillColor=#fffaf5;strokeColor=#c2410c;strokeWidth=3;fontColor=#9a3412;fontSize=16;fontStyle=1;" vertex="1">
+          <mxGeometry x="40" y="110" width="340" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="pc3_ui" parent="grp_pc3" value="&lt;b&gt;Web UI&lt;/b&gt;&lt;br&gt;작업자 · 적재 · 관제 · 관리자 웹 화면" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#c2410c;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="25" y="65" width="290" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="pc3_api" parent="grp_pc3" value="&lt;b&gt;FastAPI 관제 서버 (:8000)&lt;/b&gt;&lt;br&gt;· 호출 검증 · 재고 차감 · 지도 API (/api/map)&lt;br&gt;· 작업 배정(B1) · 고장 인계(B5) 판단&lt;br&gt;· &lt;b&gt;rosbridge Client 내장&lt;/b&gt; (WebSocket JSON)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c2410c;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="25" y="195" width="290" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="pc3_db" parent="grp_pc3" value="&lt;b&gt;MongoDB (turtle_delivery)&lt;/b&gt;&lt;br&gt;· 9개 컬렉션 · 단일 쓰기 주체&lt;br&gt;· map_list (.yaml + .pgm 지도 저장)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="25" y="415" width="290" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pc4" parent="1" value="PC4 — 중앙 ROS 2 · 군집 · 웹캠 인식" style="swimlane;whiteSpace=wrap;html=1;startSize=44;rounded=1;arcSize=4;fillColor=#faf5ff;strokeColor=#7e22ce;strokeWidth=3;fontColor=#6b21a8;fontSize=16;fontStyle=1;" vertex="1">
+          <mxGeometry x="450" y="110" width="360" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="pc4_fleet" parent="grp_pc4" value="&lt;b&gt;fleet_planner&lt;/b&gt; (군집 경로 계획)&lt;br&gt;· A* + TIMESTAMP 경로 계산 · 양보(B2)&lt;br&gt;· 두 AMR 실시간 감시 · 동시 정지(B4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7e22ce;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="25" y="70" width="310" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="pc4_webcam" parent="grp_pc4" value="&lt;b&gt;webcam_node&lt;/b&gt; (현장 작업자 추적)&lt;br&gt;· YOLO26s + 호모그래피 + ByteTrack&lt;br&gt;· 구역별 인원 토픽(cctv/zone_people) 발행" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="25" y="245" width="310" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="pc4_bridge" parent="grp_pc4" value="&lt;b&gt;rosbridge_server&lt;/b&gt; (ROS 2 브릿지 노드)&lt;br&gt;· WebSocket JSON ↔ ROS 2 토픽/서비스 변환&lt;br&gt;· PC3 관제 서버와 저주파 명령/상태 연동" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="25" y="420" width="310" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pc1" parent="1" value="PC1 — AMR 1 전담 (/robot4)" style="swimlane;whiteSpace=wrap;html=1;startSize=44;rounded=1;arcSize=4;fillColor=#f0fdfa;strokeColor=#0f766e;strokeWidth=3;fontColor=#115e59;fontSize=16;fontStyle=1;" vertex="1">
+          <mxGeometry x="890" y="110" width="415" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="pc1_mission" parent="grp_pc1" value="&lt;b&gt;mission_node&lt;/b&gt; (임무 · 단독 주행 · 안전 감시)&lt;br&gt;· 적재/전달/복귀 시퀀스 · 62 Hz 범퍼 더블탭&lt;br&gt;· 단독 주행 제어 (Nav2 경로 요청 · 회피 · 복귀)&lt;br&gt;· 저전력 · 위치 상실 · 취소/재개 감시" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="20" y="65" width="375" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pc1_vision" parent="grp_pc1" value="&lt;b&gt;marker_node · amr_aruco_tracker_node&lt;/b&gt; (비전 인식)&lt;br&gt;· 각반 YOLO Pose 추종 · ArUco 마커 본인 확인" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="20" y="215" width="375" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pc1_nav2" parent="grp_pc1" value="&lt;b&gt;nav2 · map_loader · map_server&lt;/b&gt; (자율주행 스택)&lt;br&gt;· 기동 시 PC3에서 지도 1회 다운로드 후 로컬 로드&lt;br&gt;· AMCL · match_node · depth_to_cloud&lt;br&gt;· Costmap · tracker · Smoother · Collision Monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="20" y="325" width="375" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="pc1_stop" parent="grp_pc1" value="&lt;b&gt;stop_lock_node&lt;/b&gt; (최종 안전 게이트 · 독립 노드)&lt;br&gt;· 유일한 /robot4/cmd_vel 발행자&lt;br&gt;· 비상 정지 잠금 + dock/undock 액션 취소" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;strokeWidth=2;fontSize=13;fontColor=#7f1d1d;" vertex="1">
+          <mxGeometry x="20" y="485" width="375" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="grp_pc2" parent="1" value="PC2 — AMR 2 전담 (/robot5)" style="swimlane;whiteSpace=wrap;html=1;startSize=44;rounded=1;arcSize=4;fillColor=#f0fdfa;strokeColor=#0f766e;strokeWidth=3;fontColor=#115e59;fontSize=16;fontStyle=1;" vertex="1">
+          <mxGeometry x="1365" y="110" width="415" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="pc2_mission" parent="grp_pc2" value="&lt;b&gt;mission_node&lt;/b&gt; (임무 · 단독 주행 · 안전 감시)&lt;br&gt;· 적재/전달/복귀 시퀀스 · 62 Hz 범퍼 더블탭&lt;br&gt;· 단독 주행 제어 (Nav2 경로 요청 · 회피 · 복귀)&lt;br&gt;· PC1 장애 시 독립 생존 및 임무 인계(B5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="20" y="65" width="375" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="pc2_vision" parent="grp_pc2" value="&lt;b&gt;marker_node · amr_aruco_tracker_node&lt;/b&gt; (비전 인식)&lt;br&gt;· 각반 YOLO Pose 추종 · ArUco 마커 본인 확인" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="20" y="215" width="375" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pc2_nav2" parent="grp_pc2" value="&lt;b&gt;nav2 · map_loader · map_server&lt;/b&gt; (자율주행 스택)&lt;br&gt;· 기동 시 PC3에서 지도 1회 다운로드 후 로컬 로드&lt;br&gt;· AMCL · match_node · depth_to_cloud&lt;br&gt;· Costmap · tracker · Smoother · Collision Monitor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=13;fontColor=#1e293b;" vertex="1">
+          <mxGeometry x="20" y="325" width="375" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="pc2_stop" parent="grp_pc2" value="&lt;b&gt;stop_lock_node&lt;/b&gt; (최종 안전 게이트 · 독립 노드)&lt;br&gt;· 유일한 /robot5/cmd_vel 발행자&lt;br&gt;· 비상 정지 잠금 + dock/undock 액션 취소" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#b91c1c;strokeWidth=2;fontSize=13;fontColor=#7f1d1d;" vertex="1">
+          <mxGeometry x="20" y="485" width="375" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="bus_dds" parent="1" value="&lt;b&gt;FastDDS Discovery Server (PC4 :11811) &amp;amp; chrony NTP 마스터 (PC4)&lt;/b&gt;&lt;br&gt;전체 ROS 2 장비(PC4 · PC1 · PC2 · 터틀봇 4 · 웹캠 RPi) 유니캐스트 탐색 중계 및 시계 동기화 · 실제 토픽 데이터는 기기 간 직접(P2P) 전송" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e2e8f0;strokeColor=#334155;strokeWidth=2.5;fontSize=14;fontColor=#0f172a;" vertex="1">
+          <mxGeometry x="450" y="810" width="1330" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="note_map" parent="1" value="&lt;b&gt;지도 로드 경로 (기동 시 1회 HTTP)&lt;/b&gt;&lt;br&gt;PC1·PC2 &lt;code&gt;map_loader&lt;/code&gt; → PC3 &lt;code&gt;GET /api/map&lt;/code&gt;&lt;br&gt;→ 각 PC 로컬 &lt;code&gt;map_server&lt;/code&gt; 로드" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff7ed;strokeColor=#c2410c;strokeWidth=1.5;fontSize=12;fontColor=#9a3412;" vertex="1">
+          <mxGeometry x="40" y="810" width="340" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_cctv" parent="1" value="&lt;b&gt;현장 웹캠 RPi 3대 (Wi-Fi 분리망)&lt;/b&gt;&lt;br&gt;v4l2_camera / usb_cam (MJPEG · 1280×720 · 5 Hz · BEST_EFFORT)&lt;br&gt;→ cctv/image_raw/compressed 발행" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontSize=13;fontColor=#065f46;" vertex="1">
+          <mxGeometry x="450" y="985" width="360" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tb1" parent="1" value="&lt;b&gt;터틀봇 4-1 (/robot4 · 순정 유지)&lt;/b&gt;&lt;br&gt;Create 3 · LiDAR · OAK-D 기본 드라이버만 실행&lt;br&gt;· 통신 단절 시 Create 3 기본 Watchdog 자동 정지" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=2;fontSize=13;fontColor=#075985;" vertex="1">
+          <mxGeometry x="890" y="985" width="415" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_tb2" parent="1" value="&lt;b&gt;터틀봇 4-2 (/robot5 · 순정 유지)&lt;/b&gt;&lt;br&gt;Create 3 · LiDAR · OAK-D 기본 드라이버만 실행&lt;br&gt;· 통신 단절 시 Create 3 기본 Watchdog 자동 정지" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=2;fontSize=13;fontColor=#075985;" vertex="1">
+          <mxGeometry x="1365" y="985" width="415" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pc3_pc4" parent="1" source="pc3_api" target="pc4_bridge" value="WebSocket (JSON)&lt;br&gt;유선 LAN" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#d97706;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="397" />
+              <mxPoint x="415" y="602" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pc4_bus" parent="1" source="grp_pc4" target="bus_dds" value="fleet/* · mission/* · cctv/*" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7e22ce;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.1353;entryY=0;entryDx=0;entryDy=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pc1_bus" parent="1" source="grp_pc1" target="bus_dds" value="/robot4/* · Discovery Client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4868;entryY=0;entryDx=0;entryDy=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pc2_bus" parent="1" source="grp_pc2" target="bus_dds" value="/robot5/* · Discovery Client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0f766e;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8440;entryY=0;entryDx=0;entryDy=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cctv_bus" parent="1" source="edge_cctv" target="bus_dds" value="CompressedImage (5 Hz)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#059669;strokeWidth=2.5;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.1353;entryY=1;entryDx=0;entryDy=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tb1_bus" parent="1" source="bus_dds" target="edge_tb1" value="/robot4/cmd_vel (20 Hz)&lt;br&gt;scan · odom · oakd/* · hazard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369a1;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.4868;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_tb2_bus" parent="1" source="bus_dds" target="edge_tb2" value="/robot5/cmd_vel (20 Hz)&lt;br&gt;scan · odom · oakd/* · hazard" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0369a1;strokeWidth=2.5;startArrow=classic;startFill=1;endArrow=classic;endFill=1;fontSize=12;fontStyle=1;labelBackgroundColor=#ffffff;exitX=0.8440;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

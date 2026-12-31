@@ -17,6 +17,8 @@ ROBOT_TIMEOUT_SEC = float(os.getenv("ROBOT_TIMEOUT_SEC", "10"))
 CAMERA_TOPIC = os.getenv("CAMERA_TOPIC", "oakd/rgb/preview/image_raw/compressed")
 # 0이면 로봇 위치와 카메라를 받지 않는다 (테스트용)
 ROS_FEED = os.getenv("ROS_FEED", "1") == "1"
+# PC4 rosbridge_server WebSocket 주소
+ROSBRIDGE_URL = os.getenv("ROSBRIDGE_URL", "ws://192.168.101.79:9090")
 
 
 # ---- DB 컬렉션 규칙 ----

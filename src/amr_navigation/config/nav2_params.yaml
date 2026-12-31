@@ -1,0 +1,5 @@
+# Placeholder Nav2 parameters for /robot4 and /robot5
+# TODO: Populate AMCL, Costmap, Smoother, and Collision Monitor (cmd_vel -> cmd_vel_nav remap)
+amcl:
+  ros__parameters:
+    use_sim_time: false

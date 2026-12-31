@@ -1,0 +1,6 @@
+# Emergency stop / stop_lock_node trigger & release skeleton
+bool lock
+string reason
+---
+bool success
+string message

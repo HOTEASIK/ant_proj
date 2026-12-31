@@ -5,3 +5,4 @@ python-multipart
 jinja2
 numpy
 opencv-python-headless
+websockets>=12.0

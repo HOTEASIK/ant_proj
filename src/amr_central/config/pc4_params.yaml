@@ -1,0 +1,7 @@
+fleet_planner:
+  ros__parameters:
+    robots: ["robot4", "robot5"]
+
+webcam_node:
+  ros__parameters:
+    confidence_threshold: 0.5

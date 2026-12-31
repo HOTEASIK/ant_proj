@@ -1,29 +1,52 @@
-"""로봇(ROS 2)으로 명령을 보내는 곳.
+"""PC4 rosbridge_server(WebSocket JSON)를 통해 로봇(ROS 2)으로 명령을 보내는 곳.
 
-지금은 로그만 남긴다. 팀의 ant_interfaces 패키지가 준비되면 이 파일의 두 함수 안쪽만 바꾸고 CONNECTED를 True로 한다.
-로봇이 accepted=false로 답하면 AppError(409, reason), 답이 없으면 AppError(502, ...)를 낸다.
-배송 잠금을 잡은 채 호출되므로 응답은 짧게(2초 정도) 기다린다.
-기다릴 때 서버 전체가 멈추지 않도록 반드시 await로 기다린다. time.sleep 등은 쓰면 안 된다.
-
-반대로 로봇에서 들어오는 값은 ROS 구독 콜백에서 아래 함수를 부르면 된다.
-콜백은 다른 스레드에서 돌므로 asyncio.run_coroutine_threadsafe(함수(...), 서버의 이벤트 루프)로 부른다.
-  battery_state, amcl_pose → robot_service.update_status(...)
-  mission/state            → delivery_service.report(...)
+로봇이 accepted=false / success=false로 답하면 AppError(409, reason),
+rosbridge 미연결 또는 타임아웃 시 AppError(502, ...)를 낸다.
 """
+import asyncio
 import logging
+
+from . import ros_feed
+from .exceptions import AppError
 
 log = logging.getLogger("uvicorn.error")
 
-# False이면 화면에 "실제 로봇은 멈추지 않는다"고 경고한다
+# ros_feed의 WebSocket 연결 상태에 따라 자동으로 True/False가 전환된다
 CONNECTED = False
 
 
 async def call(robots: list[str], service: str, **request) -> None:
-    """mission/... 과 safety/... 는 로봇마다 하나씩(/robot4/mission/call), carry/... 는 하나만 있는 서비스다."""
-    names = [service] if service.startswith("carry/") else [f"/{r}/{service}" for r in robots]
-    log.warning("[ROS 연결 전, 보내지 않음] %s %s", ", ".join(names), request)
+    """mission/... 과 safety/... 는 로봇마다 하나씩(/robot4/mission/call) 호출한다."""
+    names = [f"/{r}/{service}" for r in robots]
+    if not CONNECTED:
+        log.warning("[rosbridge 미연결, 보내지 않음] %s %s", ", ".join(names), request)
+        return
+
+    for srv_name in names:
+        try:
+            resp = await ros_feed.call_service(srv_name, request, timeout=2.0)
+        except (ConnectionError, asyncio.TimeoutError) as exc:
+            raise AppError(502, f"로봇 응답 시간 초과 또는 연결 끊김 ({srv_name})") from exc
+
+        if not resp.get("result", True):
+            raise AppError(502, f"ROS 서비스 호출 실패 ({srv_name})")
+
+        values = resp.get("values") or {}
+        if values.get("accepted") is False or values.get("success") is False:
+            reason = values.get("reason") or values.get("message") or "로봇이 요청을 거절했습니다"
+            raise AppError(409, reason)
 
 
 async def publish_mode(mode: str) -> None:
-    """/system/mode"""
-    log.warning("[ROS 연결 전, 보내지 않음] /system/mode %s", mode)
+    """/system/mode 토픽을 rosbridge로 발행한다."""
+    if not CONNECTED:
+        log.warning("[rosbridge 미연결, 보내지 않음] /system/mode %s", mode)
+        return
+    try:
+        await ros_feed.send_json({
+            "op": "publish",
+            "topic": "/system/mode",
+            "msg": {"data": mode},
+        })
+    except ConnectionError as exc:
+        log.warning("/system/mode 발행 실패: %s", exc)

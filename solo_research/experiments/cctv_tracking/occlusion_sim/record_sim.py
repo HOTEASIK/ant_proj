@@ -66,6 +66,7 @@ def world_text(src, scene, models):
     return name, s.replace('</world>', add + '</world>')
 
 
+# 가제보 하나를 켜고, 한 걸음(0.1초)씩 넘기며 두 웹캠의 사진을 받는다
 class Sim:
     def __init__(self, world, text, tmp, cams):
         self.f = tmp / 'world.sdf'; self.f.write_text(text); self.world, self.cams = world, cams
@@ -104,6 +105,7 @@ class Sim:
         self.log.close()
 
 
+# 장면 하나를 녹화한다. truth.json은 맨 끝에 쓰므로, 이것이 있으면 끝까지 녹화한 것이다
 def record(name, seed, world_file, out):
     d = out / f'{name}_{seed}'
     if (d / 'truth.json').exists():

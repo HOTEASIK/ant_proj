@@ -1,4 +1,5 @@
 """person_tracker.py 시험.  실행: PYTHONPATH= ~/YOLO/.venv/bin/python -m pytest -q"""
+# 플로우차트에서 보는 곳: 2쪽의 추적
 import math
 
 import numpy as np

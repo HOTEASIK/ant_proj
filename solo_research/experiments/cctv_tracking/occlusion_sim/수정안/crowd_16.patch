@@ -1,0 +1,11 @@
+--- a/person_tracker.py
++++ b/person_tracker.py
+@@ -286,6 +286,8 @@
+         for i, k in enumerate(tracks):
+             alone = t - k.seen <= c.blink_s and not self._near(k, c.alone)
+             for j, o in enumerate(obs):
++                if k is self.worker and k.look is None and self._from_start(o) >= c.start_near:
++                    continue                                                 # 옷을 아직 모르면 그 자리에 맞는 상자만 작업자의 것이다
+                 look = look_distance(k.look, o.look) if k.look is not None else 0.0
+                 if owner[j] is k and (k is not self.worker or look < c.look_alone):
+                     look = 0.0                                               # 끊김 없이 이어진 사람은 옷 색이 달라져도(뒷사람이 비침, 몸을 돌림) 그 사람이다

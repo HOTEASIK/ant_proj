@@ -32,6 +32,7 @@ def clothes(im, b):
     return np.concatenate([a, np.histogram(q[~color, 2], bins=3, range=(0, 256))[0]]) / len(q)
 
 
+# 채점. claim: "보임"이라고 낸 때, wrong: 착각한 횟수, gaps/back: 가려진 횟수와 다시 찾은 횟수
 def score(t, state, xy, worker, others, visible):
     """visible: 작업자 몸이 보이는 비율(정답). found: 절반 이상 보일 때 0.5 m 안으로 맞힌 시간 %."""
     dt = t[1] - t[0]; claim = np.array([s == 'VISIBLE' for s in state]); err = np.linalg.norm(xy - worker, axis=1)
@@ -55,6 +56,7 @@ def score(t, state, xy, worker, others, visible):
                 hidden_s=round(float(hid.sum() * dt), 1), unsure_s=round(sum(s == 'UNSURE' for s in state) * dt, 1))
 
 
+# [플로우차트 2쪽] "사람을 찾는다: YOLO26s". 결과의 열: 사진 번호, 웹캠, 상자 4개, 확신도, 옷 색 21개
 def detect(d, cams, truth, weights):
     """사람 상자와 옷 색. 추적을 고칠 때 다시 검출하지 않게 저장한다."""
     f = d / f'det2_{Path(weights).stem}_{Path(weights).suffix[1:]}.npz'
@@ -72,6 +74,7 @@ def detect(d, cams, truth, weights):
     z = np.load(f); return z['rows'], z['ms']
 
 
+# 지도 추적기를 녹화 하나에 처음부터 끝까지 돌린다
 def ours(cams, truth, rows, cfg=None):
     trk = WorkerTracker(cfg); first = truth['frames'][0]['people']['worker'][:2]; trk.start(-.1, first); out, ms, done = [], [], False
     for i, fr in enumerate(truth['frames']):
@@ -130,6 +133,7 @@ def video(d, cams, truth, out, vis, path):
     w.release()
 
 
+# 녹화마다: 검출 → 두 방법으로 추적 → 채점 → (고르면) 영상
 def main():
     from scenes import SCENES, visible_fraction
     a = argparse.ArgumentParser(); a.add_argument('rec', type=Path); a.add_argument('--seeds', default='0'); a.add_argument('--scenes', default=','.join(SCENES)); a.add_argument('--weights', default=str(WEIGHTS))

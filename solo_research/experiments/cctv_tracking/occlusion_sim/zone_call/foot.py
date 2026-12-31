@@ -11,15 +11,16 @@ SDF = '<sdf version="1.9"><model name="foot"><static>true</static><link name="l"
 
 
 class Foot:
-    def __init__(self):
-        self.n = Node(); self.world = next(s.split('/')[2] for s in self.n.service_list() if s.startswith('/world/') and s.endswith('/create'))
-        q = EntityFactory(sdf=SDF.format(*SIZE), name='foot'); q.pose.position.x, q.pose.position.y, q.pose.position.z = *FAR, .06; assert self._ask('create', q, EntityFactory), '발을 만들지 못함'
+    def __init__(self, name='foot', size=SIZE):
+        self.name, self.z = name, size[2] / 2 + .02; self.n = Node(); self.world = next(s.split('/')[2] for s in self.n.service_list() if s.startswith('/world/') and s.endswith('/create'))
+        q = EntityFactory(sdf=SDF.format(*size).replace('name="foot"', f'name="{name}"'), name=name); q.pose.position.x, q.pose.position.y, q.pose.position.z = *FAR, self.z; assert self._ask('create', q, EntityFactory), '발을 만들지 못함'
 
+    # 가제보에 물체를 만들거나 옮겨 달라고 부탁한다. 성공하면 True
     def _ask(self, name, q, kind):
         ok, r = self.n.request(f'/world/{self.world}/{name}', q, kind, Boolean, 2000); return ok and r.data
 
     def put(self, xy, yaw=0.):
-        q = Pose(name='foot'); q.position.x, q.position.y, q.position.z = *xy, .06; q.orientation.z, q.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2); return self._ask('set_pose', q, Pose)
+        q = Pose(name=self.name); q.position.x, q.position.y, q.position.z = *xy, self.z; q.orientation.z, q.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2); return self._ask('set_pose', q, Pose)
 
     def near(self, robot, gap):
         """로봇(x, y, 방향)의 앞 범퍼에서 gap m 떨어진 곳. 음수면 눌린 것"""

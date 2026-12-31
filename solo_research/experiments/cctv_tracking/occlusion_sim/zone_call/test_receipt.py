@@ -1,4 +1,5 @@
 """receipt.py 시험: 물건을 내렸다는 확인. 앞 범퍼를 두 번 밀거나 화면 버튼을 누른다."""
+# 플로우차트에서 보는 곳: 4쪽의 내림 확인
 from receipt import Receipt
 
 
@@ -61,3 +62,8 @@ def test_no_confirmation_times_out_and_holding_restarts_the_clock():
 
 
 def test_robot_does_not_leave_while_the_bumper_is_pressed(): assert play([(3, 3.2), (3.6, 3.8), (4.2, 12)], until=11.9)[1] is None
+
+
+def test_motion_leaves_after_five_seconds_and_can_be_held():
+    r = Receipt(0.); assert r.motion(3.) and r.reason == 'RECEIVED_MOTION' and not r.motion(4.) and r.step(7.9) is None and r.step(8.1) == 'RECEIVED_MOTION'
+    r = Receipt(0.); r.motion(3.); assert r.hold(5.) and r.step(9.) is None and r.reason == 'UNLOAD_HELD' and r.motion(10.) and r.step(15.1) == 'RECEIVED_MOTION'

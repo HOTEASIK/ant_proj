@@ -24,11 +24,13 @@ def visit(goal, t, seen, where):
         goal.not_here(t + n / 10, z)
 
 
+# ours는 추적 결과로, ideal은 정답 위치로 판단한다. 둘이 같은 구역을 고른 시간을 센다
 def run(name, n_zones):
     r = Replay(name); Z = zones(dummy_db(n_zones)); ours, ideal, p = ZoneGoal(Z), ZoneGoal(Z), People(); same, trace = [], []; true = lambda t: {k: (xy, SEEN) for k, xy in r.people(t).items()}
     for i in range(len(r.truth)):
         t = i / 10; p.update(t, r.boxes(t))
         if t < CALL_AT: continue
+        # [플로우차트 1쪽] "호출한다". 그 구역에서 보이는 사람이 후보가 된다
         if t == CALL_AT:
             z = ours.zone_of(r.caller(t)); v = p.visible(); ours.call(t, z, v); p.call(t, list(ours.people)); ideal.call(t, z, r.people(t)); continue
         a, b = ours.update(t, p.seen(), AMR), ideal.update(t, true(t), AMR); same.append(a.zone == b.zone); trace.append((t, a.zone, b.zone, a.unsure))

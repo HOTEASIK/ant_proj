@@ -1,4 +1,5 @@
 """call_data.py 시험: 로직 요약.drawio 양식의 더미 호출과 DB."""
+# 플로우차트에서 보는 곳: 1쪽 "할 수 있는 임무인가?"와 3쪽의 값
 from call_data import accept, dummy_db, post_mission, zones
 
 NOW = '2026-12-31T15:00:00'

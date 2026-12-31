@@ -37,6 +37,7 @@ def on_gt(m):
     if s: S['track'].append((round(m.header.stamp.sec + m.header.stamp.nanosec * 1e-9, 2), *(round(v, 3) for v in q), s.phase))
 
 
+# 단계가 바뀔 때마다 적어 둔다. HANDOVER에 처음 들어간 자리가 도착한 자리다
 def on_state(m):
     if m.phase: S['states'].append((m.phase, m.state, m.has_cargo, m.eta_s))
     if m.phase == 'HANDOVER' and S['arrive'] is None: S['arrive'] = S['gt']
@@ -51,12 +52,14 @@ receipt, hold, unload = n.create_client(ConfirmReceipt, 'mission/confirm_receipt
 call, resume = n.create_client(CallRobot, 'mission/call'), n.create_client(ResumeMission, 'mission/resume')
 
 
+# f가 참이 되거나 s초가 지날 때까지 ROS를 돌린다
 def until(f, s):
     e = time.time() + s
     while not (v := f()) and time.time() < e: rclpy.spin_once(n, timeout_sec=.05)
     return v
 
 
+# 서비스를 부르고 답을 기다린다. 없으면 None
 def ask(client, q):
     if not client.wait_for_service(20): return None
     f = client.call_async(q); until(f.done, 10); return f.result() if f.done() else None
@@ -64,6 +67,7 @@ def ask(client, q):
 
 assert until(lambda: S['gt'], 60), '실제 자세가 안 옴'
 if S['locked'] is not False: assert until(lambda: ask(resume, ResumeMission.Request(approved_by='OP:900')) and until(lambda: S['locked'] is False, 4), 90), '재개가 안 됨'
+# [플로우차트 3쪽] "호출 번호"는 아직 고정 글자다. UUID로 바꿔야 한다
 q = CallRobot.Request(request_id='dummy-0001', worker_id='101', items=[ItemQuantity(item_id='BOLT-M12', quantity=2)], zone_id=find(dummy_db(N)['zone_list'], name=CALLED)['_id'], requested_at=n.get_clock().now().to_msg())
 r = until(lambda: (lambda a: a if a and a.accepted else print('  거절', a and a.reason, flush=True) or until(lambda: False, 2))(ask(call, q)), 60); assert r, '호출이 거절됨'
 
@@ -81,6 +85,7 @@ def push(foot):
 
 # 작업자와 적재 담당을 대신한다
 W_ID, MID = '101', r.mission_id; foot = Foot() if HOW in ('bumper', 'hold') else None; pushes = []; ANS = {}
+# [플로우차트 4쪽]의 네 가지 길 중 HOW로 고른 하나를 한다
 if until(lambda: phase('HANDOVER'), 300):
     rest(4)
     if foot:
@@ -91,6 +96,7 @@ if until(lambda: phase('HANDOVER'), 300):
     if HOW in ('button', 'hold'): ANS['receipt'] = ask(receipt, ConfirmReceipt.Request(mission_id=MID, requester_id=W_ID)).accepted
     if HOW == 'none' and until(lambda: phase('UNLOADING') or S['report'], 400): rest(3); ANS['waits'] = phase('UNLOADING', 'ARRIVED'); ANS['unload'] = ask(unload, ConfirmUnload.Request(mission_id=MID, operator_id='201')).accepted
 until(lambda: S['report'], 400); rest(1); rep = S['report'] or {}; d = rep.get('delivery', {}); stop = Z.get(rep.get('dest')); err = math.dist(S['arrive'][:2], stop.stop[:2]) if S['arrive'] and stop else None
+# 채점: 지나온 단계, 이유 값, 짐 표시, 밀려난 거리, 정차 오차, 벽과의 거리
 told = {(p, s) for p, s, *_ in S['states']}; state_ok = {('TO_LOAD', 'DRIVING'), ('LOADING', 'WAITING'), ('TO_WORKER', 'DRIVING'), ('HANDOVER', 'WAITING'), ('TO_DOCK', 'DRIVING')} <= told and all(c for p, _, c, _ in S['states'] if p == 'HANDOVER') and not any(c for p, _, c, _ in S['states'] if p == 'TO_DOCK')
 moved = max((math.dist(q[:2], S['stood'][0][:2]) for q in S['stood']), default=0.)
 out = dict(state_ok=state_ok, eta=[round(e, 1) for p, *_, e in S['states'] if p == 'HANDOVER' and e >= 0][:3], zones=N, how=HOW, pushes=pushes, answers=ANS, docked=S['docked'], moved_m=round(moved, 3), received=[k[2] for k in rep.get('log', []) if k[0] == 'HANDOVER'], called=CALLED, status=d.get('status'), fail=d.get('fail_reason'), dest=rep.get('dest'), caller_at=rep.get('caller_at'), visited=rep.get('visited'), canceled=sum(k[1] == 'cancel' for k in rep.get('nav', [])), error_m=err and round(err, 3), gap_m=round(S['gap'], 3), zone_people=S['people'], nav=rep.get('nav'), log=rep.get('log'), track=S['track'][::4])

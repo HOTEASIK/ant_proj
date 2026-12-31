@@ -6,7 +6,9 @@ import numpy as np
 
 A, Z = (json.load(open(f)) for f in sys.argv[1:3]); g = np.random.default_rng(0); M = ('지도', '기준')
 key = lambda r: (r['scene'], r['seed'])
+# 방법 m의 결과를 (장면, seed)로 찾을 수 있게 모은다
 def pick(m, f=lambda r: True): return {key(r): r for r in A if r['method'] == m and f(r)}
+# 두 방법의 차이의 평균과 95% 구간 (녹화를 10000번 다시 뽑는 부트스트랩)
 def diff(a, b):
     d = np.array([a[k] - b[k] for k in a], float); s = d[g.integers(0, len(d), (10000, len(d)))].mean(1); return f'{d.mean():+.2f} [{np.percentile(s, 2.5):+.2f}, {np.percentile(s, 97.5):+.2f}]'
 for name, f in (('전체', lambda r: True), ('위쪽', lambda r: not r['scene'].startswith('low-') and r['scene'] != 'room'), ('아래쪽', lambda r: r['scene'].startswith('low-'))):

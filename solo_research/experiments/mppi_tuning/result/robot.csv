@@ -1,0 +1,5 @@
+controller,scene,block,dir,status,success,collision,bumped,min_gap,time_s,goal_err,acc95,wz_rough,vmax,recov,cpu_pct,rtf,config
+slow,N1,8000,0,ok,1,0,0,0.758,31.63,0.253,0.058,3.45,0.109,3,20.7,1.12,4ae16c0348
+shim_slow,N1,8000,0,ok,1,0,0,0.807,64.6,0.284,0.061,15.24,0.069,6,15.5,1.06,4ae16c0348
+shim,N1,8000,0,ok,1,0,0,0.758,80.22,0.288,0.067,18.37,0.065,7,14.1,1.04,4ae16c0348
+slow_a6,N1,8000,0,ok,1,0,0,0.758,75.23,0.264,0.037,10.67,0.08,7,20.2,1.05,4ae16c0348

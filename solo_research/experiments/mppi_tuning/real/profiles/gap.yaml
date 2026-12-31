@@ -1,0 +1,12 @@
+# 장애물에서 멀게 (조정 묶음 base)
+# 점수 +0.49 (base +0.49). 기준은 고르는_기준.md
+# 시뮬레이션에서 고른 값이다. 실물에서는 아직 확인하지 않았다
+/**:
+  ros__parameters:
+    FollowPath:
+      PathAlignCritic:
+        offset_from_furthest: 20
+      PathFollowCritic:
+        cost_weight: 5.0
+      open_loop: false
+      temperature: 0.3

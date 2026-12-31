@@ -1,0 +1,6 @@
+# rosbag은 커서 git에 올리지 않는다
+result/bags/
+result/log/
+result/*_raw/
+__pycache__/
+result/*_video/

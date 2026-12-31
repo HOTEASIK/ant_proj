@@ -1198,3 +1198,910 @@ SIM: 준비됨
 [controller_server-1] [INFO] [1798631909.147346285] [robot4.controller_server]: Passing new path to controller.
 [controller_server-1] [INFO] [1798631910.197354817] [robot4.controller_server]: Passing new path to controller.
 [controller_server-1] [INFO] [1798631911.197347268] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631912.247346599] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631913.247343445] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631914.297358951] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631915.297385360] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631916.347347134] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631917.347362437] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631918.397345758] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631919.397352788] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631920.447344135] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631921.447351422] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631922.497345627] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631922.697416149] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798631922.697968740] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631922.698701583] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631922.699399789] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631922.699965332] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798631922.726822650] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798631923.202113438] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631923.202159151] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.5010000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.230514915] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.5250000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.257916561] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.5520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.281565194] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.5760000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.305300814] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.6000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.332267024] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.6270000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.356458496] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.6510000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.380246200] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.6750000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.407248603] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.7020000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.431364914] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.7260000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.455186274] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.7500000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.482330419] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.7770000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.506405591] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.8010000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.530307583] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.8250000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.557353623] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.8520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.581341312] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.8760000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.605250335] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.9000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.632203463] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.9270000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.656277117] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.9510000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.680206937] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 0.9750000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.707258048] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.0020000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.734594581] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.0260000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.758607959] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.0500000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.785542342] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.0770000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.809653576] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.1010000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.833553302] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.1250000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.860555306] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.1520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.884641641] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.1760000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.908502578] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.2000000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.935494562] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.2270000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.959684416] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.2510000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631923.983651016] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.2750000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.010720762] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.3020000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.042597519] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.3260000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.066685663] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.3500000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.093543220] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.3770000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.117417210] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.4010000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.141660056] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.4250000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.168685481] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.4520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.192552714] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 98.4000000000) because it is older than the current time by 1.4760000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631924.832801394] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[INFO] [1798631924.965104148] [robot4.amcl]: initialPoseReceived
+[WARN] [1798631924.965205490] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 100.533000 but the latest data is at time 100.521000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798631924.965231597] [robot4.amcl]: Setting pose (100.533000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798631925.835161488] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798631926.165467234] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798631926.165946302] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798631926.359871500] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631926.884899590] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631927.415619642] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798631927.675479543] [robot4.bt_navigator]: Begin navigating from current location (-1.29, -3.15) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798631927.696177490] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798631928.746347426] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631929.796355718] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631930.796347128] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631931.846354509] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631932.846388664] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631933.896356359] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631934.896346032] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631935.946351821] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631936.946376304] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631937.996345551] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631938.996360474] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631940.046357683] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631941.046355369] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631942.096363701] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631943.096358916] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631944.146354526] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631945.146363356] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631946.196349222] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631947.196364997] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631948.246350825] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631949.246362640] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631950.296367366] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631951.296354489] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631952.346366428] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631953.346354609] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631954.396360355] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631954.996413445] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798631954.997175203] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631954.997820763] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631954.998578480] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631955.000376056] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798631955.025886788] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798631955.496370498] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631955.514187066] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.5190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.538268391] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.5430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.565493351] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.5700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.589573540] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.5940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.613230038] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.6180000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.640198199] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.6450000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.664293594] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.6690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.692662850] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.6930000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.719287595] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.7200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.743309312] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.7440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.767386419] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.7680000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.794246323] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.7950000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.818303525] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.8190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.842338140] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.8430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.869527676] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.8700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.893500670] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.8940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.917393444] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.9180000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.944360766] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.9450000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.968517679] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.9690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631955.992403054] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 0.9930000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.019333202] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.0200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.043332696] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.0440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.067353445] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.0680000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.094347453] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.0950000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.118544612] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.1190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.142276262] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.1430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.169486157] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.1700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.193508482] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.1940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.217472049] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.2180000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.244339402] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.2450000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.268940032] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.2690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.292397397] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.2930000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.319401219] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.3200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.343343154] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.3440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.367781144] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.3680000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.394410190] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.3950000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.418345270] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.4190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.442318545] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.4430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.469388597] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.4700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631956.493350265] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 129.7320000000) because it is older than the current time by 1.4940000000 seconds, which exceeds the allowed timeout (0.5000)
+[INFO] [1798631957.132510573] [robot4.amcl]: initialPoseReceived
+[WARN] [1798631957.132647183] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 131.865000 but the latest data is at time 131.859000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798631957.132674059] [robot4.amcl]: Setting pose (131.865000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798631957.519296111] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631958.020508019] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798631958.336162587] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798631958.337377271] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798631958.545439414] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631959.070821503] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631959.595649262] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798631959.837320857] [robot4.bt_navigator]: Begin navigating from current location (-1.27, -3.16) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798631959.858149745] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798631960.908308426] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631961.958312921] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631962.958318447] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631964.008308173] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631965.008330375] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631966.058302472] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631967.058318154] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631968.108352012] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631969.108320720] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631970.158336859] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631971.158315918] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631972.208316579] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631973.208353942] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631974.258340014] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631975.258319351] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631976.308304800] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631977.308316757] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631978.358312698] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631979.358299142] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631980.408308572] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631981.408311274] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631982.458304245] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631983.458310744] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631984.108328709] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798631984.109037638] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631984.109872955] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631984.110912889] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798631984.112384899] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798631984.137754754] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798631984.608829056] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631984.611902947] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.5040000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.635845133] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.5280000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.659890243] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.5520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.686894635] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.5790000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.714510599] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.6030000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.738441698] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.6270000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.765681247] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.6540000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.789433768] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.6780000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.813416256] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.7020000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.840540328] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.7290000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.864376882] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.7530000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.888620613] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.7770000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.922410887] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.8040000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.950590793] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.8280000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631984.974622608] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.8520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.001562397] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.8790000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.025506628] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.9030000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.049892033] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.9270000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.076886177] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.9540000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.100732162] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 0.9780000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.124551162] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.0020000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.151659753] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.0290000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.175625382] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.0530000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.199684125] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.0770000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.226574065] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.1040000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.250513920] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.1280000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.274562639] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.1520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.301652037] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.1790000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.325543185] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.2030000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.349625354] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.2270000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.376772437] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.2540000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.400755200] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.2780000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.424610033] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.3020000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.451530597] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.3290000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.475485536] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.3530000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.499550142] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.3770000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.526854286] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.4040000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.550511272] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.4280000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.574448853] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.4520000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631985.601546358] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 158.5230000000) because it is older than the current time by 1.4790000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798631986.141193537] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[INFO] [1798631986.267687304] [robot4.amcl]: initialPoseReceived
+[WARN] [1798631986.267789755] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 160.653000 but the latest data is at time 160.650000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798631986.267802009] [robot4.amcl]: Setting pose (160.653000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798631986.646002493] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631987.188760485] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798631987.489541485] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798631987.490847594] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798631987.713657901] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631988.245052798] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798631988.773606484] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798631989.010255502] [robot4.bt_navigator]: Begin navigating from current location (-1.27, -3.18) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798631989.031049000] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798631990.081353392] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631991.131365619] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631992.131352197] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631993.181355184] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631994.181364726] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631995.231371655] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631996.231380112] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631997.281363644] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631998.281347656] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798631999.281348957] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632000.331370406] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632001.331386292] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632002.381381555] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632003.381353549] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632004.431369599] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632005.431364824] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632006.481376983] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632007.481468264] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632008.531345834] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632009.531365232] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632010.581366757] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632011.581343528] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632012.631342435] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632013.631345595] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632013.931393327] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798632013.931971255] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632013.932430193] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632013.932868019] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632013.933287357] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798632013.960555647] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798632014.444953181] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632014.463089992] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.5190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.487373176] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.5430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.511286453] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.5670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.538143678] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.5940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.562168399] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.6180000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.586269354] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.6390000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.613929684] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.6690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.637138954] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.6930000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.661128742] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.7170000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.688014649] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.7440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.712200570] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.7680000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.736252038] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.7920000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.763306458] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.8190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.787094403] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.8430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.811426097] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.8670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.838044241] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.8940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.862560355] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.9180000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.886068542] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.9420000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.913362113] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.9690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.937096017] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 0.9930000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.961351209] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.0170000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632014.988118119] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.0440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.012211430] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.0680000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.036404666] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.0920000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.063136437] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.1190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.087158381] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.1430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.111228639] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.1670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.138095911] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.1940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.162185027] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.2180000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.186087719] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.2420000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.213431208] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.2690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.237246444] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.2930000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.261104696] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.3170000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.288098569] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.3440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.312090330] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.3680000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.336125740] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.3920000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.363205732] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.4190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.387185671] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.4430000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.411074419] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.4670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632015.438108504] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 187.8330000000) because it is older than the current time by 1.4940000000 seconds, which exceeds the allowed timeout (0.5000)
+[INFO] [1798632016.074276885] [robot4.amcl]: initialPoseReceived
+[WARN] [1798632016.074390422] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 189.963000 but the latest data is at time 189.957000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798632016.074408503] [robot4.amcl]: Setting pose (189.963000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798632016.464160835] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632016.992312647] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798632017.278631733] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798632017.279490186] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798632017.520692923] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632018.042519391] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632018.567667464] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798632018.779463942] [robot4.bt_navigator]: Begin navigating from current location (-1.29, -3.16) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798632018.800238050] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798632019.850470770] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632020.900475333] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632021.900486233] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632022.950475221] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632023.950473591] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632025.000458793] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632026.000475259] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632027.050457679] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632028.050458495] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632029.100460382] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632030.100459806] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632031.150470788] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632032.150467897] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632033.200458858] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632034.200472954] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632035.250478921] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632036.250465626] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632037.300476609] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632038.300468844] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632039.350461658] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632040.350460647] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632041.400484126] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632042.400460602] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632043.450470723] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632044.450467701] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632045.500459528] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632046.450482348] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798632046.451071645] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632046.451578560] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632046.452011043] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632046.452443101] [robot4.controller_server]: Optimizer reset
+[planner_server-3] [INFO] [1798632046.470287789] [robot4.planner_server]: Goal was canceled. Canceling planning action.
+[planner_server-3] [INFO] [1798632046.470321167] [robot4.planner_server]: [compute_path_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-6] [INFO] [1798632046.479836295] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798632046.949063297] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632046.964252276] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.5160000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632046.988208272] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.5400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.015620933] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.5670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.039230505] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.5910000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.063142337] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.6150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.090350641] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.6420000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.114262736] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.6660000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.138107156] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.6900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.165349079] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.7170000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.189278075] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.7410000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.213248721] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.7650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.240127600] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.7920000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.264181857] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.8160000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.288205049] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.8400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.315296880] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.8670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.339134590] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.8910000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.363176350] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.9150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.390148758] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.9420000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.414179816] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.9660000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.438093068] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 0.9900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.465222039] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.0170000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.489158415] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.0410000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.513460344] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.0650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.540280456] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.0920000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.564233944] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.1160000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.588257478] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.1400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.615263608] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.1670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.639198682] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.1910000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.663189487] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.2150000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.690254225] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.2420000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.714197231] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.2660000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.738307054] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.2900000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.765196929] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.3170000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.789177158] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.3410000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.813231294] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.3650000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.840288538] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.3920000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.864138020] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.4160000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.888137132] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.4400000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.915366168] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.4670000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632047.939229237] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 220.0350000000) because it is older than the current time by 1.4910000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632048.464173345] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[INFO] [1798632048.582046687] [robot4.amcl]: initialPoseReceived
+[WARN] [1798632048.582169265] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 222.168000 but the latest data is at time 222.165000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798632048.582187051] [robot4.amcl]: Setting pose (222.168000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798632049.488026176] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798632049.816377989] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798632049.816878922] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798632050.036630122] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632050.614733917] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632051.163435901] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798632051.408422486] [robot4.bt_navigator]: Begin navigating from current location (-1.28, -3.17) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798632051.429095667] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798632052.479255507] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632053.529253848] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632054.529261157] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632055.579288726] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632056.579253873] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632057.629253486] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632058.629268983] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632059.679273189] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632060.679257770] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632061.729267889] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632062.729251373] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632063.779254865] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632064.779251532] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632065.829252337] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632066.829255245] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632067.879256140] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632068.879266493] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632069.929251830] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632070.929258772] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632071.979233584] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632072.979262281] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632074.029251455] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632075.029267941] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632076.029250682] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632077.079374716] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632077.129463527] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798632077.130057107] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632077.130541477] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632077.130955358] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632077.131394063] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798632077.158750083] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798632077.655911342] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632077.676750893] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.5220000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.703677599] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.5490000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.727764283] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.5730000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.751665767] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.5970000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.778808527] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.6240000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.802767797] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.6480000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.826763687] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.6720000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.853718367] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.6990000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.877671149] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.7230000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.901807946] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.7470000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.928722170] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.7740000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.952768302] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.7980000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632077.983853498] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.8220000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.010899036] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.8490000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.034839470] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.8730000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.058928519] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.8970000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.085922975] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.9240000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.109983789] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.9480000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.133861888] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.9720000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.160885248] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 0.9990000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.184880004] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.0230000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.208946002] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.0470000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.235846388] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.0740000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.260031468] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.0980000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.283928667] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.1220000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.310786031] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.1490000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.334946587] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.1730000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.358851083] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.1970000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.412397409] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.2240000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.436402229] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.2480000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.460419898] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.2720000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.487438533] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.2990000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.515846244] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.3200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.539862807] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.3470000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.566720747] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.3740000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.590901401] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.3980000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.614817562] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.4220000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.655999576] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.4490000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632078.679980333] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 249.6030000000) because it is older than the current time by 1.4730000000 seconds, which exceeds the allowed timeout (0.5000)
+[INFO] [1798632079.366978467] [robot4.amcl]: initialPoseReceived
+[WARN] [1798632079.367104565] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 251.736000 but the latest data is at time 251.730000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798632079.367125481] [robot4.amcl]: Setting pose (251.736000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798632079.732788628] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632080.247707873] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798632080.598421596] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798632080.599157003] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798632080.789724084] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632081.325435458] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632081.849718512] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798632082.109878087] [robot4.bt_navigator]: Begin navigating from current location (-1.29, -3.16) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798632082.130560434] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798632083.180705153] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632084.230708470] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632085.230685785] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632086.280704069] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632087.280704173] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632088.330712888] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632089.330734401] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632090.380702877] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632091.380733832] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632092.430706035] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632093.430707076] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632094.480732685] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632095.480709345] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632096.530703366] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632097.530712002] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632098.580707071] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632099.580715706] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632100.630705256] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632101.630712635] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632102.680738553] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632103.680716194] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632104.730719806] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632105.730719406] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632106.780688763] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632107.780709039] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632108.830718919] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632109.830813833] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632110.880709979] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632111.780788962] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798632111.781620035] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632111.782502025] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632111.783229932] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632111.783850055] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798632111.810241489] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798632112.280002411] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632112.286331738] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.5070000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.310613223] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.5310000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.334217356] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.5550000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.361272600] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.5820000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.385233185] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.6060000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.409232880] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.6300000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.436181853] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.6570000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.460344877] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.6810000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.484237201] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.7050000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.511229730] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.7320000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.535184840] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.7560000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.559294202] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.7800000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.586217320] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.8070000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.610520361] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.8310000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.634548496] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.8550000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.661202286] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.8820000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.685426151] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.9060000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.709276794] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.9300000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.736445526] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.9570000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.760363470] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 0.9810000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.784265167] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.0050000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.811201622] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.0320000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.835265628] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.0560000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.859405345] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.0800000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.886159955] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.1070000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.910304487] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.1310000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.934321779] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.1550000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.961287989] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.1820000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632112.985296466] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.2060000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.009169671] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.2300000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.036152328] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.2570000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.060351553] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.2810000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.084265817] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.3050000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.111219498] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.3320000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.135343865] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.3560000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.159288250] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.3800000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.186222475] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.4070000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.210242218] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.4310000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.234349708] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 283.3200000000) because it is older than the current time by 1.4550000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632113.762359985] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[INFO] [1798632113.912888393] [robot4.amcl]: initialPoseReceived
+[WARN] [1798632113.912998204] [robot4.amcl]: Failed to transform initial pose in time (Lookup would require extrapolation into the future.  Requested time 285.453000 but the latest data is at time 285.441000, when looking up transform from frame [base_link] to frame [odom])
+[INFO] [1798632113.913016397] [robot4.amcl]: Setting pose (285.453000): -1.281 -3.157 1.519
+[gazebo-1] [WARN] [1798632114.287422200] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632114.812153360] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[planner_server-3] [INFO] [1798632115.113014595] [robot4.global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-1] [INFO] [1798632115.113874754] [robot4.local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[gazebo-1] [WARN] [1798632115.337207246] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632115.865697337] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632116.390294298] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[bt_navigator-6] [INFO] [1798632116.617880542] [robot4.bt_navigator]: Begin navigating from current location (-1.29, -3.16) to (-1.40, 3.60)
+[controller_server-1] [INFO] [1798632116.639274060] [robot4.controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [INFO] [1798632117.689567065] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632118.739571462] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632119.739573477] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632120.789567513] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632121.789565364] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632122.839576573] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632123.839567547] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632124.889572073] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632125.889568099] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632126.889560620] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632127.939563414] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632128.989569477] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632129.989572467] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632131.039574910] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632132.039561928] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632133.089575909] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632134.089582865] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632135.139573772] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632136.139571482] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632137.139588555] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632138.189580143] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632139.239576297] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632140.239569276] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632141.239561434] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632142.289568147] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632143.339559827] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632144.339563387] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632145.389576110] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632146.389559539] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632147.439561748] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632148.439575270] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632149.489567454] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632150.489572289] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632151.539558044] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632152.539579489] [robot4.controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1798632153.189589711] [robot4.controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1798632153.190214157] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632153.190865376] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632153.191468699] [robot4.controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1798632153.191882802] [robot4.controller_server]: Optimizer reset
+[bt_navigator-6] [INFO] [1798632153.218281925] [robot4.bt_navigator]: Goal succeeded
+[gazebo-1] [WARN] [1798632153.711103051] [robot4.diffdrive_controller]: Velocity command timed out. Braking.
+[gazebo-1] [WARN] [1798632153.729158139] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.5190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.756210500] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.5460000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.788675484] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.5700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.812626508] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.5940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.839602418] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.6210000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.863837786] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.6450000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.890951552] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.6690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.917933383] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.6960000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.941863789] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.7200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.965903965] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.7440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632153.994638581] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.7710000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.016836748] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.7950000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.040792148] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.8190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.067722594] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.8460000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.096296020] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.8700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.120376621] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.8940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.147512273] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.9210000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.171220857] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.9450000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.207411183] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.9690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.234569534] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 0.9960000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.258459323] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.0200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.282569611] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.0440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.309287249] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.0710000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.333372349] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.0950000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.357335576] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.1190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.384414725] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.1460000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.408372151] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.1700000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.432311893] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.1940000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.459307488] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.2210000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.483393886] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.2450000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.507409975] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.2690000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.534365177] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.2960000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.558453073] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.3200000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.582365511] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.3440000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.616186522] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.3710000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.640349620] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.3950000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.664358829] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.4190000000 seconds, which exceeds the allowed timeout (0.5000)
+[gazebo-1] [WARN] [1798632154.692192930] [robot4.diffdrive_controller]: Ignoring the received message (timestamp 324.4560000000) because it is older than the current time by 1.4460000000 seconds, which exceeds the allowed timeout (0.5000)
+[INFO] [1798632155.251565820] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798632155.251677120] [robot4.amcl]: Running Nav2 LifecycleNode rcl preshutdown (amcl)
+[parameter_bridge-2] [INFO] [1798632155.251363781] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798632155.251758814] [robot4.amcl]: Deactivating
+[INFO] [1798632155.251790394] [robot4.amcl]: Destroying bond (amcl) to lifecycle manager.
+[bt_navigator-6] [INFO] [1798632155.251941800] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-6] [INFO] [1798632155.251997401] [robot4.bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-6] [INFO] [1798632155.252045824] [robot4.bt_navigator]: Deactivating
+[bt_navigator-6] [INFO] [1798632155.252068422] [robot4.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[robot4-3] [robot_state_publisher-1] [INFO] [1798632155.251363688] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [robot_state_publisher-3] [INFO] [1798632155.251370663] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO] [1798632155.253340481] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-3] [INFO] [1798632155.253390513] [robot4.planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-3] [INFO] [1798632155.253431774] [robot4.planner_server]: Deactivating
+[planner_server-3] [INFO] [1798632155.253455564] [robot4.global_costmap.global_costmap]: Deactivating
+[robot4-3] [parameter_bridge-7] [INFO] [1798632155.251374494] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-8] [INFO] [1798632155.253792436] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-8] [INFO] [1798632155.253900521] [robot4.velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-8] [INFO] [1798632155.253946966] [robot4.velocity_smoother]: Deactivating
+[velocity_smoother-8] [INFO] [1798632155.253962381] [robot4.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-11] [INFO] [1798632155.253807202] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-11] [INFO] [1798632155.253898271] [robot4.lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-11] [INFO] [1798632155.253924341] [robot4.lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[robot4-3] [parameter_bridge-25] [INFO] [1798632155.251420847] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-7] [INFO] [1798632155.254569692] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-7] [INFO] [1798632155.254693085] [robot4.waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-7] [INFO] [1798632155.254733862] [robot4.waypoint_follower]: Deactivating
+[waypoint_follower-7] [INFO] [1798632155.254767258] [robot4.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[robot4-3] [parameter_bridge-23] [INFO] [1798632155.251419116] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-4] [INFO] [1798632155.251431250] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [motion_control-33] [INFO] [1798632155.251435826] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [robot_state-38] [INFO] [1798632155.251453818] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-24] [INFO] [1798632155.251477202] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [hazards_vector_publisher-34] [INFO] [1798632155.251481480] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798632155.259695497] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-16] [INFO] [1798632155.251486520] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [kidnap_estimator_publisher-39] [INFO] [1798632155.251495446] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798632155.259945382] [robot4.map_server]: Running Nav2 LifecycleNode rcl preshutdown (map_server)
+[INFO] [1798632155.260071282] [robot4.map_server]: Deactivating
+[INFO] [1798632155.260114311] [robot4.map_server]: Destroying bond (map_server) to lifecycle manager.
+[behavior_server-5] [INFO] [1798632155.258668520] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-5] [INFO] [1798632155.258775787] [robot4.behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-5] [INFO] [1798632155.258838041] [robot4.behavior_server]: Deactivating
+[behavior_server-5] [INFO] [1798632155.258870127] [robot4.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[route_server-4] [INFO] [1798632155.259238467] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-4] [INFO] [1798632155.259379470] [robot4.route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-4] [INFO] [1798632155.259473268] [robot4.route_server]: Deactivating
+[route_server-4] [INFO] [1798632155.259507266] [robot4.route_server]: Destroying bond (route_server) to lifecycle manager.
+[robot4-3] [parameter_bridge-21] [INFO] [1798632155.251497295] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-26] [INFO] [1798632155.251538545] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798632155.265029879] [robot4.amcl]: Cleaning up
+[robot4-3] [parameter_bridge-17] [INFO] [1798632155.251534180] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-44] [INFO] [1798632155.251867773] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-32] [INFO] [1798632155.252761992] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [pose_republisher_node-41] [INFO] [1798632155.252951899] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [interface_buttons_node-43] [INFO] [1798632155.253167329] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-18] [INFO] [1798632155.253716772] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [ir_intensity_vector_publisher-35] [INFO] [1798632155.254362372] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [sensors_node-42] [INFO] [1798632155.255804271] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-31] [INFO] [1798632155.256045144] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-14] [INFO] [1798632155.256283631] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-19] [INFO] [1798632155.257340424] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [static_transform_publisher-45] [INFO] [1798632155.257585015] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1798632155.275341079] [robot4.map_server]: Cleaning up
+[controller_server-1] [INFO] [1798632155.261996626] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1798632155.262159202] [robot4.controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1798632155.262261778] [robot4.controller_server]: Deactivating
+[controller_server-1] [INFO] [1798632155.262297525] [robot4.controller_server]: Deactivating controller: ShimDWB of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-1] [INFO] [1798632155.262363616] [robot4.controller_server]: Deactivating controller: Graceful of type nav2_graceful_controller::GracefulController
+[controller_server-1] [INFO] [1798632155.262380730] [robot4.controller_server]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[controller_server-1] [INFO] [1798632155.262404170] [MPPIController]: Deactivated MPPI Controller: MPPI_s2a30
+[controller_server-1] [INFO] [1798632155.262410396] [MPPIController]: Deactivated MPPI Controller: MPPI_s2a5
+[controller_server-1] [INFO] [1798632155.262414726] [MPPIController]: Deactivated MPPI Controller: MPPI_s1a5
+[controller_server-1] [INFO] [1798632155.262419762] [MPPIController]: Deactivated MPPI Controller: MPPI_s1a30
+[controller_server-1] [INFO] [1798632155.262444526] [robot4.local_costmap.local_costmap]: Deactivating
+[bt_navigator-6] [INFO] [1798632155.263029381] [robot4.bt_navigator]: Cleaning up
+[collision_monitor-9] [INFO] [1798632155.263405611] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-9] [INFO] [1798632155.263567215] [robot4.collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-9] [INFO] [1798632155.263676253] [robot4.collision_monitor]: Deactivating
+[collision_monitor-9] [INFO] [1798632155.263715458] [robot4.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[smoother_server-2] [INFO] [1798632155.263869820] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-2] [INFO] [1798632155.264015076] [robot4.smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-2] [INFO] [1798632155.264119155] [robot4.smoother_server]: Deactivating
+[smoother_server-2] [INFO] [1798632155.264156632] [robot4.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[velocity_smoother-8] [INFO] [1798632155.264601853] [robot4.velocity_smoother]: Cleaning up
+[robot4-3] [turtlebot4_gz_hmi_node-29] [INFO] [1798632155.257738752] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [ui_mgr-40] [INFO] [1798632155.259185062] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-15] [INFO] [1798632155.261468261] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-12] [INFO] [1798632155.264597754] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-22] [INFO] [1798632155.264915189] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [mock_publisher-37] [INFO] [1798632155.265295330] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-27] [INFO] [1798632155.266428352] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-13] [INFO] [1798632155.267162737] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-11] [INFO] [1798632155.267856890] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [turtlebot4_node-28] [INFO] [1798632155.271529418] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-20] [INFO] [1798632155.271810166] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [wheel_status_publisher-36] [INFO] [1798632155.274365234] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-9] [INFO] [1798632155.286021089] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-8] [INFO] [1798632155.287932878] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[robot4-3] [parameter_bridge-10] [INFO] [1798632155.289760384] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-7] [INFO] [1798632155.265069977] [robot4.waypoint_follower]: Cleaning up
+[opennav_docking-10] [INFO] [1798632155.268882804] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-10] [INFO] [1798632155.269045751] [robot4.docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_docking-10] [INFO] [1798632155.269151677] [robot4.docking_server]: Deactivating docking_server
+[route_server-4] [INFO] [1798632155.276509148] [robot4.route_server]: Cleaning up
+[behavior_server-5] [INFO] [1798632155.279493074] [robot4.behavior_server]: Cleaning up
+[smoother_server-2] [INFO] [1798632155.287103373] [robot4.smoother_server]: Cleaning up
+[velocity_smoother-8] [INFO] [1798632155.288082003] [robot4.velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[INFO] [1798632155.317991855] [robot4.map_server]: Destroying bond (map_server) to lifecycle manager.
+[velocity_smoother-8] [INFO] [1798632155.307806425] [robot4.velocity_smoother]: Destroying
+[collision_monitor-9] [INFO] [1798632155.313148210] [robot4.collision_monitor]: Cleaning up
+[collision_monitor-9] [INFO] [1798632155.313218983] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-9] [INFO] [1798632155.313232702] [collision_monitor]: [scan]: Destroying Scan
+[INFO] [1798632155.340703619] [robot4.map_server]: Destroying
+[controller_server-1] [INFO] [1798632155.337005845] [robot4.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1798632155.351829575] [robot4.controller_server]: Cleaning up
+[controller_server-1] [INFO] [1798632155.351883019] [robot4.controller_server]: Cleaning up controller: ShimDWB of type nav2_rotation_shim_controller::RotationShimController
+[controller_server-1] [INFO] [1798632155.352282625] [robot4.controller_server]: Cleaning up controller: Graceful of type graceful_controller::GracefulController
+[controller_server-1] [INFO] [1798632155.352318311] [robot4.controller_server]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[collision_monitor-9] [INFO] [1798632155.353204312] [robot4.collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[controller_server-1] [INFO] [1798632155.370686961] [MPPIController]: Cleaned up MPPI Controller: MPPI_s2a30
+[INFO] [1798632155.387902547] [robot4.amcl]: Destroying bond (amcl) to lifecycle manager.
+[controller_server-1] [INFO] [1798632155.391634489] [MPPIController]: Cleaned up MPPI Controller: MPPI_s2a5
+[collision_monitor-9] [INFO] [1798632155.399924018] [robot4.collision_monitor]: Destroying
+[opennav_docking-10] [INFO] [1798632155.401283275] [robot4.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[smoother_server-2] [INFO] [1798632155.401422224] [robot4.smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[controller_server-1] [INFO] [1798632155.408905961] [MPPIController]: Cleaned up MPPI Controller: MPPI_s1a5
+[opennav_docking-10] [INFO] [1798632155.412882729] [robot4.docking_server]: Cleaning up docking_server
+[smoother_server-2] [INFO] [1798632155.441390728] [robot4.smoother_server]: Destroying
+[controller_server-1] [INFO] [1798632155.453705290] [MPPIController]: Cleaned up MPPI Controller: MPPI_s1a30
+[INFO] [1798632155.456303365] [robot4.amcl]: Destroying
+[controller_server-1] [INFO] [1798632155.457838124] [robot4.local_costmap.local_costmap]: Cleaning up
+[robot4-3] [INFO] [parameter_bridge-23]: process has finished cleanly [pid 214019]
+[waypoint_follower-7] [INFO] [1798632155.458786157] [robot4.waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-7] [INFO] [1798632155.464280824] [robot4.waypoint_follower]: Destroying
+[behavior_server-5] [INFO] [1798632155.466045593] [robot4.behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[robot4-3] [INFO] [parameter_bridge-7]: process has finished cleanly [pid 213949]
+[robot4-3] [INFO] [parameter_bridge-25]: process has finished cleanly [pid 214035]
+[opennav_docking-10] [INFO] [1798632155.483159084] [robot4.docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[route_server-4] [INFO] [1798632155.486629220] [robot4.route_server]: Destroying bond (route_server) to lifecycle manager.
+[behavior_server-5] [INFO] [1798632155.487814927] [robot4.behavior_server]: Destroying
+[opennav_docking-10] [INFO] [1798632155.488158354] [robot4.docking_server]: Destroying
+[route_server-4] [INFO] [1798632155.494089617] [robot4.route_server]: Destroying
+[robot4-3] [INFO] [interface_buttons_node-43]: process has finished cleanly [pid 214303]
+[controller_server-1] [INFO] [1798632155.512465712] [robot4.controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1798632155.514412761] [robot4.local_costmap.local_costmap]: Destroying
+[controller_server-1] [INFO] [1798632155.518287277] [robot4.controller_server]: Destroying
+[bt_navigator-6] [INFO] [1798632155.526413279] [robot4.bt_navigator]: Completed Cleaning up
+[bt_navigator-6] [INFO] [1798632155.526456577] [robot4.bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-6] [INFO] [1798632155.531408730] [robot4.bt_navigator]: Destroying
+[robot4-3] [INFO] [static_transform_publisher-45]: process has finished cleanly [pid 214339]
+[robot4-3] [INFO] [static_transform_publisher-32]: process has finished cleanly [pid 214070]
+[robot4-3] [INFO] [parameter_bridge-21]: process has finished cleanly [pid 213985]
+[robot4-3] [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 213943]
+[robot4-3] [INFO] [robot_state_publisher-3]: process has finished cleanly [pid 213945]
+[gazebo-1] [INFO] [1798632155.539568136] [robot4.controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1798632155.539620414] [robot4.controller_manager.pal_statistics]: publish_async_failures_ 0
+[robot4-3] [INFO] [parameter_bridge-18]: process has finished cleanly [pid 213979]
+[gazebo-1] [INFO] [1798632155.541174358] [robot4.controller_manager.pal_statistics]: Async messages lost 0
+[gazebo-1] [INFO] [1798632155.541196367] [robot4.controller_manager.pal_statistics]: publish_async_failures_ 0
+[robot4-3] [INFO] [hazards_vector_publisher-34]: process has finished cleanly [pid 214088]
+[robot4-3] [INFO] [parameter_bridge-11]: process has finished cleanly [pid 213967]
+[robot4-3] [INFO] [static_transform_publisher-44]: process has finished cleanly [pid 214314]
+[robot4-3] [INFO] [mock_publisher-37]: process has finished cleanly [pid 214159]
+[robot4-3] [INFO] [parameter_bridge-20]: process has finished cleanly [pid 213982]
+[robot4-3] [INFO] [parameter_bridge-22]: process has finished cleanly [pid 214000]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 213911]
+[robot4-3] [INFO] [parameter_bridge-24]: process has finished cleanly [pid 214029]
+[robot4-3] [INFO] [parameter_bridge-12]: process has finished cleanly [pid 213968]
+[robot4-3] [INFO] [parameter_bridge-13]: process has finished cleanly [pid 213971]
+[robot4-3] [INFO] [robot_state-38]: process has finished cleanly [pid 214163]
+[INFO] [velocity_smoother-8]: process has finished cleanly [pid 214851]
+[robot4-3] [INFO] [static_transform_publisher-4]: process has finished cleanly [pid 213946]
+[robot4-3] [INFO] [parameter_bridge-10]: process has finished cleanly [pid 213966]
+[robot4-3] [INFO] [parameter_bridge-8]: process has finished cleanly [pid 213960]
+[robot4-3] [INFO] [parameter_bridge-27]: process has finished cleanly [pid 214059]
+[robot4-3] [INFO] [wheel_status_publisher-36]: process has finished cleanly [pid 214154]
+[robot4-3] [INFO] [ir_intensity_vector_publisher-35]: process has finished cleanly [pid 214097]
+[robot4-3] [INFO] [parameter_bridge-15]: process has finished cleanly [pid 213975]
+[robot4-3] [INFO] [parameter_bridge-19]: process has finished cleanly [pid 213981]
+[robot4-3] [INFO] [parameter_bridge-26]: process has finished cleanly [pid 214058]
+[robot4-3] [INFO] [parameter_bridge-17]: process has finished cleanly [pid 213977]
+[robot4-3] [INFO] [static_transform_publisher-31]: process has finished cleanly [pid 214069]
+[robot4-3] [INFO] [kidnap_estimator_publisher-39]: process has finished cleanly [pid 214192]
+[robot4-3] [INFO] [pose_republisher_node-41]: process has finished cleanly [pid 214239]
+[robot4-3] [INFO] [turtlebot4_gz_hmi_node-29]: process has finished cleanly [pid 214065]
+[robot4-3] [INFO] [parameter_bridge-9]: process has finished cleanly [pid 213964]
+[robot4-3] [INFO] [parameter_bridge-16]: process has finished cleanly [pid 213976]
+[robot4-3] [INFO] [parameter_bridge-14]: process has finished cleanly [pid 213972]
+[INFO] [smoother_server-2]: process has finished cleanly [pid 214845]
+[lifecycle_manager-11] [INFO] [1798632155.595796820] [robot4.lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[INFO] [waypoint_follower-7]: process has finished cleanly [pid 214850]
+[robot4-3] [INFO] [ui_mgr-40]: process has finished cleanly [pid 214219]
+[robot4-3] [INFO] [sensors_node-42]: process has finished cleanly [pid 214292]
+[robot4-3] [INFO] [turtlebot4_node-28]: process has finished cleanly [pid 214064]
+[INFO] [route_server-4]: process has finished cleanly [pid 214847]
+[INFO] [collision_monitor-9]: process has finished cleanly [pid 214852]
+[INFO] [behavior_server-5]: process has finished cleanly [pid 214848]
+[INFO] [opennav_docking-10]: process has finished cleanly [pid 214853]
+[robot4-3] [INFO] [motion_control-33]: process has finished cleanly [pid 214071]
+[gazebo-1] [1;36m[Dbg] [SignalHandler.cc:142] [0m[1;36mReceived signal[[0m[1;36m2[0m[1;36m].[0m
+[gazebo-1] [1;36m[Dbg] [ServerPrivate.cc:122] [0m[1;36mServer received signal[[0m[1;36m2[0m[1;36m][0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:551] [0m[1;36mSensorsPrivate::RenderThread stopped[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [gz.cc:434] [0m[1;36mShutting down gz-sim-server[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m7[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m5[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m1[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m6[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m0[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m3[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m2[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [SimulationRunner.cc:654] [0m[1;36mExiting postupdate worker thread ([0m[1;36m4[0m[1;36m)[0m[1;36m[0m
+[gazebo-1] [1;36m[Dbg] [Sensors.cc:565] [0m[1;36mSensorsPrivate::Stop[0m[1;36m[0m
+[INFO] [controller_server-1]: process has finished cleanly [pid 214844]
+[INFO] [bt_navigator-6]: process has finished cleanly [pid 214849]
+[INFO] [lifecycle_manager-11]: process has finished cleanly [pid 214854]
+[INFO] [gazebo-1]: process has finished cleanly [pid 213910]
+[planner_server-3] [INFO] [1798632155.963556035] [robot4.planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1798632155.963609532] [robot4.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO] [1798632155.973735033] [robot4.planner_server]: Cleaning up
+[planner_server-3] [INFO] [1798632155.978443891] [robot4.global_costmap.global_costmap]: Cleaning up
+[planner_server-3] [INFO] [1798632155.980270664] [robot4.planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1798632155.980399074] [robot4.planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-3] [INFO] [1798632155.984668106] [robot4.planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-3] [INFO] [1798632155.986723363] [robot4.global_costmap.global_costmap]: Destroying
+[planner_server-3] [INFO] [1798632155.988762612] [robot4.planner_server]: Destroying
+[INFO] [planner_server-3]: process has finished cleanly [pid 214846]
+[robot4-3] [joint_state_publisher-2] Traceback (most recent call last):
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/joint_state_publisher/joint_state_publisher", line 33, in <module>
+[robot4-3] [joint_state_publisher-2]     sys.exit(load_entry_point('joint-state-publisher==2.4.3', 'console_scripts', 'joint_state_publisher')())
+[robot4-3] [joint_state_publisher-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/joint_state_publisher/joint_state_publisher.py", line 567, in main
+[robot4-3] [joint_state_publisher-2]     rclpy.spin(jsp)
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[robot4-3] [joint_state_publisher-2]     executor.spin_once()
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[robot4-3] [joint_state_publisher-2]     self._spin_once_impl(timeout_sec)
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[robot4-3] [joint_state_publisher-2]     handler, entity, node = self.wait_for_ready_callbacks(
+[robot4-3] [joint_state_publisher-2]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[robot4-3] [joint_state_publisher-2]     return next(self._cb_iter)
+[robot4-3] [joint_state_publisher-2]            ^^^^^^^^^^^^^^^^^^^
+[robot4-3] [joint_state_publisher-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[robot4-3] [joint_state_publisher-2]     raise ExternalShutdownException()
+[robot4-3] [joint_state_publisher-2] rclpy.executors.ExternalShutdownException
+[robot4-3] [ERROR] [joint_state_publisher-2]: process has died [pid 213944, exit code 1, cmd '/opt/ros/jazzy/lib/joint_state_publisher/joint_state_publisher --ros-args -r __node:=joint_state_publisher -r __ns:=/robot4 --params-file /tmp/launch_params_mzebxg6f -r /tf:=tf -r /tf_static:=tf_static'].
+[INFO] [robot4-3]: process has finished cleanly [pid 213912]

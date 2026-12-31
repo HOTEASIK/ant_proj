@@ -1,0 +1,12 @@
+objects: []
+robots:
+- camera:
+    height: 32
+    hz: 1
+    width: 32
+  name: robot4
+  type: real
+  x: -4.0
+  y: -6.0
+  yaw: 0.0
+world: depot

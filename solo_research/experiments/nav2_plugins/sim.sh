@@ -20,6 +20,7 @@ done
 C="-r __ns:=/robot4 -r /tf:=tf -r /tf_static:=tf_static -p use_sim_time:=true"
 ros2 run nav2_map_server map_server --ros-args $C -p yaml_filename:=${MAPFILE:-$W/maps/mdf_arena/map.yaml} &
 ros2 run nav2_amcl amcl --ros-args --params-file $P/amcl.yaml $C &
-ros2 launch turtlebot4_navigation nav2.launch.py namespace:=robot4 use_sim_time:=true params_file:=$P/nav2.yaml &
+ros2 launch turtlebot4_navigation nav2.launch.py namespace:=robot4 use_sim_time:=true params_file:=$P/${NAVFILE:-nav2.yaml} &
+[ -n "$ROBOT_LIKE" ] && /usr/bin/python3 "$ROBOT_LIKE" $C &      # 실물처럼 늦게 반응하게 한다 (mppi_tuning/robot_like.py)
 echo "SIM: 준비됨"
 wait

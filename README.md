@@ -60,11 +60,11 @@ src/ant_solo/sim/sim.sh env /usr/bin/python3 check.py        # 터미널 2. 전�
 ## Controller 비교 실험 (진행 중)
 Nav2 기본 Controller 5가지를 Gazebo에서 비교한다. 계획, 실행, 결과는 `solo_research/experiments/nav2_plugins/`에 있다.
 
-| 단계 | 상태 (2026-12-30) |
+| 단계 | 상태 (2026-12-31) |
 |---|---|
 | 예선 80회 | 끝. 충돌 0회. MPPI, RPP, Graceful 통과. DWB와 Rotation Shim + DWB는 좁은 틈에서 탈락 |
-| 맵별 주행과 녹화 | 예정 |
-| 본선 360회 | 예정 |
-| 가림 단계 180회 (가는 길을 막는 정도) | 예정 |
+| 맵별 주행과 녹화 | 끝. 맵 5개, 방식 5개, 200회. 성공은 방식마다 40회 중 RPP 39, Graceful 39, Rotation Shim + DWB 37, DWB 36, MPPI 34 (MPPI는 충전독 충돌 1회) |
+| 본선 360회 | 끝. 세 방식 모두 120회 도착, 충돌 0회. 정한 순위 규칙으로 1위 MPPI, 2위 Graceful, 3위 RPP |
+| 가림 단계 180회 (가는 길을 막는 정도) | 끝. 틈 0.75 m까지는 셋 다 10/10. 0.60 m에서 MPPI 9, Graceful 7, RPP 3. 0.45 m는 거의 못 지나가고 MPPI가 1회 충돌 |
 
 모두 시뮬레이션 결과이고 LiDAR로 했다. 깊이 카메라로 바꾼 뒤 다시 확인해야 한다. 영상(`*.mp4`)은 커서 git에 올리지 않는다.

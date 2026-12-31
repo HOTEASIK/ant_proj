@@ -1,0 +1,1 @@
+{"code": "38ee77732c84c120a93bd3fe6d91c5f6", "scene": "cross", "seed": 3, "n": 160, "spans": [["hid", 0, 2], ["ok", 2, 59], ["hid", 59, 61], ["bad", 61, 64], ["ok", 64, 160]], "file": "cross_3.mp4", "poster": "cross_3.jpg", "note": "", "found": 97.3, "wrong": 0.0, "other_s": 0.3, "unsure_s": 0.0, "hidden_s": 0.3}

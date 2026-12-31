@@ -1,0 +1,1 @@
+{"code": "before", "scene": "block", "seed": 4, "n": 160, "spans": [["hid", 0, 2], ["ok", 2, 120], ["bad", 120, 160]], "file": "block_4_before.mp4", "poster": "block_4_before.jpg", "note": "(고치기 전 코드)", "found": 57.9, "wrong": 1.0, "other_s": 1.0, "unsure_s": 0.0, "hidden_s": 0.0}

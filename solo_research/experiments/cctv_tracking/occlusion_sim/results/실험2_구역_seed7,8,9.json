@@ -1,0 +1,482 @@
+[
+ {
+  "scene": "room",
+  "seed": 7,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.4,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "room",
+  "seed": 7,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.4,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "up",
+  "seed": 7,
+  "method": "지도",
+  "to": "위쪽",
+  "at": 6.8,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "up",
+  "seed": 7,
+  "method": "기준",
+  "to": "위쪽",
+  "at": 6.8,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 7,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 5.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 7,
+  "method": "지도",
+  "to": "위쪽",
+  "at": 14.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 7,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 5.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 7,
+  "method": "기준",
+  "to": "위쪽",
+  "at": 14.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "swap",
+  "seed": 7,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.1,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.1
+ },
+ {
+  "scene": "swap",
+  "seed": 7,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.1,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "follow",
+  "seed": 7,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.8,
+  "ok": false,
+  "delay": null,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "follow",
+  "seed": 7,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.8,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "blind",
+  "seed": 7,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 5.7,
+  "ok": true,
+  "delay": 0.9,
+  "bad_s": 0.4
+ },
+ {
+  "scene": "blind",
+  "seed": 7,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 5.7,
+  "ok": false,
+  "delay": null,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "twin",
+  "seed": 7,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.1,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "twin",
+  "seed": 7,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.1,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "room",
+  "seed": 8,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.4,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "room",
+  "seed": 8,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.4,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "up",
+  "seed": 8,
+  "method": "지도",
+  "to": "위쪽",
+  "at": 6.8,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "up",
+  "seed": 8,
+  "method": "기준",
+  "to": "위쪽",
+  "at": 6.8,
+  "ok": false,
+  "delay": null,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 8,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.6,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 8,
+  "method": "지도",
+  "to": "위쪽",
+  "at": 17.4,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 8,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.6,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 8,
+  "method": "기준",
+  "to": "위쪽",
+  "at": 17.4,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "swap",
+  "seed": 8,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 5.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "swap",
+  "seed": 8,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 5.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "follow",
+  "seed": 8,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 5.8,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "follow",
+  "seed": 8,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 5.8,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "blind",
+  "seed": 8,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 5.7,
+  "ok": true,
+  "delay": 0.9,
+  "bad_s": 0.4
+ },
+ {
+  "scene": "blind",
+  "seed": 8,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 5.7,
+  "ok": false,
+  "delay": null,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "twin",
+  "seed": 8,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.6,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "twin",
+  "seed": 8,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.6,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "room",
+  "seed": 9,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.5,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "room",
+  "seed": 9,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.5,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "up",
+  "seed": 9,
+  "method": "지도",
+  "to": "위쪽",
+  "at": 6.3,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "up",
+  "seed": 9,
+  "method": "기준",
+  "to": "위쪽",
+  "at": 6.3,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 9,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 9,
+  "method": "지도",
+  "to": "위쪽",
+  "at": 17.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 9,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "round",
+  "seed": 9,
+  "method": "기준",
+  "to": "위쪽",
+  "at": 17.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "swap",
+  "seed": 9,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "swap",
+  "seed": 9,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.2
+ },
+ {
+  "scene": "follow",
+  "seed": 9,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.5,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "follow",
+  "seed": 9,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.5,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "blind",
+  "seed": 9,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 5.7,
+  "ok": true,
+  "delay": 0.8,
+  "bad_s": 0.4
+ },
+ {
+  "scene": "blind",
+  "seed": 9,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 5.7,
+  "ok": false,
+  "delay": null,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "twin",
+  "seed": 9,
+  "method": "지도",
+  "to": "아래쪽",
+  "at": 6.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ },
+ {
+  "scene": "twin",
+  "seed": 9,
+  "method": "기준",
+  "to": "아래쪽",
+  "at": 6.9,
+  "ok": true,
+  "delay": 0.0,
+  "bad_s": 0.0
+ }
+]

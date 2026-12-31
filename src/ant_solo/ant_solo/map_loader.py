@@ -6,6 +6,7 @@
 import math
 import os
 import sqlite3
+import time
 
 import rclpy
 from geometry_msgs.msg import PoseWithCovarianceStamped
@@ -19,6 +20,7 @@ from std_msgs.msg import Float32, String
 from ant_solo import map_db
 
 RESEND_POSE_S = 5.0     # AMCL이 늦게 켜져도 받도록 이 간격으로 다시 보낸다
+REPLY_TIMEOUT_S = 5.0   # map_server의 답을 이만큼 기다린다. 넘으면 다시 요청한다
 FAILED_STATES = ('NO_MAP', 'LOAD_FAILED')
 
 
@@ -33,7 +35,8 @@ class MapLoader(Node):
         self.state = ''
         self.map_row = None         # DB에서 읽은 지도 한 줄
         self.docked = False
-        self.loading = False        # Nav2의 답을 기다리는 중인가
+        self.request = None         # 답을 기다리는 요청 (Future). 없으면 None
+        self.request_time = 0.0     # 그 요청을 보낸 때
         self.pose_sent_time = None  # 처음 위치를 보낸 시각
         self.good_since = None      # 일치율이 좋아진 시각
 
@@ -75,7 +78,15 @@ class MapLoader(Node):
 
     def load_map(self):
         """DB에서 지도를 꺼내 파일로 쓰고, map_server에 읽으라고 한다."""
-        if self.loading or not self.load_client.service_is_ready():
+        if self.request is not None:
+            if time.monotonic() - self.request_time < REPLY_TIMEOUT_S:
+                return
+            # map_server가 켜지는 중이면 답이 아예 안 올 수 있다. 버리고 다시 보낸다
+            self.get_logger().warning('map_server의 답이 없어 다시 요청합니다.')
+            self.load_client.remove_pending_request(self.request)
+            self.request = None
+
+        if not self.load_client.service_is_ready():
             return
         try:
             connection = map_db.connect(self.db)
@@ -88,13 +99,15 @@ class MapLoader(Node):
             self.set_state('NO_MAP', str(error))
             return
 
-        self.loading = True
-        future = self.load_client.call_async(LoadMap.Request(map_url=map_file))
-        future.add_done_callback(self.loaded_callback)
+        self.request = self.load_client.call_async(LoadMap.Request(map_url=map_file))
+        self.request_time = time.monotonic()
+        self.request.add_done_callback(self.loaded_callback)
 
     def loaded_callback(self, future):
         """map_server의 답을 확인한다."""
-        self.loading = False
+        if future is not self.request:
+            return  # 이미 포기한 요청의 늦은 답
+        self.request = None
         if future.exception() or future.result().result != LoadMap.Response.RESULT_SUCCESS:
             self.set_state('LOAD_FAILED', str(future.exception() or future.result().result))
             return

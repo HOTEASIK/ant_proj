@@ -1,0 +1,12 @@
+objects: []
+robots:
+- camera:
+    height: 32
+    hz: 1
+    width: 32
+  name: robot4
+  type: real
+  x: -3.0
+  y: 2.0
+  yaw: 1.5707963267948966
+world: maze

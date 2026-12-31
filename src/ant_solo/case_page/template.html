@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMR 단독주행: 케이스별 상황</title>
+<style>
+:root{color-scheme:light;--floor:#e6ecee;--paper:#fbfcfc;--ink:#17303f;--soft:#526974;--line:#b9c7cd;
+ --go:#0b7285;--ready:#93a9b3;--wait:#f3b91b;--stop:#b42318;--done:#17303f;--base:#6d828c;--thing:#c2255c;
+ --mppi:#f47230;--graceful:#257de0;--rpp:#00b894}
+*{box-sizing:border-box}
+body{margin:0;background:var(--floor);color:var(--ink);font:16px/1.6 "NanumSquare","NanumBarunGothic","Noto Sans CJK KR","Noto Sans KR",sans-serif;word-break:keep-all}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 24px 64px}
+h1{font-size:28px;line-height:1.3;margin:0 0 4px}h2{font-size:22px;margin:0 0 4px;line-height:1.35}h3{font-size:15px;margin:0 0 6px}
+p{margin:0;max-width:70ch}.sub{color:var(--soft)}
+.top{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+nav h3{margin:16px 0 4px;color:var(--soft);font-weight:700}nav h3:first-child{margin-top:0}
+nav button{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:6px;font:inherit;font-size:15px;line-height:1.35;color:inherit;cursor:pointer}
+nav button:hover{background:#d8e1e4}nav button[aria-current=true]{background:var(--ink);color:#fff}
+nav button span{font-size:13px;color:var(--soft);white-space:nowrap;padding-top:1px}nav button[aria-current=true] span{color:#cfdbe0}
+:focus-visible{outline:3px solid var(--wait);outline-offset:2px}
+.stage{background:var(--paper);border-radius:10px;padding:18px 20px 20px}
+svg.map{display:block;width:100%;height:auto;margin:14px 0 0}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--soft);margin-top:8px}.key svg{vertical-align:-3px;margin-right:6px}
+.strips{display:grid;grid-template-columns:76px minmax(0,1fr) 62px;gap:6px 10px;align-items:center;margin-top:16px;font-size:14px}
+.strip{position:relative;height:18px}.strip i{position:absolute;top:0;bottom:0;border-radius:2px}
+.strip.big{height:30px;cursor:pointer;touch-action:none}
+.strip b{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.go{background:var(--go)}.ready{background:var(--ready)}.wait{background:var(--wait)}.stop{background:var(--stop)}.done{background:var(--done)}
+.kinds{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;color:var(--soft);margin-top:6px}.kinds i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.play button,.play select{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:inherit;border-radius:6px;padding:6px 14px;cursor:pointer}
+.play #go{background:var(--ink);color:#fff;border-color:var(--ink);min-width:96px}
+#now{font-weight:700;margin-left:4px}#now i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.info p+h3{margin-top:14px}
+code{font:14px/1.4 "D2Coding","NanumGothicCoding",monospace}
+#log{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+ol button{display:grid;grid-template-columns:52px 44px 1fr;gap:6px;width:100%;border:0;background:none;font:inherit;font-size:15px;line-height:1.45;text-align:left;color:inherit;padding:4px 6px;border-radius:5px;cursor:pointer}
+ol button:hover{background:#eaf0f2}ol .later{color:#7d9099}ol .cur{background:#fdf1cd}
+ol .out span:nth-child(2){color:var(--thing);font-weight:700}
+.compare{margin-top:14px;font-size:15px}
+section.exp{margin-top:40px;background:var(--paper);border-radius:10px;padding:22px 20px}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pick button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:inherit;border-radius:6px;padding:6px 14px;cursor:pointer}.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;margin-top:14px;font-size:15px;min-width:560px}th,td{padding:7px 18px 7px 0;border-bottom:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+td:first-child{white-space:nowrap}td i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:8px;vertical-align:4px}
+a{color:var(--go)}
+.report h3{font-size:19px;margin:34px 0 8px}.report h4{font-size:16px;margin:24px 0 4px}.report p{margin:0 0 10px}.report ul,.report ol.todo{margin:0 0 10px;padding-left:22px;max-width:70ch}.report li{margin:3px 0}
+.report .lead{background:#fdf1cd;border-radius:8px;padding:14px 18px;margin:14px 0 0}.report .lead p{margin:0}.report table{margin:10px 0 12px;min-width:0}.report th,.report td{white-space:nowrap}.report .note{font-size:14px;color:var(--soft)}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:12px 0 14px}figure{margin:0}figcaption{font-size:15px;margin-bottom:6px}figcaption span{font-size:13px;color:var(--soft)}
+.bar{display:grid;grid-template-columns:72px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:14px;padding:3px 0}.track{height:14px}.track i{display:block;height:100%;border-radius:0 4px 4px 0}
+.chart{display:block;width:100%;max-width:640px;height:auto;margin:8px 0}.chart text{font-size:14px;fill:#526974}.chart .name{fill:#17303f;font-weight:700}
+@media(max-width:900px){.bars{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:900px){.wrap{padding:20px 14px 48px}.top{grid-template-columns:minmax(0,1fr);gap:16px}.info{grid-template-columns:minmax(0,1fr)}
+ nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}nav h3{display:none}nav button{width:auto;flex:none;background:#d8e1e4}nav button span{display:none}.stage,section.exp{padding:14px 12px}}
+</style></head><body><div class="wrap">
+<h1>같은 길에서 무슨 일이 생기면 로봇은 어떻게 하나</h1>
+<p class="sub">점선은 아무 일도 없을 때의 기존 경로다. 목록에서 상황을 고르면 로봇이 어디서 멈추고 어떻게 돌아가는지 보인다. <a href="#report">실험 보고서로 가기</a></p>
+<div class="top"><nav id="list" aria-label="상황 고르기"></nav>
+<main class="stage"><h2 id="name"></h2><p id="what"></p>
+<svg class="map" id="map" viewBox="-0.12 -0.12 9.2 3.29" role="img" aria-label="경기장 지도 위의 기존 경로와 로봇이 달린 길"></svg>
+<div class="key"><span><svg width="34" height="10"><path d="M0 5H34" stroke="#6d828c" stroke-width="2.5" stroke-dasharray="6 4"/></svg>기존 경로</span>
+<span><svg width="34" height="10"><path d="M0 5H34" stroke="#0b7285" stroke-width="5" stroke-linecap="round"/></svg>로봇이 달린 길</span>
+<span><svg width="34" height="10"><path d="M0 5H34" stroke="#0b7285" stroke-width="1.5"/></svg>지금 따라가는 경로</span>
+<span><svg width="16" height="14"><circle cx="8" cy="7" r="6" fill="#c2255c"/></svg>사람이나 물체</span>
+<span><svg width="20" height="14"><path d="M1 7L19 1V13Z" fill="#0b7285" opacity=".2"/></svg>깊이 카메라가 보는 곳</span></div>
+<div class="strips"><span>기존</span><div class="strip" id="s0"></div><span class="num" id="t0"></span>
+<span>이 상황</span><div class="strip big" id="s1" role="slider" tabindex="0" aria-label="시간" aria-valuemin="0"></div><span class="num" id="t1"></span></div>
+<div class="kinds"><span><i class="ready"></i>준비</span><span><i class="go"></i>달림</span><span><i class="wait"></i>막혀서 기다림</span><span><i class="stop"></i>멈춤, 도움 필요</span></div>
+<div class="play"><button id="go">재생</button><button id="again">처음부터</button><label>속도 <select id="speed"><option value="1">1배</option><option value="2">2배</option><option value="4" selected>4배</option><option value="8">8배</option></select></label><span id="now" aria-live="off"></span></div>
+<div class="info"><div><h3>로봇의 판단</h3><p id="why"></p><h3>결과</h3><p id="end"></p><p class="compare" id="cmp"></p><h3 style="margin-top:14px">코드</h3><p><code id="code"></code></p></div>
+<div><h3>무슨 일이 있었나 (누르면 그때로 간다)</h3><ol id="log"></ol></div></div></main></div>
+<section class="exp"><h2>길이 얼마나 막히면 못 지나가나</h2>
+<p class="sub">Gazebo 실험에서 실제로 달린 자취다. 벽에서 막대를 뻗어 남는 틈을 줄였다. 점선은 막대가 없을 때 같은 자리에서 출발해 달린 길이다.</p>
+<div class="pick" id="pick" role="group" aria-label="남은 틈"></div>
+<svg class="map" id="map2" viewBox="-0.12 -0.12 9.2 3.29" role="img" aria-label="틈의 폭에 따라 세 주행 방식이 달린 길"></svg>
+<div class="scroll"><table><thead><tr><th>주행 방식</th><th>그림의 주행</th><th>10회 중 도착</th><th>충돌</th><th>걸린 시간 (중앙값)</th><th>가장 가까웠던 거리</th></tr></thead><tbody id="tab"></tbody></table></div>
+<p class="sub" style="margin-top:10px">로봇의 지름은 38 cm다. 최소 틈 60 cm 규칙은 Nav2가 모르기 때문에, 45 cm 틈에도 들어가 보려고 한다.</p></section>
+<!--REPORT-->
+<p class="sub" style="margin-top:26px;font-size:14px">위쪽 그림은 실제 주행 순서 코드를 컴퓨터 안의 가짜 로봇으로 돌린 기록이다. 물체는 둥근 모양으로 단순하게 넣었다. 아래쪽은 Gazebo에서 LiDAR로 달린 결과다. 둘 다 실제 로봇에서 잰 값이 아니다.</p>
+</div><script>
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),N='http://www.w3.org/2000/svg';
+// 지도를 옆으로 눕혀 그린다: 화면 오른쪽 = 지도의 +y, 화면 아래 = 지도의 +x
+const el=(p,n,a,t)=>{const e=document.createElementNS(N,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
+const pts=q=>q.map(p=>p[1]+','+p[0]).join(' '),sec=t=>t.toFixed(0)+'초';
+function room(svg,start,goal){svg.replaceChildren();el(svg,'rect',{x:0,y:0,width:8.96,height:3.05,fill:'#eef2f3'});
+ for(const[x,y,a,b]of D.walls)el(svg,'rect',{x:y-b,y:x-a,width:2*b,height:2*a,fill:'#526974'});
+ el(svg,'circle',{cx:D.parked[1],cy:D.parked[0],r:D.robot,fill:'#b9c7cd'});el(svg,'text',{x:D.parked[1],y:D.parked[0]+.36,'font-size':.13,'text-anchor':'middle',fill:'#526974'},'세워 둔 로봇');
+ for(const[p,t]of[[start,'출발'],[goal,'목표']]){el(svg,'circle',{cx:p[1],cy:p[0],r:.25,fill:'none',stroke:'#17303f','stroke-width':.02});el(svg,'text',{x:p[1],y:p[0]-.32,'font-size':.16,'font-weight':700,'text-anchor':'middle',fill:'#17303f'},t)}}
+const base=D.cases[0],basePath=base.frames.map(f=>[f[1],f[2]]);
+let C,t=0,playing=false,last=0,G={};
+function strip(box,c,max){box.replaceChildren();for(const[a,b,n,k]of c.segs){if(k=='done')continue;const i=document.createElement('i');i.className=k;i.title=n+' '+(b-a).toFixed(1)+'초';i.style.left=a/max*100+'%';i.style.width=`max(2px, calc(${(b-a)/max*100}% - 2px))`;box.append(i)}}
+function pick(id,auto){C=D.cases.find(c=>c.id==id)||base;t=0;
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.id==C.id));
+ $('name').textContent=C.name;$('what').textContent=C.what;$('why').textContent=C.why;$('end').textContent=C.end+'.';$('code').textContent='src/ant_solo/ant_solo/'+C.code;
+ const dt=C.time-base.time,dl=C.length-base.length;
+ $('cmp').textContent=C==base?`${C.length.toFixed(1)} m를 ${sec(C.time)}에 달렸다.`:C.ok?`기존보다 ${dt.toFixed(0)}초 더 걸리고 ${Math.abs(dl)<.05?'달린 거리는 같다':dl.toFixed(1)+' m 더 달렸다'}.`+(C.gap!=null?` 물체와 가장 가까웠던 거리는 ${(C.gap*100).toFixed(0)} cm다.`:''):`${C.length.toFixed(1)} m를 달렸고 목표에는 가지 못했다.`;
+ room($('map'),D.start,D.goal);const m=$('map');
+ el(m,'polyline',{points:pts(basePath),fill:'none',stroke:'#6d828c','stroke-width':.035,'stroke-dasharray':'.1 .07'});
+ G={plan:el(m,'polyline',{fill:'none',stroke:'#0b7285','stroke-width':.02}),cone:el(m,'path',{fill:'#0b7285',opacity:.13}),trail:el(m,'polyline',{fill:'none',stroke:'#0b7285','stroke-width':.07,'stroke-linejoin':'round','stroke-linecap':'round',opacity:.75}),things:el(m,'g',{}),bot:el(m,'g',{})};
+ G.body=el(G.bot,'circle',{r:D.robot,stroke:'#fff','stroke-width':.025});el(G.bot,'path',{d:'M.155 0L-.09 -.085L-.045 0L-.09 .085Z',fill:'#fff'});
+ G.dots=(C.frames[0]?.[4]||[]).map(()=>el(G.things,'circle',{fill:'#c2255c'}));
+ const max=Math.max(C.time,base.time);strip($('s0'),base,max);strip($('s1'),C,max);G.max=max;G.head=document.createElement('b');$('s1').append(G.head);$('s1').setAttribute('aria-valuemax',C.time);$('t0').textContent=sec(base.time);$('t1').textContent=sec(C.time);
+ $('log').replaceChildren(...C.log.map(([a,who,txt])=>{const l=document.createElement('li'),b=document.createElement('button');if(who=='밖')b.className='out';b.dataset.t=a;for(const s of[a.toFixed(1)+'초',who=='밖'?'상황':who=='끝'?'결과':'로봇',txt]){const e=document.createElement('span');e.textContent=s;b.append(e)}b.onclick=()=>{play(false);t=a;draw()};l.append(b);return l}));$('log').scrollTop=0;
+ history.replaceState(null,'','#'+C.id);play(auto);draw()}
+const colour={go:'#0b7285',ready:'#7b939e',wait:'#a87900',stop:'#b42318',done:'#17303f'};
+function draw(){const F=C.frames;let i=F.findIndex(f=>f[0]>t+1e-6);i=i<0?F.length-1:Math.max(0,i-1);const f=F[i];
+ G.trail.setAttribute('points',pts(F.slice(0,i+1).map(q=>[q[1],q[2]])));
+ const p=C.plans.filter(q=>q.t<=t+.01).pop();G.plan.setAttribute('points',p?pts(p.xy):'');
+ const a=90-f[3]*180/Math.PI,s=[...C.segs].reverse().find(q=>q[0]<=t+1e-6)||C.segs[0];
+ G.bot.setAttribute('transform',`translate(${f[2]} ${f[1]}) rotate(${a})`);G.body.setAttribute('fill',colour[s[3]]);
+ const h=19.95*Math.PI/180,P=(r,k)=>`${r*Math.cos(k)} ${r*Math.sin(k)}`;G.cone.setAttribute('d',`M${P(.8,-h)}L${P(2.5,-h)}A2.5 2.5 0 0 1 ${P(2.5,h)}L${P(.8,h)}A.8 .8 0 0 0 ${P(.8,-h)}Z`);G.cone.setAttribute('transform',`translate(${f[2]} ${f[1]}) rotate(${a})`);
+ G.dots.forEach((d,k)=>{const o=f[4][k];d.setAttribute('r',o?o[2]:0);if(o){d.setAttribute('cx',o[1]);d.setAttribute('cy',o[0])}});
+ G.head.style.left=t/G.max*100+'%';$('s1').setAttribute('aria-valuenow',t.toFixed(1));$('s1').setAttribute('aria-valuetext',t.toFixed(0)+'초, '+s[2]);
+ $('now').innerHTML=`<i class="${s[3]}"></i>${t.toFixed(1)}초, ${s[2]}`;
+ let cur=null;document.querySelectorAll('#log button').forEach(b=>{const on=+b.dataset.t<=t+1e-6;b.classList.toggle('later',!on);b.classList.remove('cur');if(on)cur=b});
+ if(cur){cur.classList.add('cur');const L=$('log'),y=cur.offsetTop-L.offsetTop;if(y<L.scrollTop||y+cur.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=y-L.clientHeight/2}}
+function play(on){playing=!!on;$('go').textContent=playing?'멈춤':'재생';if(playing){if(t>=C.time)t=0;last=performance.now();requestAnimationFrame(tick)}}
+function tick(n){if(!playing)return;t=Math.min(C.time,t+Math.max(0,n-last)/1000*$('speed').value);last=n;draw();t>=C.time?play(false):requestAnimationFrame(tick)}
+$('go').onclick=()=>play(!playing);$('again').onclick=()=>{t=0;play(true)};
+const seek=e=>{const r=$('s1').getBoundingClientRect();play(false);t=Math.min(C.time,Math.max(0,(e.clientX-r.left)/r.width*G.max));draw()};
+$('s1').onpointerdown=e=>{$('s1').setPointerCapture(e.pointerId);seek(e)};$('s1').onpointermove=e=>{if(e.buttons)seek(e)};
+$('s1').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1,PageUp:10,PageDown:-10}[e.key];if(d){e.preventDefault();play(false);t=Math.min(C.time,Math.max(0,t+d));draw()}};
+let g='';for(const c of D.cases){if(c.group!=g){g=c.group;const h=document.createElement('h3');h.textContent=g;$('list').append(h)}
+ const b=document.createElement('button'),s=document.createElement('span');b.dataset.id=c.id;b.append(c.name,s);s.textContent=c==base?sec(c.time):c.ok?'+'+sec(c.time-base.time):'못 감';b.onclick=()=>pick(c.id,!still);$('list').append(b)}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const K={MPPI:'#f47230',Graceful:'#257de0',RPP:'#00b894'};
+function gap(i){const q=D.gaps[i],m=$('map2');document.querySelectorAll('#pick button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));room(m,D.gaps[0].runs[0].xy[0],q.goal);
+ for(const r of D.gaps[0].runs)el(m,'polyline',{points:pts(r.xy),fill:'none',stroke:'#6d828c','stroke-width':.022,'stroke-dasharray':'.08 .06'});
+ if(q.bar){const[x,y,a,b]=q.bar;el(m,'rect',{x:y-b,y:x-a,width:2*b,height:2*a,fill:'#c2255c'})}
+ if(i)q.runs.forEach((r,k)=>{el(m,'polyline',{points:pts(r.xy),fill:'none',stroke:K[r.name],'stroke-width':.045,'stroke-linejoin':'round',opacity:.95});if(!r.ok){const e=r.xy.at(-1);el(m,'path',{d:`M${e[1]-.09} ${e[0]-.09}l.18 .18m0 -.18l-.18 .18`,stroke:K[r.name],'stroke-width':.05});}});
+ $('tab').replaceChildren(...q.runs.map(r=>{const tr=document.createElement('tr');for(const v of[r.name,r.hit?'부딪힘':r.ok?'도착':'못 감 (×)',r.arrived+'회',r.hits+'회',r.time==null?'없음':r.time+'초',r.gap<=0?'닿음':(r.gap*100).toFixed(0)+' cm']){const d=document.createElement('td');d.textContent=v;tr.append(d)}const c=document.createElement('i');c.style.background=K[r.name];tr.firstChild.prepend(c);return tr}))}
+D.gaps.forEach((q,i)=>{const b=document.createElement('button');b.textContent=q.width?`틈 ${(q.width*100).toFixed(0)} cm`:'막대 없음';b.onclick=()=>gap(i);$('pick').append(b)});gap(4);
+const first=location.hash.slice(1);pick(D.cases.some(c=>c.id==first)?first:'box_on_path',!still);
+</script></body></html>

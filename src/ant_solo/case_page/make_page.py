@@ -13,6 +13,7 @@ import numpy as np
 
 import record_cases as rec
 import report
+import tuning_report
 
 EXPERIMENT = os.path.join(rec.HERE, '..', '..', '..', 'solo_research', 'experiments', 'nav2_plugins')
 sys.path.insert(0, EXPERIMENT)
@@ -173,7 +174,7 @@ def main():
         html = page.read()
     text = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     with open(target, 'w', encoding='utf8') as page:
-        page.write(html.replace('<!--REPORT-->', report.build()).replace('/*DATA*/null', text))
+        page.write(html.replace('<!--REPORT-->', report.build() + tuning_report.build()).replace('/*DATA*/null', text))
     print('만듦:', target, f'{os.path.getsize(target) / 1000:.0f} KB, 케이스 {len(data["cases"])}개')
 
 

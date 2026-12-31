@@ -56,7 +56,7 @@ solo_research/
 | 작업자 접근 (b) | `follow_and_verify` 액션, 속도는 `cmd_vel_nav`로 | 이름과 동작은 b와 맞춤. 박스 높이의 실제 거리는 b가 실물로 측정 |
 
 ## 다음 할 일
-1. `obstacle_cloud`를 누가 만들지 c와 정하고, Nav2 설정을 깊이 카메라로 바꾼다.
+1. `obstacle_cloud`는 c가 만든다. MPPI의 깊이 카메라 설정(`mppi.launch.py obstacles:=depth`)은 만들었다. c의 노드와 함께 켜서 확인한다.
 2. 정지 잠금 노드를 라즈베리 파이에 올려 실물로 확인한다. 그전에는 b의 접근 이동을 실제 로봇에서 시험하지 않는다.
 3. 작업 구역과 정차 위치를 정해 DB의 `zone` 표에 넣는다 (지금 비어 있음).
 4. 경기장의 폭과 길이를 줄자로 잰다.

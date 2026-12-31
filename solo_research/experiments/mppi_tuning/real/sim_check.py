@@ -92,16 +92,16 @@ if BASIC:
     text = finish(start('go', 'base', 1.5, 7.0, 0, answer='no'))
     check('2 yes가 아니면 안 움직임', '출발하지 않음' in text and moved(home) < 0.02 and seen['locked'])
 
-    for i, name in enumerate(['base']):       # 다른 프로필은 값만 다르다. 따로 볼 때는 drive.profiles()
+    for i, (name, speed) in enumerate([('robot', 50), ('robot', 100)]):       # 실물에서 쓸 프로필과 두 속도
         x, y, a = goals[i % 2]
-        text = finish(start('go', name, x, y, a, '--speed', 100))
+        text = finish(start('go', name, x, y, a, '--speed', speed))
         folder = text.rsplit('기록: ', 1)[-1].strip()
         spin(1)
-        check(f'3 {name}로 도착', '도착.' in text and math.dist((x, y), seen['pose'][:2]) < 0.45 and seen['locked'] and os.path.exists(folder + '/metadata.yaml'), text.strip().splitlines()[-1])
+        check(f'3 {name} {speed}%로 도착', '도착.' in text and math.dist((x, y), seen['pose'][:2]) < 0.45 and seen['locked'] and os.path.exists(folder + '/metadata.yaml'), text.strip().splitlines()[-1])
 
     for name, sign, limit in (('4 Ctrl+C로 멈춤', signal.SIGINT, 1.5), ('5 강제로 죽어도 멈춤', signal.SIGKILL, 3.0)):
         x, y, a = max(goals, key=lambda g: math.dist(g[:2], seen['pose'][:2]))
-        process = start('go', 'base', x, y, a, '--speed', 100)
+        process = start('go', 'robot', x, y, a, '--speed', 100)
         going = spin(40, lambda: seen['speed'] > 0.12)
         process.send_signal(sign)
         at, t = seen['pose'], time.time()
@@ -134,7 +134,7 @@ at = seen['pose']
 click(*goals[0])
 spin(3)
 check('6-1 프로그램 없이 찍으면 안 움직임', moved(at) < 0.02)
-process, began = start('click', 'base', '--speed', 100), time.time()
+process, began = start('click', 'robot', '--speed', 100), time.time()
 for _ in range(10):                 # 준비하는 5초 동안 계속 찍는다. 이것들은 모두 버려야 한다
     click(*goals[0])
     spin(0.5)

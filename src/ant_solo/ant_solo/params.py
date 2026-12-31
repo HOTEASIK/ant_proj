@@ -43,7 +43,7 @@ class Params:
     min_gap_width: float = 0.60
     cloud_range_min: float = 0.8
     cloud_range_max: float = 2.5
-    cloud_fov_deg: float = 39.9
+    cloud_fov_deg: float = 37.0
     depth_timeout_s: float = 1.0
     scan_timeout_s: float = 1.0
     obstacle_wait_s: float = 5.0

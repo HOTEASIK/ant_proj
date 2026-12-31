@@ -200,7 +200,7 @@ def build():
 <li><b>우리 코드의 <code>tracker</code>와는 비교하지 않았다.</b> 위쪽 케이스 14개는 <code>tracker</code> 방식으로 달린 것이다.</li></ul>
 
 <h3>7. 다음에 할 일</h3>
-<ol class="todo"><li>깊이 카메라로 만드는 장애물 정보(<code>obstacle_cloud</code>)를 누가 만들지 정한다.</li><li>센서를 바꾸고 본선을 다시 한다.</li><li>충전독을 지도에 넣거나 카메라로 보이는지 확인한다.</li><li>고른 방식을 실제 로봇에서 천천히 확인한다.</li></ol>
+<ol class="todo"><li>깊이 카메라로 만드는 장애물 정보(<code>obstacle_cloud</code>)는 맵 담당이 만든다 (12월 31일에 정해짐).</li><li>센서를 바꾸고 본선을 다시 한다.</li><li>충전독을 지도에 넣거나 카메라로 보이는지 확인한다.</li><li>고른 방식을 실제 로봇에서 천천히 확인한다.</li></ol>
 <p class="note">원본: <code>solo_research/experiments/nav2_plugins/</code>의 <code>실험계획서.md</code>와 <code>result/</code></p>
 </section>'''
 

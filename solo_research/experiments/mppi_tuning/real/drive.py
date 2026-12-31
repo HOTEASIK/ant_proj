@@ -24,6 +24,7 @@ import time
 import rclpy
 import yaml
 from action_msgs.msg import GoalStatus
+from action_msgs.srv import CancelGoal
 from geometry_msgs.msg import PoseStamped
 from nav2_msgs.action import NavigateToPose
 from nav2_msgs.msg import SpeedLimit
@@ -42,7 +43,7 @@ HERE = os.path.dirname(os.path.realpath(__file__))
 BYPASS = {'controller_server', 'behavior_server', 'velocity_smoother', 'collision_monitor', 'docking_server', 'tracker', 'drive', '_NODE_NAME_UNKNOWN_'}
 BAGS = os.path.expanduser('~/bags/mppi_real')
 TOPICS = ('scan odom tf tf_static map amcl_pose localization/match plan cmd_vel_nav cmd_vel_smoothed cmd_vel_checked cmd_vel safety/locked '
-          'collision_monitor_state hazard_detection battery_state behavior_tree_log speed_limit local_costmap/costmap '
+          'collision_monitor_state hazard_detection battery_state behavior_tree_log speed_limit local_costmap/costmap obstacle_cloud obstacle_clear_cloud oakd/depth_ok '
           'navigate_to_pose/_action/status navigate_to_pose/_action/feedback').split()
 
 
@@ -78,7 +79,6 @@ class Driver(Node):
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.clicked = None
-        self.create_subscription(PoseStamped, 'drive_goal', self.click_callback, 10)
         self.create_timer(0.2, self.beat_callback)
 
     def locked_callback(self, msg):
@@ -156,7 +156,25 @@ class Driver(Node):
             raise SystemExit('navigate_to_pose가 준비되지 않음')
         return here
 
+    def drop_old_goals(self):
+        """전에 보낸 목표가 Nav2에 남아 있으면 취소한다. 앞 프로그램이 강제로 죽으면 목표는 그대로 남아,
+        잠금을 푸는 순간 로봇이 옛 목표로 달린다 (2026-12-31 시뮬레이션에서 확인)."""
+        answer = self.call(CancelGoal, 'navigate_to_pose/_action/cancel_goal', CancelGoal.Request())    # 빈 요청 = 모두 취소
+        if answer is None:
+            raise SystemExit('남은 목표가 있는지 확인하지 못함. 출발하지 않음')
+        if answer.goals_canceling:
+            print(f'전에 남은 목표 {len(answer.goals_canceling)}개를 취소함')
+        end = time.monotonic() + 5.0
+        while answer.goals_canceling and time.monotonic() < end:
+            time.sleep(0.2)
+            answer = self.call(CancelGoal, 'navigate_to_pose/_action/cancel_goal', CancelGoal.Request())
+            if answer is None:
+                break
+        if answer is None or answer.goals_canceling:
+            raise SystemExit('남은 목표가 취소되지 않음. 출발하지 않음')
+
     def unlock(self, percent):
+        self.drop_old_goals()
         self.speed.publish(SpeedLimit(percentage=True, speed_limit=float(percent)))
         self.alive = True
         time.sleep(0.6)
@@ -218,7 +236,9 @@ class Driver(Node):
         done, start, count = None, 0.0, 0
         try:
             self.unlock(percent)
-            self.clicked = None             # 풀기 전에 찍은 것은 버린다
+            # 풀린 뒤에야 받기 시작한다. 미리 받으면 풀기 전에 찍은 것이 밀려 있다가 뒤늦게 들어와 출발할 수 있다
+            self.create_subscription(PoseStamped, 'drive_goal', self.click_callback, 10)
+            time.sleep(0.5)
             print('준비됨. RViz의 2D Goal Pose로 목표를 찍으세요. 달리는 중에 다시 찍으면 새 목표로 갑니다. 끝내려면 Ctrl+C')
             while not self.locked:
                 goal, self.clicked = self.clicked, None

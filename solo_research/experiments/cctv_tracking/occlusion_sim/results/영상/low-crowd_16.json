@@ -1,0 +1,1 @@
+{"code": "4c8e24e10c73358963aaba8381f94e12", "scene": "low-crowd", "seed": 16, "n": 300, "spans": [["hid", 0, 2], ["bad", 2, 166], ["hid", 166, 180], ["bad", 180, 300]], "file": "low-crowd_16.mp4", "poster": "low-crowd_16.jpg", "note": "", "found": 0.0, "wrong": 2.0, "other_s": 28.4, "unsure_s": 0.0, "hidden_s": 1.0}

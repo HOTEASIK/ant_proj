@@ -395,3 +395,51 @@ def test_bystander_does_not_take_the_box_of_someone_in_other_clothes():
     for b in ([658, 18, 1019, 716], [648, 31, 980, 714], [619, 12, 888, 643], [609, 5, 863, 624]):
         t += DT; trk.update(t, observe(CAM2, [b], [0.9], [0.73 * RED + 0.27 * BLUE]))        # 옷 차이 0.69
     assert np.hypot(*(other.x[:2] - at)) < 0.2, other.x
+
+
+# ---- 2차 평가의 실패 (2026-12-31 seed 10~14) ----
+def test_feet_back_from_below_the_image_reset_a_drifted_position():
+    """follow_14: 발이 화면 아래로 잘린 동안 위치가 벌어졌고(여기서는 0.57 m), 발이 다시 보인 작업자를 새 사람으로 등록했다."""
+    trk, t = WorkerTracker(), 0.0; trk.start(t, (1.75, 3.9))
+    for i in range(10):
+        t += DT; trk.update(t, see(CAM2, (1.75, 3.9, RED)))
+    cut = [653, 88, 1018, 716]; w = np.array(observe(CAM2, [[613, 23, 894, 665]], [0.9], [RED])[0].xy)
+    for b in [[705, 123, 1049, 712], cut] + [[630, 54, 949, 713]] * 10:
+        t += DT; trk.update(t, observe(CAM2, [b], [0.9], [RED]))
+    trk.worker.x[:2] = trk.worker.last = w + (0.42, 0.38); trk.worker.x[2:] = 0; trk.worker.P[:2, :2] = np.eye(2) * 0.05 ** 2
+    for b in ([613, 23, 894, 665], [606, 14, 872, 642], [599, 5, 851, 620], [592, 3, 832, 593], [585, 1, 814, 567]):
+        t += DT; o = observe(CAM2, [b], [0.9], [RED]); at = o[0].xy; s = trk.update(t, o)
+        assert s.state == 'VISIBLE' and np.hypot(*(s.xy - at)) < 0.3 and not trk.others, (b, s, at)            # 0.1초도 새 사람으로 보지 않는다
+
+
+def test_lookalike_in_plain_view_elsewhere_does_not_block_finding_the_worker():
+    """low-decoy_10: 닮은 옷의 사람이 줄곧 다른 자리에 보였다. 다시 나타난 사람은 그 사람일 수 없다."""
+    trk, t = started(scene=lambda _: [(1.0, 7.0, RED), (2.0, 5.2, RED)])
+    t, _, _ = run(trk, t, 4, lambda _: [(2.0, 5.2, RED)])
+    _, s, _ = run(trk, t, 1, lambda _: [(1.0, 7.0, RED), (2.0, 5.2, RED)])
+    assert s.state == 'VISIBLE' and np.hypot(*(s.xy - (1.0, 7.0))) < 0.3, s
+
+
+def test_lookalike_who_also_vanished_still_blocks():
+    trk, t = started(scene=lambda _: [(1.0, 7.0, RED), (2.0, 5.2, RED)])
+    t, _, _ = run(trk, t, 2, lambda _: [(2.0, 5.2, RED)])
+    t, _, _ = run(trk, t, 1.5, lambda _: [])
+    _, s, _ = run(trk, t, 1, lambda _: [(1.2, 6.8, RED)])
+    assert s.state == 'UNSURE', s
+
+
+def test_lookalike_who_jumped_while_unseen_still_blocks():
+    """닮은 사람이 잠깐 안 보인 뒤 다른 자리에서 이어졌다면, 그 자리의 사람이 작업자일 수도 있다."""
+    trk, t = started(scene=lambda _: [(1.0, 7.0, RED), (1.9, 6.2, RED)])
+    t, _, _ = run(trk, t, 1, lambda _: [(1.9, 6.2, RED)])
+    t, _, _ = run(trk, t, 0.6, lambda _: [])
+    t, _, _ = run(trk, t, 1, lambda _: [(1.4, 6.6, RED)])
+    _, s, _ = run(trk, t, 1, lambda _: [(1.4, 6.6, RED), (2.1, 5.4, RED)])
+    assert s.state == 'UNSURE', s
+
+
+def test_person_appearing_right_beside_the_lookalike_still_blocks():
+    trk, t = started(scene=lambda _: [(1.0, 7.0, RED), (2.0, 5.2, RED)])
+    t, _, _ = run(trk, t, 3, lambda _: [(2.0, 5.2, RED)])
+    _, s, _ = run(trk, t, 1, lambda _: [(1.4, 5.7, RED), (2.0, 5.2, RED)])
+    assert s.state == 'UNSURE', s

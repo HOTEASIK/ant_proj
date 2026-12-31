@@ -19,6 +19,25 @@ CODE = hashlib.md5(b''.join((HERE / f).read_bytes() for f in ('person_tracker.py
 PEOPLE = 3              # 사용자 기준: 작업자 1명 + 다른 사람 2명. 사람 수가 다른 옛 녹화는 페이지에 넣지 않는다
 KIND = {'ok': ('맞는 위치', '#2f8f4e'), 'bad': ('틀린 위치를 "보임"으로 냄', '#c62f2f'), 'hid': ('가려짐', '#d98a14'), 'ask': ('확인 필요', '#7b6bb0')}
 
+DETAIL = {               # 페이지에 넣는 쉬운 설명: 무슨 상황인지, 무엇을 보면 되는지
+    'clear': '작업자가 혼자 걸어가고 다른 두 사람은 멀리 있습니다. 가림이 없을 때의 기본 확인입니다.',
+    'cross': '작업자는 서 있고, 두 사람이 차례로 그 앞을 지나갑니다. 겹쳤다가 떨어질 때 주황 점이 지나가는 사람을 따라가면 실패입니다.',
+    'walk': '작업자와 다른 두 사람이 서로 반대로 걸으며 엇갈립니다. 엇갈린 뒤에도 원래 작업자를 따라가야 합니다.',
+    'block': '한 사람이 작업자 바로 앞에 와서 6초 동안 서 있다가 비킵니다. 서 있는 사람을 작업자로 착각하면 실패입니다.',
+    'move': '다른 사람에게 가려진 사이에 작업자가 옆으로 옮겨 갑니다. 옮겨 간 자리에서 다시 찾아야 합니다.',
+    'room': '작업자가 위쪽 방에서 통로를 지나 아래쪽 방으로 갑니다. 1번 웹캠에서 2번 웹캠으로 이어져야 합니다.',
+    'crate': '상자 뒤에 서서 작업자의 발만 안 보입니다. 위치가 뒤로 튀지 않아야 합니다.',
+    'crowd': '세 사람이 모두 방 안을 걷다 서다 하며 서로 여러 번 겹칩니다. 끝까지 같은 작업자를 따라가야 합니다.',
+    'similar': '작업자와 같은 옷을 입은 사람이 앞을 지나갑니다. 구분할 수 없으면 "확인 필요"가 되는 것이 맞는 동작입니다.',
+    'decoy': '작업자가 카트에 완전히 가려진 사이 다른 사람이 나타납니다. 새로 나타난 사람을 작업자로 착각하면 실패입니다.',
+    'long': '카트에 13초 동안 완전히 가려집니다. 10초가 지나면 "확인 필요"가 되고, 21초에 표식을 읽은 것으로 쳐서 다시 찾습니다.',
+    'up': '작업자가 아래쪽 방에서 위쪽 방으로 갑니다. 2번 웹캠에서 1번 웹캠으로 이어져야 합니다.',
+    'round': '작업자가 아래쪽 방에 갔다가 위쪽 방으로 돌아옵니다. 두 번 모두 이어져야 합니다.',
+    'swap': '통로에서 반대로 가는 사람과 엇갈립니다. 서로 뒤바뀌면 실패입니다.',
+    'follow': '작업자가 다른 방으로 갈 때 한 사람이 바로 뒤를 따라 걷습니다. 뒷사람이 작업자를 가려도 앞의 작업자를 따라가야 합니다.',
+    'blind': '통로를 넘는 동안 두 웹캠 모두에서 작업자가 안 보입니다. 넘어간 방에서 다시 찾아야 합니다.',
+    'twin': '넘어간 방에 작업자와 같은 옷을 입은 사람이 있습니다. 그 사람으로 바뀌면 실패입니다.'}
+
 
 def spans(state, xy, W):
     """프레임마다 맞음/틀림/가려짐/확인 필요를 정하고, 이어진 것끼리 [종류, 시작, 끝]으로 묶는다."""
@@ -56,7 +75,7 @@ def page(metas):
     for m in metas:
         room = '아래쪽' if m['scene'].startswith('low-') else '위쪽'
         if m['scene'] != last:
-            body += ('</div></section>' if last else '') + f'<section><h2>{e(SCENES[base(m)])} <small>{e(m["scene"])} · {room} 방</small></h2><div class="grid">'; last = m['scene']
+            body += ('</div></section>' if last else '') + f'<section><h2>{e(SCENES[base(m)])} <small>{e(m["scene"])} · {room} 방</small></h2><p class="what">{e(DETAIL[base(m)], quote=False)}</p><div class="grid">'; last = m['scene']
         bar = ''.join(f'<i style="left:{100 * a / m["n"]:.2f}%;width:{100 * (b - a) / m["n"]:.2f}%;background:{KIND[k][1]}" title="{a / 10:.1f}~{b / 10:.1f}초 {e(KIND[k][0])}"></i>' for k, a, b in m['spans'])
         shown_bad = sum(b - a for k, a, b in m['spans'] if k == 'bad') / 10
         facts = f'맞힌 시간 {m["found"]:.0f}%' + (f' · 확인 필요 {m["unsure_s"]:.1f}초' if m['unsure_s'] else '') + (f' · <b>틀린 위치 {shown_bad:.1f}초</b>' if shown_bad else '')
@@ -69,7 +88,7 @@ def page(metas):
 TEMPLATE = '''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가림 시험 영상</title><style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#17191a);--card:light-dark(#fff,#212425);--fg:light-dark(#1d2321,#e8ebe9);--mut:light-dark(#5b6562,#a0aaa6);--line:light-dark(#d8dcd9,#383d3e)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "NanumGothic","Noto Sans KR",sans-serif}main,header{max-width:1500px;margin:auto;padding:0 20px}
-header{padding-top:24px}h1{font-size:26px;margin:0 0 6px}header p{margin:4px 0;color:var(--mut);max-width:80ch}h2{font-size:19px;margin:32px 0 10px}small{color:var(--mut);font-weight:400;font-size:14px}
+header{padding-top:24px}h1{font-size:26px;margin:0 0 6px}header p{margin:4px 0;color:var(--mut);max-width:80ch}h2{font-size:19px;margin:32px 0 10px}p.what{margin:-4px 0 12px;max-width:85ch}small{color:var(--mut);font-weight:400;font-size:14px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;font-size:14px}
 button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 11px;cursor:pointer}button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 nav span i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}

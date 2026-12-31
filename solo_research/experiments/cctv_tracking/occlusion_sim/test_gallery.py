@@ -19,3 +19,11 @@ def test_only_three_person_recordings_are_shown():
     from gallery import people
     assert people(dict(looks=dict(worker='orange', cart='cart', a='green', b='female'))) == 3
     assert people(dict(looks=dict(worker='orange', a='purple'))) == 2
+
+
+def test_every_scene_has_a_plain_description():
+    from gallery import DETAIL
+    from scenes import SCENES
+    assert set(DETAIL) == set(SCENES)
+    m = dict(scene='low-cross', seed=5, found=97.9, wrong=0, other_s=0.0, unsure_s=0.0, hidden_s=0.0, n=160, spans=[['ok', 0, 160]], file='a.mp4', poster='a.jpg', note='')
+    assert DETAIL['cross'] in page([m]) and '아래쪽 방' in page([m])

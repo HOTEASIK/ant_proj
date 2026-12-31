@@ -28,7 +28,7 @@
 | `수정안/crowd_16.patch` | 3차에서 실패한 `crowd_16`의 수정안. **아직 적용하지 않음** |
 | `gallery.py` | 모든 녹화를 영상으로 만들고 `results/영상/index.html`에서 골라 보게 한다 |
 | `bench.py` | 모델별 검출 시간 |
-| `test_*.py` | 단위 시험 142개. `zone_call/`에 90개가 더 있다 (모두 232개) |
+| `test_*.py` | 단위 시험 142개. `zone_call/`에 134개가 더 있다 (모두 276개) |
 
 ### `zone_call/`
 | 파일 | 하는 일 |
@@ -38,6 +38,7 @@
 | `people.py` | 추적 결과를 구역 판단에 넣을 형식으로 바꿈 |
 | `zone_goal.py` | 어느 구역으로 갈지 정함 |
 | `mission.py` | 호출 한 건의 순서 |
+| `corners.py` | 구역의 중점에 물체가 있을 때 갈 삼각형의 꼭짓점, 경유점, 징검다리를 정함 |
 | `receipt.py` | 물건을 내렸다는 확인 (범퍼 규칙은 `prototype/bump.py`) |
 | `mission_node.py` | 위의 것을 `ant_solo`의 `drive` 액션에 잇는 ROS 노드 (시뮬레이션용) |
 | `replay.py`, `helper.py`, `foot.py` | 시험에서 웹캠, 사람, 발을 대신함 |
@@ -55,8 +56,21 @@
 | `webcam.py`, `camera.py`, `campeople.py` | 실제 웹캠의 보정, 사람 찾기, 추적 연결. 실제 웹캠으로는 써 보지 못함 |
 | `sim_check.sh`와 `.py` | `live.py`를 가제보에서 점검 |
 
+### `zone_call/full_sim/`
+전체 순서를 가제보에서 돌려 rosbag과 영상(RViz 포함)을 만든다. 실물용 `live.py run --webcam --aruco --dock`을 그대로 쓰고, 가제보 웹캠의 영상에서 YOLO로 사람을 찾아 추적한다. **가짜는 ArUco의 답, 모션 신호, 적재 확인이다.**
+```bash
+cd zone_call/full_sim && ./run.sh ~/bags/full_sim/<새 이름>     # 약 6분. 도메인 79. RViz 창을 최소화하지 말 것
+```
+| 파일 | 하는 일 |
+|---|---|
+| `run.sh` | 모두 켜고 끔 |
+| `director.py` | 배송 두 건을 진행하고 채점. 길에 상자를 놓고, 사람을 걷게 하고, ArUco, 모션, 적재 담당을 대신함 |
+| `corner_director.py` | 중점과 꼭짓점에 상자를 놓은 배송 (경우 0~4). `DIRECTOR=corner_director.py ./run.sh <폴더>`, `CASES=3`처럼 고름 |
+| `sim_live.py`, `sim_webcam.py`, `gzpy.sh` | `live.py`의 웹캠만 가제보로 바꾸고 상태를 내보냄 |
+| `make_world.py`, `make_rviz.py`, `video.py` | 경기장과 보정 파일, RViz 설정, 영상 |
+
 ## 플로우차트와 코드
-기준: `~/Desktop/작업 정리/2026-12-31_플로우차트_구역호출_설계비교.drawio` (4쪽). `zone_call/flowchart.py`가 만든다. 고칠 때는 이 코드를 고치고 다시 만든다.
+기준: `~/Desktop/작업 정리/2026-12-31_플로우차트_구역호출_설계비교.drawio` (5쪽). `zone_call/flowchart.py`가 만든다. 고칠 때는 이 코드를 고치고 다시 만든다.
 코드의 `[플로우차트 N쪽] "칸 이름"` 주석이 가운데 줄 "만든 것"의 그 칸에 해당한다.
 
 | 쪽 | 코드 |
@@ -65,6 +79,7 @@
 | 2. 웹캠 작업자 추적 | `evaluate.detect` → `person_tracker.observe` → `WorkerTracker._match` → `WorkerTracker._decide` |
 | 3. 주고받는 값 | `call_data.py`, `mission_node.py` |
 | 4. 물건 내림 확인과 복귀 | `Mission.handover`와 `receipt.py` → `Mission.fail` 또는 `Mission.home` |
+| 5. 중점에 물체가 있을 때 | `Corners.blocked` → `Corners.open` → `Mission.around` ↔ `Corners.fix`, `Corners.middle` |
 
 ### 지금 코드에 맞춘 것 (2026-12-31)
 플로우차트의 "만든 것"과 "다른 점"을 코드에 맞게 고쳤다. 아래는 시험용이라 코드를 그대로 두고 플로우차트에 적은 것이다 (사용자).

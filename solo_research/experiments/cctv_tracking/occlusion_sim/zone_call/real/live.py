@@ -51,13 +51,16 @@ from ant_solo.obstacle import not_wall  # noqa: E402
 from ant_solo.params import Params  # noqa: E402
 from ant_solo.ros_util import LATCHED, to_grid, to_pose, yaw_of  # noqa: E402
 from approach import Approach  # noqa: E402
+from corners import Corners  # noqa: E402
 from desk import Desk, ManualPeople, menu, serve, typed  # noqa: E402
 
 spec = importlib.util.spec_from_file_location('mppi_drive', HERE.parents[3] / 'mppi_tuning/real/drive.py'); mppi = importlib.util.module_from_spec(spec); spec.loader.exec_module(mppi)
 
+mppi.TOPICS = [*mppi.TOPICS, 'approach/request', 'approach/result', 'receipt/motion']          # 인식과 주고받은 것도 rosbag에 남긴다
 FRONT = ('bump_front_left', 'bump_front_center', 'bump_front_right')
 REFLEX = 'reflexes.REFLEX_BUMP'
 STALE_S, READY_S, CANCEL_S, BEEP_S, SELF_M = 3.0, 20.0, 8.0, 3.0, 0.20      # 위치가 끊긴 것으로 보는 시간, 출발 준비를 기다리는 시간, 취소의 답을 기다리는 시간, 알림음 간격, 로봇 자신의 반경 [제안]
+ARRIVE_M, RESEND = 0.6, 3                       # Nav2가 성공이라고 해도 목표에서 이보다 멀면 도착이 아니다. 같은 목표를 다시 보내는 횟수 [제안]
 PASS_M = 0.25                                   # 사람이 확인해도 이보다 가까운 물체가 있으면 출발하지 않는다. 로봇 반경 0.17~0.19 m에 여유를 더함 [제안]
 SIDES = ('앞', '왼쪽 앞', '왼쪽', '왼쪽 뒤', '뒤', '오른쪽 뒤', '오른쪽', '오른쪽 앞')
 
@@ -71,7 +74,7 @@ class Live(mppi.Driver):
         self.create_subscription(LaserScan, 'scan', self._scan, qos_profile_sensor_data); self.create_subscription(OccupancyGrid, 'map', self._map, LATCHED); self.create_subscription(DockStatus, 'dock_status', lambda m: setattr(self, 'docked', m.is_docked), qos_profile_sensor_data)
         self.create_subscription(HazardDetectionVector, 'hazard_detection', self._hazard, qos_profile_sensor_data); self.create_subscription(Odometry, 'odom', lambda m: setattr(self, 'odom', (m.pose.pose.position.x, m.pose.pose.position.y)), qos_profile_sensor_data)
         self.audio = self.create_publisher(AudioNoteVector, 'cmd_audio', 10); self.stopper = self.create_client(Trigger, 'safety/stop'); self.reflex_set = self.create_client(SetParameters, 'motion_control/set_parameters')
-        self.near, self.near_m, self.passed = '', math.inf, False; self.asker = self.create_publisher(String, 'approach/request', 10); self.on_result = self.on_motion = lambda m: None
+        self.looked = self.found = None; self.found_at = -1e9; self.near, self.near_m, self.passed = '', math.inf, False; self.asker = self.create_publisher(String, 'approach/request', 10); self.on_result = self.on_motion = lambda m: None
         self.create_subscription(String, 'approach/result', lambda m: self.on_result(self._json(m)), 10); self.create_subscription(String, 'receipt/motion', lambda m: self.on_motion(self._json(m)), 10)
         self.docks = {'dock': (ActionClient(self, Dock, 'dock'), Dock), 'undock': (ActionClient(self, Undock, 'undock'), Undock)}
 
@@ -109,7 +112,7 @@ class Live(mppi.Driver):
 
     # [플로우차트 1쪽] "AMR을 보낸다", [플로우차트 4쪽] "출발할 때 반사 동작을 다시 켬". 여기서는 적어만 두고, 둘레를 본 뒤 tick()이 보낸다
     def start(self, kind, goal=None):
-        self.passed = False; self.turn += 1; self.out, self.kind, self.target, self.sent, self.want_cancel, self.goal, self.began, self.beeped = None, kind, goal, False, None, None, time.monotonic(), -1e9; self.log.append((round(time.monotonic(), 1), kind, goal))
+        self.passed = False; self.again = 0; self.turn += 1; self.out, self.kind, self.target, self.sent, self.want_cancel, self.goal, self.began, self.beeped = None, kind, goal, False, None, None, time.monotonic(), -1e9; self.log.append((round(time.monotonic(), 1), kind, goal))
         if kind == 'undock' and self.docked is not True: self._end(self.docked is False, 'ARRIVED' if self.docked is False else 'DOCK_FAILED')       # 이미 내려와 있음 / 도크 상태를 모름
         elif self.reflex_now is False: self.reflex(True)
 
@@ -118,6 +121,17 @@ class Live(mppi.Driver):
         self.log.append((round(time.monotonic(), 1), 'cancel', None)); self.want_cancel = time.monotonic()
         if not self.sent: self._end(False, 'CANCELED')
         elif self.goal: self.goal.cancel_goal_async()
+
+    def redirect(self, goal):
+        """달리는 중에 목표만 바꾼다. Nav2가 앞의 목표를 새 목표로 갈아 끼우므로 멈추지 않는다. 아직 보내지 않았거나 취소하는 중이면 False.
+        달리던 주행을 이어 가는 것이라 출발 전 둘레 검사(around)는 다시 하지 않는다. 충돌 감시와 정지 잠금은 그대로 작동한다"""
+        if self.kind != 'drive' or self.out is not None or not self.goal or self.want_cancel or self.locked is not False: return False
+        self.log.append((round(time.monotonic(), 1), 'redirect', goal))
+        self.turn += 1                                                          # 앞 목표의 늦은 답(중단됨)을 무시하게 한다
+        self.goal, self.target = None, goal
+        self.again = 0
+        self._send()
+        return True
 
     # 주행 하나를 끝낸다. turn을 올려, 늦게 온 옛 답을 무시하게 한다
     def _end(self, ok, why):
@@ -137,6 +151,25 @@ class Live(mppi.Driver):
         x, y, w = self.pose(); c, s = math.cos(w), math.sin(w); k = not_wall(q @ np.array([(c, s), (-s, c)]) + (x, y), self.grid, self.p)
         if len(k) < 3: return ''
         d = np.hypot(*(k - (x, y)).T); i = d.argmin(); self.near_m = float(d[i]); self.near = f'{SIDES[round((math.atan2(k[i][1] - y, k[i][0] - x) - w) / (math.pi / 4)) % 8]} {d[i]:.2f} m'; return 'OBSTACLE'
+
+    def look(self):
+        """(지도에 없는 점들, 로봇 위치). 정차할 자리에 물체가 있는지 달리면서 본다. 지금 잴 수 없으면 None. corners.py가 쓴다.
+        around()와 다른 점: around()는 멈춘 채 둘레 0.5 m만 보고, 이것은 달리는 중에 LiDAR가 닿는 곳을 모두 본다"""
+        m = self.scan
+        me = self.pose()
+        # 지도, 위치, LiDAR 가운데 하나라도 없거나 오래됐으면 "모름". 없는 것을 비었다고 하지 않는다
+        if m is None or self.grid is None or not self.fresh() or time.monotonic() - self.scan_at > self.p.scan_timeout_s: return None
+        k = (m.header.stamp.sec, m.header.stamp.nanosec)
+        if k == self.looked: return self.found                                 # 같은 스캔이면 앞의 계산을 그대로 쓴다. 한 주기에 여러 번 불린다
+        try: t = self.tf.lookup_transform('map', m.header.frame_id, Time.from_msg(m.header.stamp)).transform      # 스캔을 잰 때의 자세. 돌면서 재도 벽이 어긋나지 않는다
+        except Exception: return self.found if time.monotonic() - self.found_at < .5 else None        # 그때의 자세가 아직 안 왔으면 0.5초까지는 앞의 결과를 쓴다
+        # 거리와 각도를 지도 위의 점으로 바꾸고, 지도에 있는 벽 가까이의 점은 뺀다. 로봇 자신(SELF_M)도 뺀다
+        r = np.array(m.ranges, float)
+        a = m.angle_min + np.arange(len(r)) * m.angle_increment + yaw_of(t.rotation)
+        ok = np.isfinite(r) & (r >= max(m.range_min, SELF_M)) & (r <= m.range_max)
+        q = np.c_[r * np.cos(a) + t.translation.x, r * np.sin(a) + t.translation.y][ok]
+        self.looked, self.found_at, self.found = k, time.monotonic(), (not_wall(q, self.grid, self.p), me)
+        return self.found
 
     def go_anyway(self):
         """둘레의 물체를 사람이 눈으로 확인했다. 이번 출발 한 번만, PASS_M보다 멀 때만 지나간다. 달리는 동안의 충돌 감시는 그대로다."""
@@ -183,6 +216,12 @@ class Live(mppi.Driver):
             if turn != self.turn: return
             r = f.result(); self.goal = None
             if r.status == GoalStatus.STATUS_CANCELED: self._end(False, 'CANCELED')
+            elif self.kind == 'drive' and r.status == GoalStatus.STATUS_SUCCEEDED and math.dist(self.pose()[:2], self.target[:2]) > ARRIVE_M:
+                # 목표를 바꾸는 순간 앞의 목표에 닿으면, Nav2가 앞의 성공을 새 목표의 답으로 돌려주기도 한다 (2026-12-31 시뮬레이션에서 도크로 잘못 알고 도킹을 시작함)
+                self.again += 1                                                 # 같은 목표를 다시 보낸 횟수
+                self.log.append((round(time.monotonic(), 1), 'not_there', self.target))
+                if self.again > RESEND or self.want_cancel or self.locked is not False: self._end(False, 'BLOCKED')
+                else: self.turn += 1; self._send()
             elif self.kind == 'drive': self._end(r.status == GoalStatus.STATUS_SUCCEEDED, 'ARRIVED' if r.status == GoalStatus.STATUS_SUCCEEDED else 'BLOCKED')
             else: ok = r.result.is_docked == (self.kind == 'dock'); self._end(ok, 'ARRIVED' if ok else 'DOCK_FAILED')
         client.send_goal_async(g).add_done_callback(accepted)
@@ -304,7 +343,7 @@ def main():
             from campeople import CamPeople
             people = cam = CamPeople(HERE / '보정'); cam.wait()
         else: people = ManualPeople(zones)
-        n.last = n.last or (0., 0., 0.); desk = Desk(db, zones, n, people, places.rad(d['places']['대기']), a.dock, Approach(n.ask, n.stop) if a.aruco else None); desk.stop = n.stop
+        n.last = n.last or (0., 0., 0.); desk = Desk(db, zones, n, people, places.rad(d['places']['대기']), a.dock, Approach(n.ask, n.stop) if a.aruco else None); desk.stop = n.stop; desk.corners = Corners(zones, n.look, lambda q: float(n.grid.at(np.array([q]))[0]), lambda: n.grid)
         if a.what == 'run':
             n.use(a.profile); print(f"/{a.robot}: 최고 {.3 * a.speed / 100:.2f} m/s. 적재 {d['places']['적재'][:2]}, 대기 {d['places']['대기'][:2]}, 구역 " + ', '.join(f"{k} {z['stop'][:2]}" for k, z in d['zones'].items()) + (', 돌아와서 도킹' if a.dock else ''))
             if input('이제부터 호출하면 로봇이 묻지 않고 움직입니다. 길에 사람이 없고 바로 멈출 수 있으면 yes 입력: ').strip() != 'yes': print('시작하지 않음'); return

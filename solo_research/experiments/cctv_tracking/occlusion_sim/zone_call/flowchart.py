@@ -185,7 +185,21 @@ def unload():
     return p
 
 
+# 5쪽. 코드: corners.py, mission.py의 around(). ArUco가 하는 일은 넘기기만 한다
+def corners():
+    p = Page('5. 중점에 물체가 있을 때', '5. 중점에 물체가 있을 때: 삼각형의 꼭짓점에서 찾는다', '1쪽의 "AMR을 보낸다"와 "표식을 확인한다" 사이에 들어간다. 설계도에는 없는 순서다.'); n, e, t = p.node, p.edge, p.note
+    n('a0', L, 0, '구역의 정차 위치로 간다', 'stop_x, stop_y, stop_yaw'); n('b0', R, 0, '구역의 중점으로 간다', '', 'same')
+    n('b1', R, 1, '중점에 물체가 있는가?', '2.5 m 안에서 LiDAR로 0.6초', 'add', 'q'); n('b1x', R2, 1, '중점에서 표식을 확인한다', '1쪽과 같음', 'same'); t(1, '중점 0.5 m 안에 지도에 없는 물체가 이어서 보이면 막힌 것으로 본다. 지나가는 사람은 거른다.', 'add')
+    n('b2', R, 2, '물체를 감싸는 삼각형을 그린다', '꼭짓점 = 중점에서 2r', 'add'); t(2, 'r은 중점에서 물체 끝까지. 작은 물체는 꼭짓점이 너무 가까워지므로 r + 0.65 m보다 가깝게 두지 않는다. 방향은 구역 안에 들어가게 고른다.', 'add')
+    n('b3', R, 3, '다음 꼭짓점으로 간다', '추적한 후보에 가까운 곳부터', 'add'); t(3, '가는 길과 속도는 기존 Nav2와 MPPI가 정한다. MPPI 값은 바꾸지 않았다. 좁은 틈 앞에서 5초 제자리면 틈 너머 0.7 m의 점을 먼저 목표로 준다(징검다리). 25초 동안 못 나아가면 다음 꼭짓점으로 간다.', 'add'); n('b4', R, 4, '꼭짓점에도 물체가 있는가?', '', 'add', 'q'); n('b4x', R2, 4, '그 꼭짓점만 바깥으로 늘린다', '구역을 벗어나면 건너뛴다', 'add'); n('b3x', R2, 3, '두 물체 사이의\n경유점을 지난다', '늘린 곳으로 10초 못 나아갈 때 한 번', 'add'); t(4, '물체를 지나 0.65 m 떨어질 때까지 늘린다. 막히지 않으면 바로 간다. 10초 막히면 중점의 물체와 꼭짓점의 물체 사이 가운데를 먼저 지난다(경유점). 실제 구역은 폭이 약 2.5 m라 늘릴 자리가 거의 없어 건너뛰게 된다. [계산]', 'add')
+    n('b5', R, 5, 'ArUco에 넘긴다', '그 자리에서 360도 돌며 찾기는 담당 b', 'dummy'); t(5, '요청에 "spot", "spots", "spin": true를 더한다. b와 합의해야 한다.', 'dummy')
+    n('b6', R, 6, '호출자를 찾았는가?', '', 'add', 'q'); n('b6x', R2, 6, '물건을 내리고 복귀한다', '4쪽', 'same'); n('b7', R, 7, '남은 꼭짓점이 있는가?', '', 'add', 'q')
+    n('b8', R, 8, '다음 구역으로 간다', '갈 곳이 없으면 짐을 되가져간다', 'same'); t(8, '한 곳도 보지 못했으면 호출자가 없는 것(NO_MARKER)이 아니라 ZONE_BLOCKED로 남긴다.', 'add')
+    e('b0', 'b1'); e('b1', 'b1x', '아니오', 'r', 'l'); e('b1', 'b2', '예'); e('b2', 'b3'); e('b3', 'b4'); e('b4', 'b4x', '예', 'r', 'l'); e('b4x', 'b3x', '못 감', 't', 'b'); e('b3x', 'b3', '', 'l', 'r'); e('b4', 'b5', '아니오'); e('b5', 'b6'); e('b6', 'b6x', '예', 'r', 'l'); e('b6', 'b7', '아니오'); e('b7', 'b3', '예', 'l', 'l', [(R - 18, p.y(7)), (R - 18, p.y(3))]); e('b7', 'b8', '아니오')
+    return p
+
+
 if __name__ == '__main__':
-    out, name = Path(sys.argv[1]), sys.argv[2]; pages = [delivery(), tracking(), data(), unload()]; (out / f'{name}.drawio').write_text(drawio(pages))
+    out, name = Path(sys.argv[1]), sys.argv[2]; pages = [delivery(), tracking(), data(), unload(), corners()]; (out / f'{name}.drawio').write_text(drawio(pages))
     pic = Path(sys.argv[3]); pic.mkdir(exist_ok=True)
     for i, p in enumerate(pages, 1): (pic / f'{i}.html').write_text(picture(p)); print(i, *map(int, p.size))

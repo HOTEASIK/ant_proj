@@ -28,7 +28,7 @@ class Desk:
     def __init__(self, db, zones, nav, people, home, dock, approach=None):
         self.approach = approach                               # ArUco 인식에 넘기는 곳. 없으면 사람이 화면에서 답한다
         self.db, self.zones, self.nav, self.people, self.home, self.dock = db, zones, nav, people, home, dock
-        self.lock, self.m, self.job, self.loaded, self.marker, self.last, self.want_resume, self.message = threading.RLock(), None, None, False, None, '', False, ''; self.only_bench = False
+        self.lock, self.m, self.job, self.loaded, self.marker, self.last, self.want_resume, self.message = threading.RLock(), None, None, False, None, '', False, ''; self.only_bench = False; self.corners = None        # 중점에 물체가 있을 때 쓴다. live.py가 넣는다
 
     def stop(self): raise NotImplementedError                # live.py가 넣는다
 
@@ -37,15 +37,16 @@ class Desk:
         a = accept(self.db, post_mission(self.db, WORKER, ITEM, 1, zone), self.nav.now())
         if not a['accepted']: return a['reason']
         if self.approach: self.approach.reset()
+        if self.corners: self.corners.clear()
         g = ZoneGoal(self.zones); self.people.call(self.nav.now(), zone, g); self.loaded, self.marker, self.last = False, None, ''
-        self.m = Mission(self.db, a['mission_id'], 'robot4', self.nav, g, self.people.seen, self._verify, loaded=lambda: self.loaded, home=self.home, dock=self.dock); return ''
+        self.m = Mission(self.db, a['mission_id'], 'robot4', self.nav, g, self.people.seen, self._verify, loaded=lambda: self.loaded, home=self.home, dock=self.dock, corners=self.corners); return ''
 
     # ArUco 인식을 쓰면 사람은 그쪽이 답하지 못할 때만 답한다
     def _by_hand(self): return not self.approach or self.approach.failed
 
     # [플로우차트 1쪽] "표식을 확인한다"와 "호출자인가?". approach가 있으면 그 결과를, 없으면 사람의 답을 쓴다. 사람의 답은 한 번 읽으면 지워, 앞 구역의 답이 다음 구역에 쓰이지 않게 한다
     def _verify(self, zone):
-        if not self._by_hand(): return self.approach.step(self.nav.now(), self.nav.locked is not False, self.m.d['_id'], int(self.m.d['marker_id']), zone)
+        if not self._by_hand(): return self.approach.step(self.nav.now(), self.nav.locked is not False, self.m.d['_id'], int(self.m.d['marker_id']), zone, self.m.spot)
         out, self.marker = self.marker, None; return out
 
     def bench(self):
@@ -104,7 +105,7 @@ class Desk:
     def state(self):
         m = self.m; left = m.receipt.left(self.nav.now()) if m and m.receipt else None
         return dict(zones=[z.name for z in self.zones], phase=m.phase if m else '', state=m.state if m else 'IDLE', reason=m.reason if m else '', going=m.choice.zone if m and m.choice else '', cargo=bool(m and m.cargo), can=self._can(), locked=self.nav.locked is not False, bench=self.only_bench,
-                    left=None if left is None else round(left, 1), last=self.last, note=self.nav.note, near=getattr(self.nav, 'near', ''), message=self.message, people=self.people.info(), log=[list(k) for k in m.log[-8:]] if m else [])
+                    left=None if left is None else round(left, 1), last=self.last, note=self.nav.note, near=getattr(self.nav, 'near', ''), message=self.message, people=self.people.info(), corners=self.corners.info() if self.corners else [], order=self.corners.order if self.corners else [], log=[list(k) for k in m.log[-8:]] if m else [])
 
 
 WORDS = {'실음': ('loaded', None), '맞음': ('marker', 'ok'), '없음': ('marker', 'none'), '내림': ('receipt', None), '보류': ('hold', None), '회수': ('unload', None), '출발': ('go', None)}      # 터미널에 치는 말. 화면의 버튼과 같다

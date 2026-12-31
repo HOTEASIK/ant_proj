@@ -13,6 +13,7 @@ from camera import RealCamera
 from people import People
 from person_tracker import observe
 
+WEBCAM = Path(__file__).parent / 'webcam.py'          # 사람을 찾는 프로그램. 시뮬레이션(full_sim)에서는 바꿔 끼운다
 PY = os.path.expanduser('~/YOLO/.venv/bin/python')
 STALE_S = 1.0                           # 이보다 오래 안 오면 웹캠이 끊긴 것으로 본다
 
@@ -25,7 +26,7 @@ class CamPeople:
         self.cams = [RealCamera.load(f) for f in sorted(Path(folder).glob('*.json'))]
         if not self.cams: raise SystemExit(f'{folder}에 보정한 웹캠이 없음. webcam.py lens와 floor를 먼저 할 것')
         self.people, self.q, self.at, self.n = People(), queue.Queue(), -1e9, 0; env = {k: v for k, v in os.environ.items() if k not in ('PYTHONPATH', 'LD_LIBRARY_PATH')}
-        self.p = subprocess.Popen([PY, str(Path(__file__).parent / 'webcam.py'), 'detect', str(folder), *source], stdout=subprocess.PIPE, text=True, env=env, start_new_session=True); threading.Thread(target=self._read, daemon=True).start()
+        self.p = subprocess.Popen([PY, str(WEBCAM), 'detect', str(folder), *source], stdout=subprocess.PIPE, text=True, env=env, start_new_session=True); threading.Thread(target=self._read, daemon=True).start()
 
     def _read(self):
         for line in self.p.stdout:

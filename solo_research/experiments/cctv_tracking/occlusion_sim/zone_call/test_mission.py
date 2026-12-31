@@ -18,6 +18,7 @@ class Nav:
     def beep(s): s.log.append(('beep', None))
     def cancel(s): s.log.append(('cancel', None)); s.goal = None; s.out = (False, 'CANCELED')
     def result(s): return s.out
+    def redirect(s, goal): return False                     # 목표만 바꾸지 못하는 주행. 이때는 취소하고 다시 보낸다
     def step(s):
         s.t += .1
         if s.goal and s.locked: s.goal = None; s.out = (False, 'STOP_CMD')

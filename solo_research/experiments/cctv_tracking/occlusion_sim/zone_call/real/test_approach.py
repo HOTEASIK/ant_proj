@@ -46,3 +46,6 @@ def deliver(desk, reasons):  # noqa: F811
 def test_not_here_goes_to_the_next_zone_then_motion_sends_it_home(desk):  # noqa: F811
     desk.stop = lambda: None; deliver(desk, ['NO_MARKER', 'ARRIVED']); assert [d['zone'] for d in desk.approach_got] == ['위쪽', '아래쪽'] and desk.state()['phase'] == 'HANDOVER' and desk.approach_got[0]['marker_id'] == 7      # 숫자로 보낸다
     assert desk.do('marker', 'ok') == 'WRONG_PHASE' and desk.do('motion') == ''; desk.step(); assert desk.state()['reason'] == 'RECEIVED_MOTION' and 'hold' in desk.state()['can']; until(desk, ''); assert desk.state()['last'] == '완료'
+
+
+def test_corner_request_tells_to_spin(a): a.step(0, False, 'm', 7, '위쪽', dict(spot=2, spots=3)); assert a.sent == [dict(id='m:1', do='start', marker_id=7, zone='위쪽', spot=2, spots=3, spin=True)]

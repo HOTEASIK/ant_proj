@@ -29,3 +29,6 @@ open: {open_loop: true}
 slow_open: {vx_max: 0.15, wz_max: 0.5, open_loop: true}
 slow_open_a6: {vx_max: 0.15, wz_max: 0.5, open_loop: true, PathAlignCritic.offset_from_furthest: 6}
 shim_slow_open: {vx_max: 0.15, wz_max: 0.5, open_loop: true}
+# 도착 방향 맞추기를 도착 기준(0.25 m) 안에서만 켠다. 0.5면 28 cm 앞에서 목표를 등지고 멈춘 일이 slow_open 10회 중 2회 있었다
+open_g: {open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25}
+slow_open_g: {vx_max: 0.15, wz_max: 0.5, open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25}

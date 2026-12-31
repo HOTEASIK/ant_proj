@@ -7,13 +7,15 @@
 depth_cloud 에는 바닥과 먼 점도 들어 있다. 장애물로 바로 쓰지 말고 PC 의 cloud_split 이 나눈 토픽을 쓴다.
 와이파이에는 이 토픽이 한 번만 실리게, PC 에서는 cloud_split 만 이 토픽을 받는다.
 점의 좌표는 카메라 기준(x 오른쪽, y 아래, z 앞)이고, 촬영 시각과 프레임은 영상 그대로다.
-3 cm 정육면체 칸마다 점 1개만 남기고, 점이 4개보다 적은 칸은 헛점으로 보고 버린다.
+카메라가 먼 배경의 작은 조각을 가깝다고 잘못 잴 때가 있어, 주변과 거리가 끊긴 작은 덩어리는 먼저 지운다.
+그다음 3 cm 정육면체 칸마다 점 1개만 남기고, 점이 4개보다 적은 칸은 헛점으로 보고 버린다.
 이 파일 하나만 로봇에 복사해서 실행할 수 있다.
     python3 depth_to_cloud.py --ros-args -r __ns:=/robot4
 """
 from array import array
 import time
 
+import cv2
 import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
@@ -22,12 +24,25 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image, PointCloud2, PointField
 
 FAR_M = 2.9             # 이보다 먼 점은 같은 방향의 이 거리로 당긴다. cloud_split 의 cloud_range_max 보다 0.4 m 이상 멀어야 한다
+SPECKLE_GAP_MM = 100    # 옆 픽셀과 거리 차이가 이보다 크면 다른 덩어리로 본다
 
 
-def depth_to_xyz(depth_mm, fx, fy, cx, cy, stride, far_m, depth_offset=0.0):
+def remove_speckles(depth_mm, max_size, far_mm):
+    """픽셀이 max_size 개 이하인 외딴 덩어리를 0(측정 실패)으로 바꾼다. 스페클 필터라고 부른다."""
+    # 먼 배경은 값이 들쭉날쭉해 잘게 쪼개진다. 한 거리로 맞춰 두지 않으면 지우기용 점까지 절반이 사라진다
+    depth = np.minimum(depth_mm, int(min(far_mm, 32767))).astype(np.int16)
+    cv2.filterSpeckles(depth, 0, max_size, SPECKLE_GAP_MM)
+    return depth
+
+
+def depth_to_xyz(depth_mm, fx, fy, cx, cy, stride, far_m, depth_offset=0.0, speckle_size=0):
     """뎁스 배열(mm) -> N x 3 점(m). x 오른쪽, y 아래, z 앞 (카메라 optical 좌표)."""
     start = stride // 2
-    z = depth_mm[start::stride, start::stride].astype(np.float32) / 1000.0
+    z = depth_mm[start::stride, start::stride]
+    if speckle_size > 0:
+        far_mm = 1000 * far_m / (1.0 - depth_offset * far_m) + 1    # 거리 보정 전 값으로 far_m 자리
+        z = remove_speckles(z, speckle_size, far_mm)
+    z = z.astype(np.float32) / 1000.0
     v, u = np.indices(z.shape) * stride + start      # 줄이기 전 원래 픽셀 위치
     ok = z > 0                                       # 0 은 측정 실패
     z, u, v = z[ok], u[ok], v[ok]
@@ -73,6 +88,8 @@ class DepthToCloud(Node):
         self.depth_offset = self.declare_parameter('depth_offset', 0.033).value
         self.voxel = self.declare_parameter('cloud_voxel_m', 0.03).value     # 솎는 칸 크기(m). 0.06 이면 치운 물체가 안 지워진다
         self.min_points = self.declare_parameter('cloud_min_points', 4).value  # 한 칸에 이보다 적으면 허공의 헛점으로 보고 버린다
+        # 외딴 덩어리가 이 픽셀 수(4칸마다 1칸 고른 뒤) 이하면 헛점으로 보고 지운다. 0 이면 끈다
+        self.speckle_size = self.declare_parameter('cloud_speckle_size', 60).value
 
         self.info = None
         self.count = 0
@@ -105,7 +122,7 @@ class DepthToCloud(Node):
         k = self.info.k                              # [fx 0 cx, 0 fy cy, 0 0 1]
         stride = max(1, msg.width // self.out_width)
         xyz = depth_to_xyz(depth, k[0] * self.focal_scale, k[4] * self.focal_scale, k[2], k[5], stride, FAR_M,
-                           self.depth_offset)
+                           self.depth_offset, self.speckle_size)
         xyz = thin(xyz, self.voxel, self.min_points)
         self.pub.publish(make_cloud(msg.header, xyz))    # 촬영 시각과 프레임을 그대로 넘긴다
         self.stats.append((1000 * (time.perf_counter() - t0), len(xyz)))

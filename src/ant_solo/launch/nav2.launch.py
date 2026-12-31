@@ -6,7 +6,7 @@
   lock:=true           정지 잠금 노드도 이 PC에서 켠다. 실제 로봇에서는 라즈베리 파이에서 따로 켠다
   solo_planner:=false  관제의 fleet_planner.py를 쓸 때
 
-obstacle_cloud(깊이 카메라 → 점)를 만드는 노드는 여기서 켜지 않는다. 담당이 정해지면 함께 켠다.
+obstacle_cloud, obstacle_clear_cloud(깊이 카메라 → 점)를 만드는 노드는 여기서 켜지 않는다. ant_obstacle_cloud를 먼저 켠다.
 """
 import os
 
@@ -99,11 +99,12 @@ def launch_setup(context):
 
     # ---------- 3) 속도가 지나는 길과 예상 시간 계산 ----------
     # cmd_vel_nav → 속도 제한 → cmd_vel_smoothed → 충돌 방지 → cmd_vel_checked → 정지 잠금
-    costmap_cloud = (f'/{namespace}/global_costmap/obstacle_cloud', f'/{namespace}/obstacle_cloud')
+    costmap_cloud = [(f'/{namespace}/global_costmap/{topic}', f'/{namespace}/{topic}')
+                     for topic in ('obstacle_cloud', 'obstacle_clear_cloud')]
     actions += [
         node('nav2_velocity_smoother', 'velocity_smoother', nav_params, remap=[('cmd_vel', 'cmd_vel_nav')]),
         node('nav2_collision_monitor', 'collision_monitor', nav_params),
-        node('nav2_planner', 'planner_server', nav_params, remap=[costmap_cloud]),
+        node('nav2_planner', 'planner_server', nav_params, remap=costmap_cloud),
         lifecycle_manager('lifecycle_manager_navigation',
                           ['velocity_smoother', 'collision_monitor', 'planner_server']),
     ]

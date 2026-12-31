@@ -87,21 +87,20 @@ ros2 launch real/mppi.launch.py map:=<map.yaml> namespace:=robot4 obstacles:=dep
 
 ### `src/ant_solo`
 
-아직 두 곳을 바꿔야 합니다. 둘 중 하나만 바꾸면 치운 물체가 코스트맵에서 지워지지 않습니다.
+`config/nav2_solo.yaml`과 `launch/nav2.launch.py`에 이미 연결되어 있습니다. 이 노드를 먼저 켜고 주행을 켭니다. 점이 오지 않으면 로봇이 움직이지 않습니다.
 
-1. `config/nav2_solo.yaml`: `global_costmap`의 `obstacle_layer`를 `config/costmap_depth.yaml` 내용으로 바꿉니다.
-2. `launch/nav2.launch.py`: `planner_server`의 remap에 지우기용 점을 더합니다. 빠지면 코스트맵이 지우기용 점을 받지 못합니다.
-
-```python
-    costmap_cloud = [(f'/{namespace}/global_costmap/{t}', f'/{namespace}/{t}')
-                     for t in ('obstacle_cloud', 'obstacle_clear_cloud')]
-    ...
-        node('nav2_planner', 'planner_server', nav_params, remap=costmap_cloud),
+```bash
+ros2 launch ant_solo nav2.launch.py db:=<ant.db> namespace:=robot4
 ```
+
+다른 Nav2 설정에 붙일 때는 두 가지가 모두 필요합니다. 하나만 하면 치운 물체가 코스트맵에서 지워지지 않습니다.
+
+1. `obstacle_layer`에 `config/costmap_depth.yaml` 내용을 넣습니다.
+2. launch의 remap에 `obstacle_cloud`와 `obstacle_clear_cloud`를 둘 다 넣습니다. 예시는 `ant_solo`의 `nav2.launch.py`에 있는 `costmap_cloud`입니다.
 
 **`raytrace_min_range: 0.9`는 꼭 넣습니다.** 0이면 로봇이 0.8 m 안으로 다가갈 때, 물체가 있는데도 코스트맵에서 지워집니다. 대신 0.9 m 안에서 치운 물체는 바로 지워지지 않습니다. 로봇이 0.9 m 밖에서 다시 보거나 코스트맵을 비워야 지워집니다.
 
-충돌 감시(`collision_monitor`)는 이 코스트맵 설정과 별개입니다. 점은 0.8 m부터 나오므로 `obstacle_cloud`만으로는 바로 앞에서 멈추지 못합니다. LiDAR(`scan`)를 함께 봐야 합니다.
+충돌 감시(`collision_monitor`)는 이 코스트맵 설정과 별개입니다. 점은 0.8 m부터 나오므로 `obstacle_cloud`만으로는 바로 앞에서 멈추지 못합니다. LiDAR(`scan`)를 함께 봐야 합니다. `nav2_solo.yaml`은 LiDAR 1.2초, 깊이 카메라 4.5초로 나누어 봅니다.
 
 ## 5. 바꿀 수 있는 값
 

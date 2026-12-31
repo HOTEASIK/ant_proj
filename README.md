@@ -46,6 +46,7 @@ src/ant_solo/sim/sim.sh env /usr/bin/python3 check.py        # 터미널 2. 전�
 | `drive` 액션 | `Drive` [제안] | 임무 노드가 부름 |
 | `fleet/plan_request`, `fleet/ack`, `fleet/progress` → / `fleet/plan`, `fleet/hold` ← | `Fleet…` [제안], `Bool` | 관제 |
 | `obstacle_cloud` ← | `PointCloud2` | 깊이 카메라 → 점 (c 맵 담당, `ant_obstacle_cloud`). **1초 끊기면 멈춘다** |
+| `obstacle_clear_cloud` ← | `PointCloud2` | 같은 노드. 코스트맵이 치운 물체를 지울 때만 쓴다. 장애물로 읽으면 안 된다 |
 | `safety/heartbeat` ← | `Header`, 5 Hz | 임무 노드. 1.5초 끊기면 잠긴다 |
 | `mission/resume`, `mission/cancel` | `ant_interfaces` | 웹 서버 |
 | `safety/event` → | `String` [제안] | 임무 노드, 관제 |

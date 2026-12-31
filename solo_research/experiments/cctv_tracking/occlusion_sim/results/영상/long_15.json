@@ -1,0 +1,1 @@
+{"code": "4c8e24e10c73358963aaba8381f94e12", "scene": "long", "seed": 15, "n": 250, "spans": [["hid", 0, 2], ["ok", 2, 42], ["hid", 42, 140], ["ask", 140, 211], ["ok", 211, 250]], "file": "long_15.mp4", "poster": "long_15.jpg", "note": "", "found": 71.4, "wrong": 0.0, "other_s": 0.0, "unsure_s": 7.1, "hidden_s": 14.1}

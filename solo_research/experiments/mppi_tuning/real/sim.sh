@@ -17,6 +17,6 @@ ros2 launch $W/launch/arena.launch.py config:="$STUDY/params/scene.yaml" headles
 $WAIT 45
 for i in 1 2 3; do $WAIT 5 && break; timeout 40 ros2 run controller_manager spawner joint_state_broadcaster diffdrive_controller -c /robot4/controller_manager; done
 $WAIT 5 || { echo "SIM: 실패 - odom 없음"; exit 1; }
-ros2 launch "$HERE/mppi.launch.py" map:=$W/maps/mdf_arena/map.yaml namespace:=robot4 use_sim_time:=true lock:=true &
+ros2 launch "$HERE/mppi.launch.py" map:=$W/maps/mdf_arena/map.yaml namespace:=robot4 use_sim_time:=true lock:=true obstacles:=${OBSTACLES:-lidar} &
 echo "SIM: 준비됨"
 wait

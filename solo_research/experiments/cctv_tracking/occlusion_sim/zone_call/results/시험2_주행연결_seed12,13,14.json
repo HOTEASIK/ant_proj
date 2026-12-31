@@ -1,0 +1,2444 @@
+[
+ {
+  "name": "room_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "아래쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "아래쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 90.2,
+  "total_s": 107.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 35.8,
+  "total_s": 53.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 35.8,
+  "total_s": 53.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 53.0,
+  "total_s": 70.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 35.8,
+  "total_s": 53.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 35.8,
+  "total_s": 53.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 57.5,
+  "total_s": 75.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 35.8,
+  "total_s": 53.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 35.8,
+  "total_s": 53.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "위쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "위쪽 방",
+  "visited": [
+   "위쪽 방",
+   "위쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 52.4,
+  "total_s": 70.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 56.3,
+  "total_s": 90.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 57.8,
+  "total_s": 91.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.7,
+  "total_s": 92.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 56.3,
+  "total_s": 90.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 57.7,
+  "total_s": 91.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.7,
+  "total_s": 92.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 56.3,
+  "total_s": 90.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 57.5,
+  "total_s": 91.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.6,
+  "total_s": 92.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 56.3,
+  "total_s": 90.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.5,
+  "total_s": 92.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.7,
+  "total_s": 92.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 56.3,
+  "total_s": 90.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.6,
+  "total_s": 92.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 59.3,
+  "total_s": 93.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 56.3,
+  "total_s": 90.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.2,
+  "total_s": 91.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "아래쪽 방"
+  ],
+  "canceled": 1,
+  "arrived_s": 58.7,
+  "total_s": 92.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_12",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_12",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_12",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_13",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_13",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_13",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_14",
+  "zones": 2,
+  "when": "TO_LOAD",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_14",
+  "zones": 2,
+  "when": "LOADING",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_14",
+  "zones": 2,
+  "when": "TO_WORKER",
+  "called": "위쪽 방",
+  "caller_at": "아래쪽 방",
+  "status": "완료",
+  "fail": null,
+  "dest": "아래쪽 방",
+  "visited": [
+   "위쪽 방",
+   "아래쪽 방"
+  ],
+  "canceled": 0,
+  "arrived_s": 64.1,
+  "total_s": 97.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.1,
+  "total_s": 102.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.0,
+  "total_s": 102.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.8,
+  "total_s": 103.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.1,
+  "total_s": 102.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "room_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 39.5,
+  "total_s": 58.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 41.5,
+  "total_s": 60.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 43.0,
+  "total_s": 62.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 39.5,
+  "total_s": 58.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 41.0,
+  "total_s": 60.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 43.0,
+  "total_s": 62.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 39.5,
+  "total_s": 58.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 41.1,
+  "total_s": 60.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "up_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "D구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 43.0,
+  "total_s": 62.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 39.5,
+  "total_s": 58.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 4,
+  "arrived_s": 45.7,
+  "total_s": 65.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 4,
+  "arrived_s": 51.2,
+  "total_s": 70.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 39.5,
+  "total_s": 58.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 4,
+  "arrived_s": 46.0,
+  "total_s": 65.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 4,
+  "arrived_s": 55.9,
+  "total_s": 75.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 39.5,
+  "total_s": 58.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 4,
+  "arrived_s": 45.7,
+  "total_s": 65.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "round_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "B구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "B구역",
+  "visited": [
+   "B구역"
+  ],
+  "canceled": 4,
+  "arrived_s": 50.5,
+  "total_s": 69.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.0,
+  "total_s": 102.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.0,
+  "total_s": 102.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.0,
+  "total_s": 102.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "swap_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.8,
+  "total_s": 103.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "C구역",
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 72.8,
+  "total_s": 110.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "C구역",
+   "D구역"
+  ],
+  "canceled": 1,
+  "arrived_s": 74.3,
+  "total_s": 111.5,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "C구역",
+   "D구역"
+  ],
+  "canceled": 1,
+  "arrived_s": 74.8,
+  "total_s": 112.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "C구역",
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 72.8,
+  "total_s": 110.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "C구역",
+   "D구역"
+  ],
+  "canceled": 1,
+  "arrived_s": 74.2,
+  "total_s": 111.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "C구역",
+   "D구역"
+  ],
+  "canceled": 1,
+  "arrived_s": 74.9,
+  "total_s": 112.1,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "follow_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "실패",
+  "fail": "NO_MARKER",
+  "dest": "B구역",
+  "visited": [
+   "C구역",
+   "B구역"
+  ],
+  "canceled": 0,
+  "arrived_s": null,
+  "total_s": 117.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": false
+ },
+ {
+  "name": "follow_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "실패",
+  "fail": "NO_MARKER",
+  "dest": "B구역",
+  "visited": [
+   "C구역",
+   "B구역"
+  ],
+  "canceled": 1,
+  "arrived_s": null,
+  "total_s": 118.7,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": false
+ },
+ {
+  "name": "follow_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "실패",
+  "fail": "NO_MARKER",
+  "dest": "B구역",
+  "visited": [
+   "C구역",
+   "B구역"
+  ],
+  "canceled": 1,
+  "arrived_s": null,
+  "total_s": 119.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": false
+ },
+ {
+  "name": "blind_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.2,
+  "total_s": 102.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.2,
+  "total_s": 102.4,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.1,
+  "total_s": 102.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "blind_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.6,
+  "total_s": 102.8,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_12",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_12",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.1,
+  "total_s": 102.3,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_12",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.7,
+  "total_s": 102.9,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_13",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_13",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.0,
+  "total_s": 102.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_13",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.8,
+  "total_s": 103.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_14",
+  "zones": 4,
+  "when": "TO_LOAD",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 0,
+  "arrived_s": 62.4,
+  "total_s": 99.6,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_14",
+  "zones": 4,
+  "when": "LOADING",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.0,
+  "total_s": 102.2,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ },
+ {
+  "name": "twin_14",
+  "zones": 4,
+  "when": "TO_WORKER",
+  "called": "B구역",
+  "caller_at": "D구역",
+  "status": "완료",
+  "fail": null,
+  "dest": "D구역",
+  "visited": [
+   "D구역"
+  ],
+  "canceled": 2,
+  "arrived_s": 65.8,
+  "total_s": 103.0,
+  "wall_m": 0.261,
+  "thing_m": 0.28,
+  "ok": true
+ }
+]

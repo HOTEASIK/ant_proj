@@ -159,8 +159,19 @@ class Track:
     def __init__(self, t, xy, cov, look=None):
         self.x = np.array([*xy, 0, 0], float); self.P = np.zeros((4, 4)); self.P[:2, :2] = cov; self.P[2:, 2:] = np.eye(2)
         self.look, self.born, self.t, self.seen, self.hits, self.last, self.height, self.ray_only = look, t, t, t, 0, self.x[:2].copy(), None, False
+        self.feet, self.jumped = t, -math.inf                              # 발을 마지막으로 본 시각, 안 보이다가 다른 자리에서 이어진 마지막 시각
         self.boxes = {}                                                    # 카메라마다 마지막 상자와 시각
         self.covered_at = None                                             # 자재에 발이 가려지기 시작한 자리
+
+    def drift(self, t, c):
+        """발을 못 본 동안 위치가 벌어졌을 수 있는 거리 m."""
+        return c.walk * (t - self.feet) if t - self.feet > c.blink_s else 0.0
+
+    def back_in_view(self, o, c):
+        """화면 아래로 발이 잘려 있던 상자가 화면 안으로 돌아왔는지. 자재에 가려진 발은 실제보다 멀리 보이지만 이 발은 믿을 수 있다."""
+        b, t = self.boxes.get(o.cam.name, (None, 0))
+        return b is not None and o.foot_ok and self.covered_at is None and o.t - t <= c.blink_s and b[3] >= o.cam.h - c.bottom \
+            and self.drift(o.t, c) > 0 and self.same_box(o, c) > c.same_box and self.look is not None and look_distance(self.look, o.look) < c.look_max
 
     def predict(self, t, accel):
         dt, self.t = t - self.t, t
@@ -198,11 +209,13 @@ class Track:
             return small or np.linalg.norm(self.x[:2] - self.covered_at) < c.clear_side
         return small or (self.hits >= c.hits and not self.ray_only and o.t - self.seen < 0.35 and back > c.jump)                    # 한 번에 튀었다. 직전에 발을 봤을 때만 믿는다
 
-    def update(self, t, o, hidden=False, crowded=False):
+    def update(self, t, o, hidden=False, crowded=False, reset=False):
         self.ray_only = hidden or not o.foot_ok
+        if not self.ray_only:
+            self.feet = t
         if hidden and self.covered_at is None:
             self.covered_at = self.x[:2].copy()
-        elif self.covered_at is not None and not self.ray_only:              # 발이 다시 보인다. 그동안 못 잰 거리를 새로 잡는다
+        elif not self.ray_only and (self.covered_at is not None or reset):              # 발이 다시 보인다. 그동안 못 잰 거리를 새로 잡는다
             self.x[:2], self.P[:2, :2], self.covered_at = o.xy, o.cov, None
         xy, cov, look = o.xy, o.cov_ray if self.ray_only else o.cov, o.look if o.clean and not crowded else None
         if self.ray_only:                                                    # 거리는 알 수 없으니 그대로 두고 방향만 새로 맞춘다
@@ -228,7 +241,7 @@ class Status:
 
 class WorkerTracker:
     def __init__(self, cfg=None):
-        self.cfg, self.worker, self.others, self.state, self.reason, self.twin = cfg or Config(), None, [], 'UNSURE', '시작 전', False
+        self.cfg, self.worker, self.others, self.state, self.reason, self.twins = cfg or Config(), None, [], 'UNSURE', '시작 전', []
 
     def start(self, t, xy):
         """누가 작업자인지 처음 알려준다 (호출 위치나 표식)."""
@@ -240,7 +253,7 @@ class WorkerTracker:
         look = self.worker.look
         near = min((o for o in self.others if t - o.seen < 0.5), key=lambda o: np.linalg.norm(o.x[:2] - xy), default=None)
         if near is not None and np.linalg.norm(near.x[:2] - xy) < self.cfg.close:
-            self.others.remove(near); self.worker = near
+            self.others.remove(near); self.worker = near; self.twins = [k for k in self.twins if k is not near]
         else:
             self.start(t, xy); self.worker.look = look
         self.state, self.reason = 'OCCLUDED', '표식 확인'
@@ -267,9 +280,9 @@ class WorkerTracker:
             return obs
         owner = []                                                           # 상자마다, 방금까지 그 자리에 이어지던 사람
         for o in obs:
-            q = [(k.same_box(o, c), n) for n, k in enumerate(tracks) if k.hits >= c.hits and (k is not self.worker or not o.foot_ok or np.linalg.norm(o.xy - k.last) < c.slack)]     # 작업자는 바닥 위치까지 이어져야 한다
+            q = [(k.same_box(o, c), n) for n, k in enumerate(tracks) if k.hits >= c.hits and (k is not self.worker or not o.foot_ok or np.linalg.norm(o.xy - k.last) < c.slack + (k.drift(t, c) if k.back_in_view(o, c) else 0))]     # 작업자는 바닥 위치까지 이어져야 한다
             v, n = max(q, default=(0, 0)); owner.append(tracks[n] if v > c.same_box else None)
-        cost, hidden = np.full((len(tracks), len(obs)), 1e6), np.zeros((len(tracks), len(obs)), bool)
+        cost, hidden, back = np.full((len(tracks), len(obs)), 1e6), np.zeros((len(tracks), len(obs)), bool), np.zeros((len(tracks), len(obs)), bool)
         for i, k in enumerate(tracks):
             alone = t - k.seen <= c.blink_s and not self._near(k, c.alone)
             for j, o in enumerate(obs):
@@ -281,12 +294,13 @@ class WorkerTracker:
                 if look > (c.look_alone if alone and o.clean and o.foot_ok else c.look_max) and (o.clean or k is self.worker):
                     continue
                 taken = any(m is not k and t - m.seen <= c.rematch_s and np.linalg.norm(m.x[:2] - o.xy) < c.slack for m in [self.worker, *self.others])
-                hidden[i, j] = o.foot_ok and not taken and k.feet_hidden(o, c)                 # 그 자리에 이미 아는 사람이 있으면 그 사람이다
-                room = c.slack + c.speed * (t - k.seen) + (0.5 if k.covered_at is not None else 0)
+                back[i, j] = k is self.worker and owner[j] is k and k.back_in_view(o, c)
+                hidden[i, j] = o.foot_ok and not back[i, j] and not taken and k.feet_hidden(o, c)                 # 그 자리에 이미 아는 사람이 있으면 그 사람이다
+                room = c.slack + (k.drift(t, c) if back[i, j] else 0) + c.speed * (t - k.seen) + (0.5 if k.covered_at is not None else 0)
                 if o.foot_ok and not hidden[i, j] and k.hits >= c.hits and np.linalg.norm(o.xy - k.last) > room:
                     continue
                 d = k.distance2(o.xy, o.cov_hidden if hidden[i, j] else o.cov)
-                if d > c.gate:
+                if d > c.gate and not back[i, j]:
                     continue
                 cost[i, j] = d + c.look_weight * look + k.spread(o.cov_hidden if hidden[i, j] else o.cov)
             if (~hidden[i] & (cost[i] < 1e6)).any():                         # 정상으로 설명되는 상자가 있으면 "발이 가려졌다"는 설명은 버린다
@@ -294,8 +308,10 @@ class WorkerTracker:
         used = set()
         for i, j in zip(*linear_sum_assignment(cost)):
             if cost[i, j] < 1e6:
-                o = obs[j]; used.add(j)
-                tracks[i].update(t, o, hidden[i, j], tracks[i].look is not None and not (o.apart and tracks[i] is self.worker) and self._near(tracks[i], c.alone))      # 옆 사람의 옷이 상자에 섞이면 색을 배우지 않는다
+                o = obs[j]; used.add(j); k = tracks[i]
+                if t - k.seen > c.blink_s and np.linalg.norm(o.xy - k.last) > c.slack:
+                    k.jumped = t                                             # 끊긴 뒤 다른 자리에서 이어졌다. 정말 같은 사람인지 확실하지 않다
+                tracks[i].update(t, o, hidden[i, j], tracks[i].look is not None and not (o.apart and tracks[i] is self.worker) and self._near(tracks[i], c.alone), back[i, j])      # 옆 사람의 옷이 상자에 섞이면 색을 배우지 않는다
         return [o for j, o in enumerate(obs) if j not in used]
 
     def update(self, t, observations):
@@ -345,14 +361,18 @@ class WorkerTracker:
             if self.state != 'VISIBLE' and w.hits < c.hits:
                 return
             self.state, self.reason = 'VISIBLE', '보임'
-            self.twin |= bool(twins)                                         # 작업자와 동시에 보인 닮은 사람이 있었다
+            self.twins += [k for k in twins if k not in self.twins]          # 작업자와 동시에 보인 닮은 사람이 있었다
         else:
             self.state, self.reason = 'OCCLUDED', '가려짐'
             back = [k for k in twins if k.born > w.seen and np.linalg.norm(k.last - w.last) < self._reach(t)]
-            if back and (self.twin or len(back) > 1):
+            if back and (len(back) > 1 or any(self._could_be(k, back[0]) for k in self.twins)):
                 self.state, self.reason = 'UNSURE', '닮은 사람이 있어 구분할 수 없음'
             elif back:
                 self.others.remove(back[0]); self.worker = back[0]; self.state, self.reason = 'VISIBLE', '같은 옷으로 다시 찾음'
+
+    def _could_be(self, k, new):
+        """닮은 사람 k가 새로 나타난 new일 수 있는지. 작업자를 놓친 뒤로 줄곧 제자리에서 이어졌고 new와 떨어져 함께 보이면 아니다."""
+        return k.seen < new.seen - self.cfg.blink_s or k.jumped > self.worker.seen or np.linalg.norm(k.x[:2] - new.x[:2]) < self.cfg.alone
 
     def twin_near(self, twins):
         return any(np.linalg.norm(k.x[:2] - self.worker.x[:2]) < self.cfg.close and k.born < self.worker.seen for k in twins)

@@ -3,6 +3,9 @@
   ros2 launch real/mppi.launch.py map:=<map.yaml> namespace:=robot4        (또는 db:=<ant.db>)
 
   lock:=true          정지 잠금도 이 PC에서 켠다. 라즈베리 파이에서 켰으면 false로 둔다 (둘 다 켜면 안 됨)
+  obstacles:=lidar    장애물을 LiDAR로 본다 (기본)
+  obstacles:=depth    장애물을 깊이 카메라의 점(obstacle_cloud, obstacle_clear_cloud)으로 본다. 점을 만드는 노드를 먼저 켜야 한다.
+                      점이 안 오면 움직이지 않는다. LiDAR는 충돌 감시에만 남는다
   use_sim_time:=true  시뮬레이션일 때
 
 속도가 지나는 길: MPPI → cmd_vel_nav → 속도 제한 → cmd_vel_smoothed → 충돌 방지 → cmd_vel_checked → 정지 잠금 → cmd_vel
@@ -18,7 +21,7 @@ from launch_ros.descriptions import ParameterFile
 from nav2_common.launch import RewrittenYaml
 
 HERE = os.path.dirname(os.path.realpath(__file__))
-ARGUMENTS = {'map': '', 'db': '', 'namespace': 'robot4', 'use_sim_time': 'false', 'lock': 'false'}
+ARGUMENTS = {'map': '', 'db': '', 'namespace': 'robot4', 'use_sim_time': 'false', 'lock': 'false', 'obstacles': 'lidar'}
 NODES = [('nav2_controller', 'controller_server', True), ('nav2_planner', 'planner_server', False), ('nav2_behaviors', 'behavior_server', True),
          ('nav2_velocity_smoother', 'velocity_smoother', True), ('nav2_collision_monitor', 'collision_monitor', False), ('nav2_bt_navigator', 'bt_navigator', False)]
 
@@ -27,11 +30,15 @@ def launch_setup(context):
     args = {name: context.launch_configurations[name] for name in ARGUMENTS}
     namespace = args['namespace'].strip('/')
     sim_time = {'use_sim_time': args['use_sim_time'] == 'true'}
-    rewritten = RewrittenYaml(source_file=os.path.join(HERE, 'nav2_mppi.yaml'), root_key=namespace, convert_types=True,
-                              param_rewrites={'default_nav_to_pose_bt_xml': os.path.join(HERE, 'no_backup.xml')})
+    if args['obstacles'] not in ('lidar', 'depth'):
+        raise ValueError('obstacles는 lidar 또는 depth')
+    end = '_depth' if args['obstacles'] == 'depth' else ''
+    rewritten = RewrittenYaml(source_file=os.path.join(HERE, f'nav2_mppi{end}.yaml'), root_key=namespace, convert_types=True,
+                              param_rewrites={'default_nav_to_pose_bt_xml': os.path.join(HERE, f'no_backup{end}.xml')})
     params = ParameterFile(rewritten, allow_substs=True)
     remap = [('/tf', 'tf'), ('/tf_static', 'tf_static'),
-             (f'/{namespace}/global_costmap/scan', f'/{namespace}/scan'), (f'/{namespace}/local_costmap/scan', f'/{namespace}/scan')]
+             *[(f'/{namespace}/{where}_costmap/{topic}', f'/{namespace}/{topic}')
+               for where in ('global', 'local') for topic in ('scan', 'obstacle_cloud', 'obstacle_clear_cloud')]]
 
     # 지도와 위치 추정은 ant_solo의 것을 그대로 쓴다 (주행 노드는 끈다)
     localization = IncludeLaunchDescription(

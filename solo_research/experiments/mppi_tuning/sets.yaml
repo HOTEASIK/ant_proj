@@ -32,3 +32,9 @@ shim_slow_open: {vx_max: 0.15, wz_max: 0.5, open_loop: true}
 # 도착 방향 맞추기를 도착 기준(0.25 m) 안에서만 켠다. 0.5면 28 cm 앞에서 목표를 등지고 멈춘 일이 slow_open 10회 중 2회 있었다
 open_g: {open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25}
 slow_open_g: {vx_max: 0.15, wz_max: 0.5, open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25}
+# 60 cm 틈 앞에서 멈추는 문제. 0.15 m/s × 2.8초 = 0.42 m만 내다봐서 비용이 있는 구역(약 1.1 m)의 끝을 못 본다
+#   _p 경로 끝으로 끄는 힘을 두 배로, _t 내다보는 시간을 5.6초로 (0.84 m), _pt 둘 다
+open_g_p: {open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25, PathFollowCritic.cost_weight: 10.0}
+slow_open_g_p: {vx_max: 0.15, wz_max: 0.5, open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25, PathFollowCritic.cost_weight: 10.0}
+slow_open_g_t: {vx_max: 0.15, wz_max: 0.5, open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25, time_steps: 112}
+slow_open_g_pt: {vx_max: 0.15, wz_max: 0.5, open_loop: true, GoalAngleCritic.threshold_to_consider: 0.25, PathFollowCritic.cost_weight: 10.0, time_steps: 112}

@@ -18,21 +18,26 @@ from nav_msgs.msg import Odometry
 from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformListener, StaticTransformBroadcaster
 H = os.path.dirname(os.path.abspath(__file__)); MODE = sys.argv[1]
+# 왕복하는 두 자리 (x, y, 방향)
 P1, P2 = (0.7, 1.0, -math.pi / 2), (2.3, 7.6, math.pi / 2)
 LIMIT, NEAR, HOLD = 90., 0.10, 2.0      # 주행 제한 [s], 복구로 보는 오차 [m], 유지 시간 [s]
 rclpy.init(args=['--ros-args', '-r', '/tf:=tf', '-r', '/tf_static:=tf_static'])
 n = rclpy.create_node('trial', namespace='robot4', parameter_overrides=[Parameter('use_sim_time', value=True)])
 buf = Buffer(); tl = TransformListener(buf, n); stf = StaticTransformBroadcaster(n)
+# S: 콜백과 공유하는 상태 (gt 실제 자세, rows 실제와 추정을 짝지은 것, rec 복구 횟수). C: 만들어 둔 서비스 연결
 S = dict(gt=None, odom=None, pend=[], rows=[], scan=[], rec=0, last=0.); C = {}
 yaw = lambda q: math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y ** 2 + q.z ** 2))
 wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi
 sec = lambda t: t.sec + t.nanosec / 1e9
 p3 = lambda p: (p.position.x, p.position.y, yaw(p.orientation))
+# mul: 자세 a 위에 b를 더함. inv: 자세를 거꾸로
 mul = lambda a, b: (a[0] + b[0] * math.cos(a[2]) - b[1] * math.sin(a[2]), a[1] + b[0] * math.sin(a[2]) + b[1] * math.cos(a[2]), wrap(a[2] + b[2]))
 inv = lambda a: (-a[0] * math.cos(a[2]) - a[1] * math.sin(a[2]), a[0] * math.sin(a[2]) - a[1] * math.cos(a[2]), -a[2])
+# 가제보가 알려 주는 실제 자세. 0.1초에 하나만 남긴다
 def on_gt(m):
     S['gt'] = p3(m.pose.pose); t = sec(m.header.stamp)
     if t - S['last'] >= .1 or t < S['last']: S['last'] = t; S['pend'].append((t, m.header.stamp, S['gt']))
+# 가장 가까운 LiDAR 거리
 def on_scan(m):
     r = np.array(m.ranges); r = r[np.isfinite(r) & (r > .17)]
     if len(r): S['scan'].append((sec(m.header.stamp), float(r.min())))
@@ -44,6 +49,7 @@ now = lambda: n.get_clock().now().nanoseconds / 1e9
 def step():
     """메시지를 받고, 같은 시각의 실제 자세와 추정 자세(map → base_link)를 짝지어 rows에 모은다."""
     rclpy.spin_once(n, timeout_sec=.02)
+    # 추정 자세가 도착하도록 0.3초 기다렸다가 같은 시각끼리 짝짓는다
     while S['pend'] and now() - S['pend'][0][0] > .3:
         t, stamp, g = S['pend'][0]
         try: w = buf.lookup_transform('map', 'base_link', stamp).transform; e = (w.translation.x, w.translation.y, yaw(w.rotation))
@@ -51,15 +57,18 @@ def step():
             if now() - t < 1.5: break
             e = (np.nan,) * 3
         S['pend'].pop(0); S['rows'].append((t, *g, *e))
+# 시뮬레이션 시간으로 s초 기다린다
 def sim_wait(s):
     t, w = now(), time.time()
     while now() - t < s and time.time() - w < 10 * s + 5: step()
+# 서비스를 부르고 답을 기다린다. 답이 없으면 None
 def call(typ, name, q, to=5.):
     c = C.get(name) or C.setdefault(name, n.create_client(typ, name))
     ok = c.wait_for_service(5); f = c.call_async(q) if ok else None; e = time.time() + to
     while ok and not f.done() and time.time() < e: step()
     if ok and f.done(): return f.result()
     n.destroy_client(C.pop(name)); return None              # 바쁠 때 응답을 한 번 놓치면 그 연결로는 계속 안 오므로 새로 만든다
+# Nav2 노드를 준비 → 켜기 순서로 켠다
 def up(names, limit=70):
     left, e = list(names), time.time() + limit
     while left and time.time() < e:
@@ -70,6 +79,7 @@ def up(names, limit=70):
                 q = ChangeState.Request(); q.transition.id = 1 if s == 'unconfigured' else 3; call(ChangeState, x + '/change_state', q, 10); s = g()
             if s == 'active': left.remove(x)
     if left: sys.exit(f'켜지지 않음: {left}')
+# 가제보 서비스를 부른다 (물체 만들기, 옮기기)
 def gz(service, req, typ, rep='gz.msgs.Boolean'):
     for _ in range(4):
         r = subprocess.run(['gz', 'service', '-s', '/world/mdf_arena/' + service, '--reqtype', typ, '--reptype', rep, '--timeout', '3000', '--req', req], capture_output=True, text=True)
@@ -85,6 +95,7 @@ def init_pose(p):
     if MODE == 'slam': p = mul(inv(ALIGN), p); m.header.frame_id = 'slam_map'
     m.pose.pose.position.x, m.pose.pose.position.y = float(p[0]), float(p[1]); m.pose.pose.orientation.z, m.pose.pose.orientation.w = math.sin(p[2] / 2), math.cos(p[2] / 2)
     m.pose.covariance[0] = m.pose.covariance[7] = .25; m.pose.covariance[35] = .068; ip.publish(m)
+# 지금 추정한 자세
 def est():
     try: w = buf.lookup_transform('map', 'base_link', rclpy.time.Time()).transform; return (w.translation.x, w.translation.y, yaw(w.rotation))
     except Exception: return None
@@ -106,10 +117,12 @@ def drive(g):
     T = now() - t0; f = h.cancel_goal_async(); e = time.time() + 5
     while not r.done() and time.time() < e: step()
     return 'timeout', T
+# 여기서부터 실행. 먼저 실제 자세와 odom이 오는지 본다
 e = time.time() + 25
 while time.time() < e and not (S['gt'] and S['odom']): step()
 if not S['gt'] or not S['odom']: sys.exit('실제 자세나 odom이 오지 않음')
 
+# 지도 작성: 경기장을 한 바퀴 돌아 SLAM 지도를 만들고, 경기장 좌표와 맞추는 값을 저장한다
 if MODE == 'mapping':
     put('robot4/turtlebot4', *P2); sim_wait(2); up(['map_server'])
     T0 = mul(S['gt'], inv(S['odom'])); static(T0); sim_wait(1); up(['slam_toolbox']); sim_wait(3); up(NAV); assert nav.wait_for_server(20)
@@ -128,13 +141,16 @@ if MODE == 'mapping':
 WHEEL, BLOCK, OUT = sys.argv[2], int(sys.argv[3]), sys.argv[4]; MAXN = int(sys.argv[5]) if len(sys.argv) > 5 else 6
 ALIGN = tuple(json.load(open(H + '/map/align.json'))) if MODE == 'slam' else None
 D = os.path.expanduser('~/claude/arena_world/maps/mdf_arena/'); my = yaml.safe_load(open(D + 'map.yaml')); free = distance_transform_edt(np.array(Image.open(D + 'map.pgm'))[::-1] > 250) * my['resolution']
+# 그 자리에서 벽까지의 거리
 def room(x, y):
     i, j = int((x - my['origin'][0]) / my['resolution']), int((y - my['origin'][1]) / my['resolution'])
     return free[j, i] if 0 <= j < free.shape[0] and 0 <= i < free.shape[1] else 0
 exe = {'amcl': 'nav2_amcl/amcl', 'slam': 'localization_slam_toolbox_node'}[MODE]
+# 위치 추정 프로세스를 찾아 CPU를 잰다. GZ_PARTITION이 같은 것만 골라 다른 실험의 것과 섞지 않는다
 pid = [p for p in os.listdir('/proc') if p.isdigit() and os.path.exists(f'/proc/{p}/cmdline') and open(f'/proc/{p}/cmdline', 'rb').read().split(b'\0')[0].decode().endswith(exe) and b'GZ_PARTITION=' + os.environ['GZ_PARTITION'].encode() + b'\0' in open(f'/proc/{p}/environ', 'rb').read()]
 assert len(pid) == 1, f'위치 추정 프로세스 {pid}'
 cpu = lambda: sum(map(int, open(f'/proc/{pid[0]}/stat').read().rsplit(')', 1)[1].split()[11:13])) / os.sysconf('SC_CLK_TCK')
+# 상자 두 개를 만들어 경기장 밖에 둔다
 for k in (1, 2):
     gz('create', f'pose: {{position: {{x: {20 + 2 * k}, y: 0, z: 0.25}}}}, sdf: "<sdf version=\\"1.9\\"><model name=\\"box{k}\\"><static>false</static><link name=\\"l\\"><inertial><mass>40</mass><inertia><ixx>1.4</ixx><iyy>1.4</iyy><izz>1.1</izz></inertia></inertial><collision name=\\"c\\"><geometry><box><size>0.4 0.4 0.5</size></box></geometry></collision><visual name=\\"v\\"><geometry><box><size>0.4 0.4 0.5</size></box></geometry></visual></link></model></sdf>"', 'gz.msgs.EntityFactory')
 put('robot4/turtlebot4', *P2); sim_wait(2)
@@ -151,6 +167,7 @@ if os.environ.get('INIT_TEST'):                            # 초기 위치가 �
         g = S['gt']; S['rows'].clear(); t0 = now(); init_pose(w); sim_wait(3); a = np.array(S['rows'])
         print('준 위치', np.round(w, 2), '실제', np.round(g, 2), '추정(시각, x, y, 방향)', [tuple(np.round((r[0] - t0, *r[4:7]), 2).tolist()) for r in a[::3]], flush=True)
     sys.exit(0)
+# 상황 3개 × 방향 2개. 순서만 섞고, 조건은 (블록, 상황, 방향)으로 정해져 두 방식이 같다
 runs = [(c, d) for c in ('normal', 'wrong_init', 'boxes') for d in (0, 1)]
 order = np.random.default_rng([99, BLOCK, MODE == 'slam', WHEEL == 'wheel']).permutation(6)[:MAXN]
 for cond, d in (runs[i] for i in order):
@@ -158,6 +175,7 @@ for cond, d in (runs[i] for i in order):
     st = (A[0] + rng.uniform(-.1, .1), A[1] + rng.uniform(-.1, .1), A[2] + math.radians(rng.uniform(-10, 10)))
     bx = [(rng.uniform(.8, 1.2), rng.uniform(2.7, 3.3)), (rng.uniform(.8, 1.2), rng.uniform(6.0, 6.6))]      # 오른쪽으로 1.6 m 이상 남는다
     off = (0., 0., 0.)
+    # 처음 위치를 0.5 m, 30도 틀리게 준다. 벽 속은 피한다
     if cond == 'wrong_init':
         while True:
             a = rng.uniform(-math.pi, math.pi); off = (.5 * math.cos(a), .5 * math.sin(a), math.radians(30) * rng.choice([-1, 1]))
@@ -170,16 +188,20 @@ for cond, d in (runs[i] for i in order):
         if x and (math.dist(x[:2], w[:2]) < .3 or MODE == 'slam' and math.dist(x[:2], g[:2]) < .3): break      # SLAM은 받자마자 실제 위치로 고치기도 한다
         t_init = now(); init_pose(w)
     for c in ('global', 'local'): call(ClearEntireCostmap, f'{c}_costmap/clear_entirely_{c}_costmap', ClearEntireCostmap.Request())
+    # 달린다. 걸린 시간과 CPU를 함께 잰다
     sim_wait(1.); t_go = now(); w0, c0 = time.time(), cpu(); status, T = drive(B); W, cp = time.time() - w0, cpu() - c0; sim_wait(1.)
+    # err: 위치 오차 (m), ye: 방향 오차 (도)
     a = np.array(S['rows']); a = a[a[:, 0] >= t_init + .1]; err = np.hypot(a[:, 4] - a[:, 1], a[:, 5] - a[:, 2]); ye = np.degrees(np.abs((a[:, 6] - a[:, 3] + math.pi) % (2 * math.pi) - math.pi)); t = a[:, 0]
     good = err <= NEAR; rec = np.nan
     for i in np.flatnonzero(good):                          # 0.10 m 이하가 2초 이어진 첫 시각
         if t[-1] - t[i] >= HOLD and good[(t >= t[i]) & (t <= t[i] + HOLD)].all(): rec = t[i] - t_init; break
+    # 보통은 출발 뒤부터, 틀린 위치로 시작했으면 바로잡은 뒤부터 오차를 본다
     k = (t >= t_go) if cond != 'wrong_init' else (t >= max(t_go, t_init + rec)) if np.isfinite(rec) else t < 0
     q = lambda v, p: round(float(np.nanpercentile(v[k], p)), 4) if k.any() and np.isfinite(v[k]).any() else np.nan
     ge = math.dist(S['gt'][:2], B[:2]); sc = [r for s, r in S['scan'] if s >= t_go]
     row = dict(method=MODE, wheel=WHEEL, block=BLOCK, cond=cond, dir=d, status=status, time_s=round(T, 2), goal_err=round(ge, 3), final_err=round(float(err[-1]), 4), err50=q(err, 50), err95=q(err, 95), errmax=q(err, 100), yaw95=q(ye, 95),
                recover_s=round(float(rec), 2), missing=round(float(np.isnan(err).mean()), 3), min_scan=round(min(sc), 3) if sc else np.nan, nav_recov=S['rec'], cpu_pct=round(100 * cp / max(T, .1), 2), rtf=round(T / W, 2), load=round(os.getloadavg()[0], 1))
+    # 한 번 달릴 때마다 바로 저장한다. 중간에 끊겨도 앞의 결과가 남는다
     new = not os.path.exists(OUT)
     with open(OUT, 'a', newline='') as fh:
         wr = csv.DictWriter(fh, fieldnames=list(row))

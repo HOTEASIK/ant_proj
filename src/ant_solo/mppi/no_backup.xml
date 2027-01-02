@@ -1,0 +1,63 @@
+
+<!--
+  This Behavior Tree replans the global path periodically at 1 Hz and it also has
+  recovery actions specific to planning / control as well as general system issues.
+  This will be continuous if a kinematically valid planner is selected.
+-->
+<!-- 목표 하나를 받았을 때 무엇을 어떤 차례로 할지 적은 행동 트리. bt_navigator가 읽는다. -->
+<!-- Nav2 기본 트리에서 후진(BackUp)만 뺐다. 뒤쪽의 낮은 물체를 볼 센서가 없기 때문이다 (그래서 이름이 no_backup). -->
+<!-- no_backup.xml은 LiDAR 모드용이다. no_backup_depth.xml은 make_profiles.py가 이 파일로 만들며, 지도를 비울 때 로봇 둘레 1 m를 남기는 것만 다르다. -->
+<!-- 큰 흐름: 1초마다 경로를 새로 계산하며 따라간다. 실패하면 복구 동작을 하나씩 하고 다시 한다. 복구를 6번까지 한다. -->
+<root BTCPP_format="4" main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <!-- 첫째 자식(주행)이 실패하면 둘째 자식(복구)을 하고 다시 시도한다 -->
+    <RecoveryNode number_of_retries="6" name="NavigateRecovery">
+      <!-- 1. 주행: 아래를 차례로 한다. 따라가는 동안에도 앞의 경로 계산이 계속 돈다 -->
+      <PipelineSequence name="NavigateWithReplanning">
+        <!-- 쓸 Controller와 Planner의 이름. 따로 바꾸지 않으면 FollowPath(MPPI)와 GridBased(NavFn) -->
+        <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+        <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+        <!-- 경로를 1초에 한 번 새로 계산한다. 새 물체가 보이면 다음 계산에서 돌아가는 길이 나온다 -->
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+            <ComputePathToPose goal="{goal}" path="{path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}"/>
+            <Sequence>
+              <!-- 지도를 비우면 나아질 실패일 때만 전역 비용 지도를 비우고 한 번 더 계산한다 -->
+              <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+              <ClearEntireCostmap name="ClearGlobalCostmap-Context" service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <!-- 경로를 따라간다. 속도는 controller_server(MPPI)가 만든다 -->
+          <FollowPath path="{path}" controller_id="{selected_controller}" error_code_id="{follow_path_error_code}"/>
+          <Sequence>
+            <!-- 지도를 비우면 나아질 실패일 때만 지역 비용 지도를 비우고 한 번 더 따라간다 -->
+            <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+            <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+      </PipelineSequence>
+      <Sequence>
+        <!-- 2. 복구: 복구로 나아질 수 있는 실패인지 먼저 본다. 아니면 여기서 주행이 실패로 끝난다 -->
+        <Fallback>
+          <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+          <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+        </Fallback>
+        <!-- 그사이 새 목표가 오면 복구를 그만두고 바로 새 목표로 간다 -->
+        <ReactiveFallback name="RecoveryFallback">
+          <GoalUpdated/>
+          <!-- 부를 때마다 다음 것을 한다: 지도 비우기 → 제자리에서 90도 돌기 → 5초 기다리기 → 다시 처음 -->
+          <RoundRobin name="RecoveryActions">
+            <Sequence name="ClearingActions">
+              <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+              <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
+            </Sequence>
+            <Spin spin_dist="1.57" error_code_id="{spin_error_code}"/>
+            <Wait wait_duration="5.0"/>
+          </RoundRobin>
+        </ReactiveFallback>
+      </Sequence>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

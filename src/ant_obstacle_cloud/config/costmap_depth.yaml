@@ -1,5 +1,5 @@
 # 코스트맵의 obstacle_layer 에 넣을 내용. global_costmap 과 local_costmap 이 같고, robot4, robot5 가 같이 쓴다.
-# MPPI 의 real/nav2_mppi_depth.yaml 과 src/ant_solo 의 nav2_solo.yaml 에는 이미 들어 있다. 다른 설정에 붙일 때 쓴다.
+# MPPI 의 src/ant_solo/mppi/nav2_mppi_depth.yaml 과 src/ant_solo 의 nav2_solo.yaml 에는 이미 들어 있다. 다른 설정에 붙일 때 쓴다.
 # 토픽 이름은 launch 의 remap 으로 이어야 한다 (README 4번).
 obstacle_layer:
   plugin: nav2_costmap_2d::ObstacleLayer

@@ -77,12 +77,12 @@ PC에서 원본 뎁스(`oakd/stereo/image_raw`)는 열지 마세요. 약 10 MB/s
 
 코스트맵이 점을 받게 하는 방법입니다. 두 로봇이 같은 설정을 씁니다. 로봇 이름은 `namespace`로 정해집니다.
 
-### MPPI (`solo_research/experiments/mppi_tuning/real`)
+### MPPI (`src/ant_solo/mppi`)
 
 필요한 설정이 이미 들어 있습니다. 켤 때 `obstacles:=depth`를 넣습니다. 기본값은 `lidar`라서 빼면 이 점을 쓰지 않습니다.
 
 ```bash
-ros2 launch real/mppi.launch.py map:=<map.yaml> namespace:=robot4 obstacles:=depth
+ros2 launch ant_solo mppi.launch.py map:=<map.yaml> namespace:=robot4 obstacles:=depth
 ```
 
 ### `src/ant_solo`

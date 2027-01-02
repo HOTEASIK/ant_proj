@@ -3,6 +3,7 @@
 import copy, os, re, yaml
 H = os.path.dirname(os.path.abspath(__file__)); L = os.path.expanduser('~/.cache/navstudyP')
 T = os.path.expanduser('~/turtlebot4_ws/src/turtlebot4/turtlebot4_navigation/config/')
+# Smac Lattice가 쓰는 움직임 모음. 두 바퀴 로봇용
 SMAC = '/opt/ros/jazzy/share/nav2_smac_planner/sample_primitives/5cm_resolution/0.5m_turning_radius/diff/output.json'
 V, A, W, AW = 0.30, 0.5, 1.0, 1.5                      # 모든 Controller에 같은 한도 (m/s, m/s², rad/s, rad/s²)
 
@@ -18,6 +19,7 @@ PLANNERS = {
 MPPI_TUNE = {'MPPI_s1a5': (0.1, 0.5), 'MPPI_s2a5': (0.2, 0.5), 'MPPI_s1a30': (0.1, 3.0), 'MPPI_s2a30': (0.2, 3.0)}
 
 
+# 비교할 Controller들. 속도와 가감속 한도를 모두 같게 맞춘다
 def controllers(dwb, mppi):
     dwb = dict(dwb, max_vel_x=V, max_speed_xy=V, acc_lim_x=A, decel_lim_x=-A, max_vel_theta=W, acc_lim_theta=AW,
                decel_lim_theta=-AW, debug_trajectory_details=False)
@@ -56,14 +58,17 @@ def main():
     x, k = re.subn(r'\s*<BackUp [^>]*/>', '', x); assert k == 1, 'BackUp을 찾지 못함'
     with open(H + '/params/no_backup.xml', 'w') as fh: fh.write(x)
     d = copy.deepcopy(base); d['bt_navigator']['ros__parameters']['default_nav_to_pose_bt_xml'] = L + '/params/no_backup.xml'
+    # 본래 설정에서 DWB를, Nav2 예제에서 MPPI를 가져온다
     c = d['controller_server']['ros__parameters']; C = controllers(c.pop('FollowPath'), up['controller_server']['ros__parameters']['FollowPath'])
     c.update(controller_plugins=['FollowPath', *C], FollowPath=C['DWB'], **C)
+    # 속도 제한 노드의 한도도 같게 맞춘다
     d['velocity_smoother']['ros__parameters'].update(max_velocity=[V, 0., W], min_velocity=[-V, 0., -W], max_accel=[A, 0., AW], max_decel=[-A, 0., -AW])
     save(d, 'nav2.yaml')
     save({'/**': {'ros__parameters': yaml.safe_load(open(T + 'localization.yaml'))['amcl']['ros__parameters']}}, 'amcl.yaml')
     save(dict(world='mdf_arena', objects=[dict(name='robot3_parked', model='turtlebot4_parked', x=1.11, y=8.53, yaw=1.5708)],
               robots=[dict(name='robot4', type='real', x=2.53, y=8.53, yaw=1.5708, camera=dict(width=32, height=32, hz=1))]), 'scene.yaml')
     # 2) Planner 비교 (지도만 사용)
+    # 팽창 반경 두 가지로 Planner를 비교한다 (0.45 m, 1.00 m)
     for r, s in ((0.45, 4.0), (1.00, 2.0)):
         g = copy.deepcopy(base['global_costmap']); p = g['global_costmap']['ros__parameters']
         p['plugins'] = ['static_layer', 'inflation_layer']; p.pop('obstacle_layer', None)

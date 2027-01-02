@@ -1,2 +1,1 @@
-# rosbag이 모든 노드의 tf를 받게 한다 (경기장 월드에는 형식이 다른 발행자가 섞여 있다)
-/robot4/tf: {history: keep_last, depth: 200, reliability: reliable, durability: volatile}
+../../../../src/ant_solo/mppi/bag_qos.yaml

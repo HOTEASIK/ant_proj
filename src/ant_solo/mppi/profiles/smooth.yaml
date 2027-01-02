@@ -1,0 +1,25 @@
+# 부드럽게 (조정 묶음 base)
+# 점수 +1.11 (base +1.11). 기준은 고르는_기준.md
+# 시뮬레이션에서 고른 값이다. 실물에서는 아직 확인하지 않았다
+
+# 이름이 무엇이든 모든 노드에 맞는다. drive.py는 FollowPath 아래 값만 읽어 controller_server에 넣는다
+/**:
+  ros__parameters:
+    # MPPI: 무작위 궤적 2,000개를 미리 굴려 보고, 아래 Critic들이 벌점을 매겨, 벌점이 낮은 것에 무게를 두고 평균한다.
+    # 여기 값은 처음 값이다. drive.py가 출발 전에 profiles/의 값으로 일부를 덮어쓴다
+    FollowPath:
+      # 벌점: 도착 방향과 다른 궤적. 목표 가까이에서만 켜진다
+      GoalAngleCritic:
+        threshold_to_consider: 0.5              # 목표에서 이 거리 안에서만 켠다 (m). 0.5는 28 cm 앞에서 등지고 멈춘 일이 있어 robot 프로필은 0.25
+      # 벌점: 경로에서 옆으로 벗어난 궤적
+      PathAlignCritic:
+        # 경로 점을 이 개수만큼 앞까지 내다볼 때만 켜진다.
+        # 점 간격 0.025 m, 2.8초 앞을 보므로 0.15 m/s에서는 약 17개라 꺼져 있을 가능성이 크다 [계산]
+        offset_from_furthest: 20
+      # 벌점: 경로를 따라 앞으로 나아가지 않는 궤적. 로봇을 앞으로 끄는 힘이다
+      PathFollowCritic:
+        cost_weight: 5.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+      open_loop: false                          # true: 늦게 오는 odom 대신 마지막 명령에서 이어 계산한다. 헛도는 문제를 줄여 robot 프로필은 true
+      temperature: 0.3                          # 작을수록 가장 좋은 궤적에 집중하고, 클수록 여러 궤적을 고르게 섞는다
+      vx_max: 0.3                               # 최고 속도 (m/s). drive.py --speed 50이면 절반인 0.15로 달린다
+      wz_max: 1.0                               # 최고 회전 속도 (rad/s)

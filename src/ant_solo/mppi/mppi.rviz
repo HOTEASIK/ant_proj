@@ -1,0 +1,737 @@
+# view.launch.py가 여는 RViz 화면. 토픽 이름에 로봇 이름이 없어 켤 때 준 namespace(/robot4)로 이어진다.
+# ★ RViz에서 File > Save Config를 누르면 이 파일을 통째로 다시 써서 주석이 사라진다. 값은 남는다.
+#
+# 보이는 것 (Displays)
+#   Map, LaserScan          지도와 LiDAR 점. 둘이 겹쳐야 위치가 맞는 것이다. 겹치지 않으면 달리지 않는다
+#   Amcl Particle Swarm     위치 추정의 후보들. 좁게 모일수록 확신이 크다
+#   Global Planner 묶음     전역 비용 지도와 큰 길(Path)
+#   Controller 묶음         지역 비용 지도, 로봇 외곽. Trajectories(MPPI 궤적)는 nav2_mppi*.yaml의 visualize가 false라 비어 있다
+# 누르는 것 (Tools)
+#   2D Pose Estimate        로봇의 처음 위치를 넣는다. 달리는 중에는 누르지 않는다 (위치가 튄다)
+#   2D Goal Pose            ★ drive.py click이 켜져 있으면 찍는 즉시 그곳으로 달린다
+Panels:
+- Class: rviz_common/Displays
+  Help Height: 0
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /TF1/Frames1
+    - /TF1/Tree1
+    Splitter Ratio: 0.5833333134651184
+  Tree Height: 312
+- Class: rviz_common/Selection
+  Name: Selection
+- Class: rviz_common/Tool Properties
+  Expanded:
+  - /Publish Point1
+  Name: Tool Properties
+  Splitter Ratio: 0.5886790156364441
+- Class: rviz_common/Views
+  Expanded:
+  - /Current View1
+  Name: Views
+  Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Alpha: 0.5
+    Cell Size: 1
+    Class: rviz_default_plugins/Grid
+    Color: 160; 160; 164
+    Enabled: true
+    Line Style:
+      Line Width: 0.029999999329447746
+      Value: Lines
+    Name: Grid
+    Normal Cell Count: 0
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Plane: XY
+    Plane Cell Count: 10
+    Reference Frame: <Fixed Frame>
+    Value: true
+  - Alpha: 1
+    Class: rviz_default_plugins/RobotModel
+    Collision Enabled: false
+    Description File: ''
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: robot_description
+    Enabled: true
+    Links:
+      All Links Enabled: true
+      Expand Joint Details: false
+      Expand Link Details: false
+      Expand Tree: false
+      Link Tree Style: Links in Alphabetic Order
+      base_link:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      bump_front_center:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      bump_front_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      bump_front_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      bump_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      bump_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      bumper:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      button_1:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      button_2:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      button_power:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      cliff_front_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      cliff_front_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      cliff_side_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      cliff_side_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      front_caster_link:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      front_left_bottom_weight_block:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      front_left_top_weight_block:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      front_left_tower_standoff:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      front_right_bottom_weight_block:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      front_right_top_weight_block:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      front_right_tower_standoff:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      imu_link:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_front_center_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_front_center_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_front_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_front_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_intensity_side_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      ir_omni:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      left_wheel:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      mouse:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_camera_bracket:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      oakd_imu_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_left_camera_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_left_camera_optical_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_link:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      oakd_rgb_camera_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_rgb_camera_optical_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_right_camera_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      oakd_right_camera_optical_frame:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      rear_left_tower_standoff:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      rear_right_tower_standoff:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      right_wheel:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      rplidar_link:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      shell_link:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      tower_sensor_plate:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+        Value: true
+      wheel_drop_left:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+      wheel_drop_right:
+        Alpha: 1
+        Show Axes: false
+        Show Trail: false
+    Mass Properties:
+      Inertia: false
+      Mass: false
+    Name: RobotModel
+    TF Prefix: ''
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
+  - Class: rviz_default_plugins/TF
+    Enabled: false
+    Filter (blacklist): ''
+    Filter (whitelist): ''
+    Frame Timeout: 15
+    Frames:
+      All Enabled: false
+    Marker Scale: 1
+    Name: TF
+    Show Arrows: true
+    Show Axes: true
+    Show Names: false
+    Tree: {}
+    Update Interval: 0
+    Value: false
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
+      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/LaserScan
+    Color: 255; 255; 255
+    Color Transformer: Intensity
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 47
+    Min Color: 0; 0; 0
+    Min Intensity: 47
+    Name: LaserScan
+    Position Transformer: XYZ
+    Selectable: true
+    Size (Pixels): 3
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: scan
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
+      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz_default_plugins/PointCloud2
+    Color: 255; 255; 255
+    Color Transformer: ''
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 4096
+    Min Color: 0; 0; 0
+    Min Intensity: 0
+    Name: Bumper Hit
+    Position Transformer: ''
+    Selectable: true
+    Size (Pixels): 3
+    Size (m): 0.07999999821186066
+    Style: Spheres
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: mobile_base/sensors/bumper_pointcloud
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Binary representation: false
+    Binary threshold: 100
+    Class: rviz_default_plugins/Map
+    Color Scheme: map
+    Draw Behind: true
+    Enabled: true
+    Name: Map
+    Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: map
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: map_updates
+    Use Timestamp: false
+    Value: true
+  - Alpha: 1
+    Class: nav2_rviz_plugins/ParticleCloud
+    Color: 0; 180; 0
+    Enabled: true
+    Max Arrow Length: 0.30000001192092896
+    Min Arrow Length: 0.019999999552965164
+    Name: Amcl Particle Swarm
+    Shape: Arrow (Flat)
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: particle_cloud
+    Value: true
+  - Class: rviz_common/Group
+    Displays:
+    - Alpha: 0.30000001192092896
+      Binary representation: false
+      Binary threshold: 100
+      Class: rviz_default_plugins/Map
+      Color Scheme: costmap
+      Draw Behind: false
+      Enabled: true
+      Name: Global Costmap
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: global_costmap/costmap
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: global_costmap/costmap_updates
+      Use Timestamp: false
+      Value: true
+    - Alpha: 0.30000001192092896
+      Binary representation: false
+      Binary threshold: 100
+      Class: rviz_default_plugins/Map
+      Color Scheme: costmap
+      Draw Behind: false
+      Enabled: true
+      Name: Downsampled Costmap
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: downsampled_costmap
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: downsampled_costmap_updates
+      Use Timestamp: false
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 0; 0
+      Enabled: true
+      Head Diameter: 0.019999999552965164
+      Head Length: 0.019999999552965164
+      Length: 0.30000001192092896
+      Line Style: Lines
+      Line Width: 0.029999999329447746
+      Name: Path
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: Arrows
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.004999999888241291
+      Shaft Length: 0.019999999552965164
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: plan
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 125; 125; 125
+      Color Transformer: FlatColor
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: VoxelGrid
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.05000000074505806
+      Style: Boxes
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: global_costmap/voxel_marked_cloud
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/Polygon
+      Color: 25; 255; 0
+      Enabled: false
+      Name: Polygon
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: global_costmap/published_footprint
+      Value: false
+    Enabled: true
+    Name: Global Planner
+  - Class: rviz_common/Group
+    Displays:
+    - Alpha: 0.699999988079071
+      Binary representation: false
+      Binary threshold: 100
+      Class: rviz_default_plugins/Map
+      Color Scheme: costmap
+      Draw Behind: false
+      Enabled: true
+      Name: Local Costmap
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: local_costmap/costmap
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: local_costmap/costmap_updates
+      Use Timestamp: false
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 0; 12; 255
+      Enabled: true
+      Head Diameter: 0.30000001192092896
+      Head Length: 0.20000000298023224
+      Length: 0.30000001192092896
+      Line Style: Lines
+      Line Width: 0.029999999329447746
+      Name: Local Plan
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 85; 255
+      Pose Style: None
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.10000000149011612
+      Shaft Length: 0.10000000149011612
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: local_plan
+      Value: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: false
+      Name: Trajectories
+      Namespaces: {}
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: marker
+      Value: false
+    - Alpha: 1
+      Class: rviz_default_plugins/Polygon
+      Color: 25; 255; 0
+      Enabled: true
+      Name: Polygon
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: local_costmap/published_footprint
+      Value: true
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 255; 255
+      Color Transformer: RGB8
+      Decay Time: 0
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: VoxelGrid
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 3
+      Size (m): 0.009999999776482582
+      Style: Flat Squares
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: local_costmap/voxel_marked_cloud
+      Use Fixed Frame: true
+      Use rainbow: true
+      Value: true
+    Enabled: true
+    Name: Controller
+  - Class: rviz_default_plugins/MarkerArray
+    Enabled: true
+    Name: MarkerArray
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: waypoints
+    Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    # 화면의 기준 좌표계. map이 아니면 drive.py click이 목표를 무시한다
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  - Class: rviz_default_plugins/SetInitialPose
+    Covariance x: 0.25
+    Covariance y: 0.25
+    Covariance yaw: 0.06853891909122467
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: initialpose
+  - Class: rviz_default_plugins/PublishPoint
+    Single click: true
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: clicked_point
+  - Class: rviz_default_plugins/SetGoal
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      # 기본값 goal_pose가 아니다. Nav2로 바로 가지 않고 drive.py를 거쳐 정지 잠금과 기록이 빠지지 않게 한다
+      Value: drive_goal
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Angle: -1.5707963705062866
+      Class: rviz_default_plugins/TopDownOrtho
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Scale: 127.88431549072266
+      Target Frame: <Fixed Frame>
+      Value: TopDownOrtho (rviz_default_plugins)
+      X: -0.044467076659202576
+      Y: -0.38726311922073364
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: false
+  Height: 1011
+  Selection:
+    collapsed: false
+  Tool Properties:
+    collapsed: false
+  Views:
+    collapsed: true
+  Width: 1854
+  X: 66
+  Y: 32

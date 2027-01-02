@@ -14,8 +14,11 @@ import numpy as np
 from scipy.stats import t as student
 
 HERE = os.path.dirname(os.path.realpath(__file__))
+# 시험한 값 네 개. A~D는 표와 그림에서 쓰는 짧은 이름이다
 FACTORS = {'A': ('PathAlignCritic.offset_from_furthest', '경로 맞춤을 켜는 거리(점)'), 'B': ('open_loop', '속도를 자기 명령으로 봄'),
            'C': ('temperature', '좋은 궤적에 집중하는 정도'), 'D': ('PathFollowCritic.cost_weight', '앞으로 가려는 힘')}
+# 묶음마다 바꾼 값. 네 값의 16가지 조합 가운데 8가지만 달렸다 (부분 요인 실험).
+# 그래서 두 값이 함께 내는 효과는 둘씩 섞여 나온다 (AB와 CD 등)
 SETS = {'base': '', 'f_ad': 'AD', 'f_bd': 'BD', 'f_ab': 'AB', 'f_cd': 'CD', 'f_ac': 'AC', 'f_bc': 'BC', 'f_abcd': 'ABCD'}
 # 잰 값: (이름, 단위, 작을수록 좋은가)
 METRICS = {'time_s': ('걸린 시간', 's', True), 'min_gap': ('최소 거리', 'm', False), 'acc95': ('가감속', 'm/s²', True), 'wz_rough': ('회전 흔들림', '', True),
@@ -29,6 +32,7 @@ TIE = 0.25      # 점수 차이가 이보다 작으면 동점으로 보고 base,
 def load(name):
     with open(os.path.join(HERE, 'result', name + '.csv'), encoding='utf8') as page:
         rows = list(csv.DictReader(page))
+    # 기록을 다시 재는 일은 오래 걸리므로, 한 번 잰 것은 파일에 남겨 다시 쓴다
     cache = os.path.join(HERE, 'result', name + '_bag.json')
     known = json.load(open(cache, encoding='utf8')) if os.path.exists(cache) else {}
     import read_bag
@@ -64,17 +68,21 @@ def levels(rows):
 
 
 def regression(rows, y):
+    # 네 값의 효과 + 둘씩 섞인 효과 + 조건마다의 평균을 한 식에 넣는다
     """y = 조건별 평균 + 네 값의 효과 + 두 값이 함께 내는 효과(둘씩 섞임). 효과 = 바꾼 값 - 지금 값."""
     X = levels(rows)
     pair = np.column_stack([X[:, 0] * X[:, 1], X[:, 0] * X[:, 2], X[:, 0] * X[:, 3]])
     cell, n = cells(rows)
     M = np.column_stack([X, pair, np.eye(n)[cell]])
+    # 최소제곱으로 푼다. b가 효과의 절반이다 (값이 -1 → +1로 2만큼 바뀌므로)
     b, _, rank, _ = np.linalg.lstsq(M, y, rcond=None)
     left = y - M @ b
     free = len(y) - rank
     if rank < M.shape[1]:
         raise SystemExit('빠진 주행이 많아 효과를 가를 수 없음')
+    # 효과의 표준오차. 신뢰구간과 p를 여기서 구한다
     se = np.sqrt(left @ left / free * np.diag(np.linalg.inv(M.T @ M)))
+    # 설명력의 분모: 조건 평균만 뺐을 때 남는 차이
     inside = y - np.eye(n)[cell] @ np.linalg.lstsq(np.eye(n)[cell], y, rcond=None)[0]
     k = student.ppf(0.975, free)
     out = {name: dict(effect=2 * b[i], low=2 * (b[i] - k * se[i]), high=2 * (b[i] + k * se[i]), p=2 * student.sf(abs(b[i] / se[i]), free))
@@ -98,8 +106,10 @@ def good(rows, names):
     return Z * np.array([-1.0 if METRICS[k][2] else 1.0 for k in names])
 
 
+# PCA. 값들이 함께 움직이는 방향(축)과, 축마다 설명하는 비율을 낸다
 def pca(Z):
     _, s, V = np.linalg.svd(Z - Z.mean(0), full_matrices=False)
+    # 축의 부호는 아무렇게나 나오므로, 가장 큰 값이 +가 되게 맞춘다
     V = V * np.sign(V[np.arange(len(V)), np.abs(V).argmax(1)])[:, None]
     return V, s ** 2 / (s ** 2).sum()
 
@@ -110,6 +120,7 @@ def gate(rows):
     arrived = {c: np.mean([r['success'] == '1' for r in R]) if R else 0 for c, R in of.items()}
     out = {}
     for c, R in of.items():
+        # 충돌이 한 번이라도 있거나 base보다 덜 도착하면 점수와 상관없이 뺀다
         hit = sum(r['collision'] == '1' for r in R)
         if hit:
             out[c] = f'충돌 {hit}회'
@@ -121,11 +132,14 @@ def gate(rows):
 def choose(rows):
     """용도별 점수(묶음의 평균)와 고른 것"""
     names = list(METRICS)
+    # 묶음의 점수 = 표준화한 값 × 용도별 무게의 합
     Z, who, bad = good(rows, names), np.array([r['controller'] for r in rows]), gate(rows)
     score = {case: {c: float((Z[who == c].mean(0) * np.array([w.get(k, 0) for k in names])).sum()) for c in SETS} for case, (_, w) in CASES.items()}
     pick = {}
     for case, value in score.items():
+        # 안전 문턱을 통과한 것만 남긴다. 하나도 없으면 base로 돌아간다
         left = {c: v for c, v in value.items() if c not in bad} or {'base': value['base']}
+        # 1등과 차이가 TIE보다 작으면 동점. 그 가운데 바꾼 값이 가장 적은 것을 고른다
         close = [c for c in left if max(left.values()) - left[c] < TIE]
         pick[case] = min(close, key=lambda c: (len(SETS[c]), -left[c]))
     return score, pick, bad
@@ -134,8 +148,10 @@ def choose(rows):
 def report(name):
     rows = load(name)
     names = list(METRICS)
+    # 도착한 주행만 회귀와 PCA에 쓴다. 실패한 주행은 시간 같은 값을 견줄 수 없다
     done = [r for r in rows if r['success'] == '1']
     fits = {k: regression(done, matrix(done, [k])[:, 0]) for k in names}
+    # 값 7개 × 요인 4개 = 28번 시험하므로 p를 함께 고친다
     fixed = holm(np.array([fits[k][0][f]['p'] for k in names for f in FACTORS])).reshape(len(names), -1)
     V, share = pca(good(done, names))
     score, pick, bad = choose(rows)
@@ -171,6 +187,7 @@ def report(name):
     plot(name, fits, fixed, V, share, done, pick)
 
 
+# 왼쪽: 값을 바꾸면 얼마나 달라지나 (열지도). 오른쪽: 묶음의 성격 (PCA 축 1, 2)
 def plot(name, fits, fixed, V, share, rows, pick):
     import matplotlib
     matplotlib.use('Agg')

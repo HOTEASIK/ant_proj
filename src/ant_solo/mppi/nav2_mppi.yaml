@@ -1,0 +1,339 @@
+# make_profiles.py가 만든다. 직접 고치지 않는다. MPPI 값을 바꾸려면 profiles/의 파일을 쓴다
+
+# 복구 동작. 길이 막혔을 때 행동 트리(no_backup*.xml)가 부른다. 뒤쪽을 볼 센서가 없어 후진은 뺐다
+behavior_server:
+  ros__parameters:
+    behavior_plugins:                           # 쓸 수 있는 복구 동작: 돌기, 기다리기
+    - spin
+    - wait
+    cycle_frequency: 10.0                       # 복구 동작의 명령 주기 (Hz)
+    enable_stamped_cmd_vel: true                # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+    global_costmap_topic: global_costmap/costmap_raw
+    global_footprint_topic: global_costmap/published_footprint
+    global_frame: map                           # 이 노드가 계산할 때 쓰는 기준 좌표계
+    local_costmap_topic: local_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    local_frame: odom
+    max_rotational_vel: 1.0                     # 제자리 돌기의 최고 속도 (rad/s)
+    min_rotational_vel: 0.4                     # 제자리 돌기의 최저 속도 (rad/s)
+    robot_base_frame: base_link                 # 로봇 중심 좌표계
+    rotational_acc_lim: 3.2                     # 제자리 돌기의 가속 한계 (rad/s²)
+    simulate_ahead_time: 2.0                    # 이만큼 앞까지 미리 돌려 보고 부딪히면 멈춘다 (초)
+    spin:
+      plugin: nav2_behaviors::Spin
+    transform_tolerance: 0.1                    # 좌표 변환(tf)이 이만큼 늦어도 쓴다 (초)
+    wait:
+      plugin: nav2_behaviors::Wait
+
+# 목표(navigate_to_pose)를 받아 "경로 계산 → 따라가기 → 막히면 복구"의 순서를 지휘한다
+bt_navigator:
+  ros__parameters:
+    action_server_result_timeout: 900.0         # 끝난 목표의 결과를 보관하는 시간 (초)
+    bt_loop_duration: 10                        # 행동 트리를 도는 주기 (ms)
+    default_nav_to_pose_bt_xml: ''              # 비워 둔다. mppi.launch.py가 no_backup*.xml의 위치를 넣는다
+    default_server_timeout: 20                  # 다른 노드에 보낸 요청의 답을 기다리는 시간 (ms)
+    enable_stamped_cmd_vel: true                # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+    error_code_names:                           # 행동 트리가 실패 원인을 적어 두는 칸의 이름
+    - compute_path_error_code
+    - follow_path_error_code
+    global_frame: map                           # 이 노드가 계산할 때 쓰는 기준 좌표계
+    navigate_to_pose:
+      plugin: nav2_bt_navigator::NavigateToPoseNavigator
+    navigators:                                 # 받는 일의 종류. 목표 하나로 가기만 쓴다
+    - navigate_to_pose
+    odom_topic: odom                            # 바퀴로 잰 위치와 속도
+    robot_base_frame: base_link                 # 로봇 중심 좌표계
+    wait_for_service_timeout: 1000              # 켤 때 다른 노드의 서비스를 기다리는 시간 (ms)
+
+# 충돌 방지. MPPI와 따로 센서를 직접 보고, 부딪히기 전에 속도를 줄인다. cmd_vel_smoothed → cmd_vel_checked
+collision_monitor:
+  ros__parameters:
+    # LiDAR로 보는 충돌 감시. 지금 속도로 가면 몇 초 뒤 닿는지 계산해, 정한 시간보다 짧으면 그만큼 느리게 한다
+    FootprintApproach:
+      action_type: approach                     # approach: 닿기까지 남은 시간을 지키도록 속도를 줄인다
+      enabled: true
+      footprint_topic: local_costmap/published_footprint  # 로봇의 지금 외곽선을 받는 토픽
+      min_points: 6                             # 점이 이 개수 이상 닿아야 물체로 본다 (헛점 거르기)
+      simulation_time_step: 0.1                 # 앞일을 계산하는 시간 간격 (초)
+      time_before_collision: 1.2                # 부딪히기 이 시간 전부터 느려진다 (초)
+      type: polygon
+      visualize: false                          # RViz용 그림을 보내지 않는다 (부하를 줄인다)
+    base_frame_id: base_link
+    base_shift_correction: true                 # 센서를 잰 뒤 로봇이 움직인 만큼 점을 옮긴다. 정확한 대신 odom을 기다려 명령이 늦어진다 (실물 52~142 ms)
+    cmd_vel_in_topic: cmd_vel_smoothed          # 받는 속도
+    cmd_vel_out_topic: cmd_vel_checked          # 내보내는 속도. 바퀴가 아니라 정지 잠금(safety_lock)으로 간다
+    enable_stamped_cmd_vel: true                # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+    observation_sources:                        # 쓰는 센서. drive.py의 "설정:" 줄에서 확인한다
+    - scan
+    odom_frame_id: odom
+    polygons:                                   # 켜 둘 감시 목록
+    - FootprintApproach
+    # 센서 1: LiDAR
+    scan:
+      enabled: true
+      topic: scan
+      type: scan
+    source_timeout: 1.0                         # 센서가 이만큼 끊기면 멈춘다 (초)
+    state_topic: collision_monitor_state        # 지금 속도를 줄이는 중인지 알리는 토픽
+    stop_pub_timeout: 2.0                       # 멈춘 뒤 0을 계속 보내는 시간 (초)
+    transform_tolerance: 0.2                    # 좌표 변환(tf)이 이만큼 늦어도 쓴다 (초)
+
+# 경로를 따라가는 속도를 만든다. 초당 20번, MPPI 사용. 결과는 cmd_vel_nav로 나간다
+controller_server:
+  ros__parameters:
+    # MPPI: 무작위 궤적 2,000개를 미리 굴려 보고, 아래 Critic들이 벌점을 매겨, 벌점이 낮은 것에 무게를 두고 평균한다.
+    # 여기 값은 처음 값이다. drive.py가 출발 전에 profiles/의 값으로 일부를 덮어쓴다
+    FollowPath:
+      # 벌점: 속도 한계를 넘는 궤적
+      ConstraintCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 4.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+      # 벌점: 장애물에 가깝거나 부딪히는 궤적. 비용 지도의 값을 읽는다
+      CostCritic:
+        collision_cost: 1000000.0               # 부딪히는 궤적의 벌점. 사실상 고르지 않게 한다
+        consider_footprint: false               # false: 로봇을 원으로 보고 중심의 비용만 읽는다 (빠르다)
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 3.81                       # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        critical_cost: 300.0                    # 벽에 닿기 직전인 궤적의 벌점
+        enabled: true
+        near_collision_cost: 253                # 비용 지도의 값이 이 이상이면 닿기 직전으로 본다 (최대 254)
+        near_goal_distance: 1.0                 # 목표에서 이 거리 안이면 장애물을 멀리하려는 벌점을 줄인다 (m). 벽 옆 목표에도 가기 위해서다
+        trajectory_point_step: 2                # 궤적의 점을 몇 개마다 하나씩 검사하나
+      # 벌점: 도착 방향과 다른 궤적. 목표 가까이에서만 켜진다
+      GoalAngleCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 3.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+        threshold_to_consider: 0.5              # 목표에서 이 거리 안에서만 켠다 (m). 0.5는 28 cm 앞에서 등지고 멈춘 일이 있어 robot 프로필은 0.25
+      # 벌점: 목표에서 먼 궤적. 목표 가까이에서만 켜진다
+      GoalCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 5.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+        threshold_to_consider: 1.4              # 목표에서 이 거리 안에서만 켠다 (m)
+      # 벌점: 경로에서 옆으로 벗어난 궤적
+      PathAlignCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 14.0                       # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+        max_path_occupancy_ratio: 0.05          # 경로의 이 비율보다 많이 막혔으면 끈다. 막힌 경로에 붙지 않고 피하게 한다
+        # 경로 점을 이 개수만큼 앞까지 내다볼 때만 켜진다.
+        # 점 간격 0.025 m, 2.8초 앞을 보므로 0.15 m/s에서는 약 17개라 꺼져 있을 가능성이 크다 [계산]
+        offset_from_furthest: 20
+        threshold_to_consider: 0.5              # 목표에서 이 거리 안이면 끈다 (m)
+        trajectory_point_step: 4                # 궤적의 점을 몇 개마다 하나씩 검사하나
+        use_path_orientations: false            # false: 경로 점의 방향은 보지 않고 위치만 본다
+      # 벌점: 경로가 있는 쪽을 보지 않는 궤적
+      PathAngleCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 2.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+        max_angle_to_furthest: 1.0              # 경로 쪽과 이 각도보다 더 틀어졌을 때 켜진다 (rad)
+        mode: 0                                 # 0: 앞으로 가는 것을 선호
+        offset_from_furthest: 4                 # 가장 멀리 닿은 점보다 이만큼 더 앞의 점을 바라보게 한다
+        threshold_to_consider: 0.5              # 목표에서 이 거리 안이면 끈다 (m)
+      # 벌점: 경로를 따라 앞으로 나아가지 않는 궤적. 로봇을 앞으로 끄는 힘이다
+      PathFollowCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 5.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+        offset_from_furthest: 5                 # 가장 멀리 닿은 점보다 이만큼 더 앞의 점으로 끌어당긴다
+        threshold_to_consider: 1.4              # 목표에서 이 거리 안이면 끄고 GoalCritic에 넘긴다 (m)
+      # 벌점: 뒤로 가는 궤적
+      PreferForwardCritic:
+        cost_power: 1                           # 벌점에 거듭제곱할 수. 1이면 그대로
+        cost_weight: 5.0                        # 벌점의 무게. 클수록 이 기준을 중요하게 본다
+        enabled: true
+        threshold_to_consider: 0.5              # 목표에서 이 거리 안이면 끈다 (m)
+      ax_max: 0.5                               # 앞으로 가속 한계 (m/s²)
+      ax_min: -0.5                              # 감속 한계 (m/s²)
+      az_max: 1.5                               # 회전 가속 한계 (rad/s²)
+      batch_size: 2000                          # 한 번에 만들어 보는 궤적 수
+      critics:                                  # 쓰는 벌점 목록. 각각의 값은 위에 있다
+      - ConstraintCritic
+      - CostCritic
+      - GoalCritic
+      - GoalAngleCritic
+      - PathAlignCritic
+      - PathFollowCritic
+      - PathAngleCritic
+      - PreferForwardCritic
+      gamma: 0.015                              # 부드러움과 벌점 사이의 균형. 바꿀 일이 거의 없다 [공식]
+      iteration_count: 1                        # 한 번의 계산에서 되풀이하는 수. 1로 두고 궤적 수를 늘리는 편이 낫다 [공식]
+      model_dt: 0.05                            # 궤적의 시간 간격 (초). 제어 주기(20 Hz)와 같게 둔다
+      motion_model: DiffDrive                   # 바퀴 두 개로 굴러가는 로봇
+      open_loop: false                          # true: 늦게 오는 odom 대신 마지막 명령에서 이어 계산한다. 헛도는 문제를 줄여 robot 프로필은 true
+      plugin: nav2_mppi_controller::MPPIController
+      prune_distance: 1.7                       # 경로를 이 길이만큼만 잘라서 본다 (m)
+      regenerate_noises: true                   # 매번 새 무작위 값으로 궤적을 만든다
+      temperature: 0.3                          # 작을수록 가장 좋은 궤적에 집중하고, 클수록 여러 궤적을 고르게 섞는다
+      time_steps: 56                            # 궤적의 점 수. 56 × 0.05초 = 2.8초 앞까지 본다
+      transform_tolerance: 0.1                  # 좌표 변환(tf)이 이만큼 늦어도 쓴다 (초)
+      visualize: false                          # RViz용 그림을 보내지 않는다 (부하를 줄인다)
+      vx_max: 0.3                               # 최고 속도 (m/s). drive.py --speed 50이면 절반인 0.15로 달린다
+      vx_min: 0.0                               # 0이라 후진하지 않는다
+      vx_std: 0.2                               # 속도를 무작위로 흔드는 폭 (m/s). 0.1에서는 0.16 m/s밖에 못 내 0.2로 올렸다 [시뮬레이션]
+      vy_max: 0.0                               # 옆 방향. 지우지 않는다. 지우면 기본값 0.5가 들어가 속도 한계 벌점이 달라진다
+      wz_max: 1.0                               # 최고 회전 속도 (rad/s)
+      wz_std: 0.4                               # 회전을 무작위로 흔드는 폭 (rad/s)
+    controller_frequency: 20.0                  # 속도를 새로 계산하는 주기 (Hz)
+    controller_plugins:
+    - FollowPath
+    enable_stamped_cmd_vel: true                # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+    failure_tolerance: 0.3                      # 계산 실패가 이만큼 이어져야 실패로 본다 (초)
+    # 도착 판정. 거리와 방향이 모두 들어와야 한다
+    general_goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      stateful: true                            # 한 번 거리 안에 들어오면, 도는 동안 조금 벗어나도 다시 재지 않는다
+      xy_goal_tolerance: 0.25                   # 목표에서 이 거리 안이면 도착 (m)
+      yaw_goal_tolerance: 0.25                  # 방향이 이만큼 안이면 도착 (rad, 약 14도)
+    goal_checker_plugins:
+    - general_goal_checker
+    min_theta_velocity_threshold: 0.001         # 이보다 느린 회전은 0으로 본다 (rad/s)
+    min_x_velocity_threshold: 0.001             # 이보다 느린 속도는 0으로 본다 (m/s)
+    min_y_velocity_threshold: 0.5               # 옆 방향. 이보다 느리면 0으로 본다 (m/s)
+    # 갇혔는지 판정. 정한 시간 안에 정한 거리를 못 가면 실패로 보고 복구로 넘어간다
+    progress_checker:
+      movement_time_allowance: 10.0             # 이 시간 안에 (초)
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.5             # 이만큼은 움직여야 한다 (m)
+    progress_checker_plugins:
+    - progress_checker
+    use_realtime_priority: false                # 운영체제의 실시간 우선순위를 쓰지 않는다
+
+# 전역 비용 지도: 경기장 전체. 큰 길(경로)을 계산할 때 쓴다
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      always_send_full_costmap: true            # 바뀐 곳만이 아니라 지도 전체를 보낸다
+      enable_stamped_cmd_vel: true              # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+      footprint: '[[ 0.189,  0.000], [ 0.134, -0.134], [ 0.000, -0.189], [-0.134, -0.134], [-0.189,  0.000], [-0.134,  0.134], [ 0.000,  0.189], [ 0.134,  0.134]]'  # 로봇 외곽. 반경 0.189 m인 팔각형 (m)
+      global_frame: map                         # 이 노드가 계산할 때 쓰는 기준 좌표계
+      # 층 3: 물체 둘레에 비용을 둘러 떨어져 다니게 한다
+      inflation_layer:
+        cost_scaling_factor: 4.0                # 클수록 물체에서 멀어질 때 비용이 빨리 줄어든다
+        inflation_radius: 0.45                  # 물체에서 이 거리까지 비용을 준다 (m). launch의 inflation으로 두 지도를 함께 바꾼다. 0.38을 시험하는 중
+        plugin: nav2_costmap_2d::InflationLayer
+      # 층 2: 센서로 본 물체. 높이를 층으로 나누는 VoxelLayer는 쓰지 않는다 (실물에서 유령 장애물이 남았다)
+      obstacle_layer:
+        enabled: true
+        min_obstacle_height: -2.0               # 아주 낮게 둔다. 실물 odom의 높이가 변해도 장애물을 버리지 않기 위해서다 (m)
+        observation_sources: scan               # 쓰는 센서 이름. 각각의 값은 이 묶음 안에 있다
+        plugin: nav2_costmap_2d::ObstacleLayer
+        # LiDAR 한 줄기가 물체를 표시하고, 지나간 자리는 지운다
+        scan:
+          clearing: true                        # 센서가 지나간 빈 자리를 지우는 데 쓰나
+          data_type: LaserScan
+          marking: true                         # 물체를 표시하는 데 쓰나
+          max_obstacle_height: 2.0              # 이보다 높은 점은 버린다 (m)
+          min_obstacle_height: -2.0             # 아주 낮게 둔다. 실물 odom의 높이가 변해도 장애물을 버리지 않기 위해서다 (m)
+          obstacle_max_range: 2.5               # 이 거리 안의 물체만 표시한다 (m)
+          obstacle_min_range: 0.0               # 이보다 가까운 점은 표시하지 않는다 (m)
+          raytrace_max_range: 3.0               # 이 거리까지만 지운다 (m)
+          raytrace_min_range: 0.0               # 이보다 가까운 곳은 지우지 않는다 (m)
+          topic: scan
+      plugins:                                  # 겹치는 순서. 위에서 아래로
+      - static_layer
+      - obstacle_layer
+      - inflation_layer
+      publish_frequency: 1.0                    # 지도를 내보내는 주기 (Hz). RViz와 기록용
+      resolution: 0.06                          # 한 칸의 크기 (m)
+      robot_base_frame: base_link               # 로봇 중심 좌표계
+      # 층 1: 저장된 지도의 벽
+      static_layer:
+        map_subscribe_transient_local: true     # 늦게 켜져도 마지막 지도를 받는다
+        plugin: nav2_costmap_2d::StaticLayer
+      track_unknown_space: true                 # 모르는 곳을 빈 곳과 구분한다
+      update_frequency: 1.0                     # 지도를 새로 계산하는 주기 (Hz)
+
+# 지역 비용 지도: 로봇 둘레 3 × 3 m. MPPI가 눈앞의 장애물을 피할 때 쓴다
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      always_send_full_costmap: true            # 바뀐 곳만이 아니라 지도 전체를 보낸다
+      enable_stamped_cmd_vel: true              # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+      footprint: '[[ 0.189,  0.000], [ 0.134, -0.134], [ 0.000, -0.189], [-0.134, -0.134], [-0.189,  0.000], [-0.134,  0.134], [ 0.000,  0.189], [ 0.134,  0.134]]'  # 로봇 외곽. 반경 0.189 m인 팔각형 (m)
+      global_frame: odom                        # 이 노드가 계산할 때 쓰는 기준 좌표계
+      height: 3                                 # 세로 크기 (m)
+      # 층 3: 물체 둘레에 비용을 둘러 떨어져 다니게 한다
+      inflation_layer:
+        cost_scaling_factor: 4.0                # 클수록 물체에서 멀어질 때 비용이 빨리 줄어든다
+        inflation_radius: 0.45                  # 물체에서 이 거리까지 비용을 준다 (m). launch의 inflation으로 두 지도를 함께 바꾼다. 0.38을 시험하는 중
+        plugin: nav2_costmap_2d::InflationLayer
+      # 층 2: 센서로 본 물체. 높이를 층으로 나누는 VoxelLayer는 쓰지 않는다 (실물에서 유령 장애물이 남았다)
+      obstacle_layer:
+        enabled: true
+        min_obstacle_height: -2.0               # 아주 낮게 둔다. 실물 odom의 높이가 변해도 장애물을 버리지 않기 위해서다 (m)
+        observation_sources: scan               # 쓰는 센서 이름. 각각의 값은 이 묶음 안에 있다
+        plugin: nav2_costmap_2d::ObstacleLayer
+        # LiDAR 한 줄기가 물체를 표시하고, 지나간 자리는 지운다
+        scan:
+          clearing: true                        # 센서가 지나간 빈 자리를 지우는 데 쓰나
+          data_type: LaserScan
+          marking: true                         # 물체를 표시하는 데 쓰나
+          max_obstacle_height: 2.0              # 이보다 높은 점은 버린다 (m)
+          min_obstacle_height: -2.0             # 아주 낮게 둔다. 실물 odom의 높이가 변해도 장애물을 버리지 않기 위해서다 (m)
+          obstacle_max_range: 2.5               # 이 거리 안의 물체만 표시한다 (m)
+          obstacle_min_range: 0.0               # 이보다 가까운 점은 표시하지 않는다 (m)
+          raytrace_max_range: 3.0               # 이 거리까지만 지운다 (m)
+          raytrace_min_range: 0.0               # 이보다 가까운 곳은 지우지 않는다 (m)
+          topic: scan
+      plugins:                                  # 겹치는 순서. 위에서 아래로
+      - static_layer
+      - obstacle_layer
+      - inflation_layer
+      publish_frequency: 2.0                    # 지도를 내보내는 주기 (Hz). RViz와 기록용
+      resolution: 0.06                          # 한 칸의 크기 (m)
+      robot_base_frame: base_link               # 로봇 중심 좌표계
+      rolling_window: true                      # 로봇을 따라 지도가 움직인다
+      # 층 1: 저장된 지도의 벽
+      static_layer:
+        map_subscribe_transient_local: true     # 늦게 켜져도 마지막 지도를 받는다
+        plugin: nav2_costmap_2d::StaticLayer
+      update_frequency: 5.0                     # 지도를 새로 계산하는 주기 (Hz)
+      width: 3                                  # 가로 크기 (m)
+
+# 지도에서 목표까지의 큰 길을 계산한다. 행동 트리가 1초마다 다시 부른다
+planner_server:
+  ros__parameters:
+    # NavFn: 비용이 가장 적은 길을 찾는다
+    GridBased:
+      allow_unknown: true                       # 모르는 곳도 지나갈 수 있다고 본다
+      plugin: nav2_navfn_planner::NavfnPlanner
+      tolerance: 0.5                            # 목표에 못 가면 이 거리 안의 다른 점으로 간다 (m)
+      use_astar: false                          # false: Dijkstra. 비교에서 A*보다 여유가 조금 커서 유지했다
+    enable_stamped_cmd_vel: true                # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+    planner_plugins:
+    - GridBased
+
+# 속도 제한. 급출발과 급정지를 막는다. cmd_vel_nav → cmd_vel_smoothed.
+# 목록의 순서는 [앞뒤 m/s, 옆 m/s, 회전 rad/s]이다
+velocity_smoother:
+  ros__parameters:
+    deadband_velocity:                          # 이보다 작은 속도는 0으로 보낸다
+    - 0.0
+    - 0.0
+    - 0.0
+    enable_stamped_cmd_vel: true                # 속도를 시각이 붙은 TwistStamped로 주고받는다 (로봇이 이 형식을 쓴다)
+    feedback: OPEN_LOOP                         # OPEN_LOOP: odom이 아니라 마지막 명령을 기준으로 가속을 계산한다
+    max_accel:                                  # 가속 한계 (m/s², rad/s²)
+    - 0.5
+    - 0.0
+    - 1.5
+    max_decel:                                  # 감속 한계
+    - -0.5
+    - 0.0
+    - -1.5
+    max_velocity:                               # 최고 속도
+    - 0.3
+    - 0.0
+    - 1.0
+    min_velocity:                               # 최저 속도. 첫 값이 0이라 후진하지 않는다
+    - 0.0
+    - 0.0
+    - -1.0
+    odom_topic: odom                            # 바퀴로 잰 위치와 속도
+    scale_velocities: false                     # 한 축이 한계에 걸려도 다른 축을 함께 줄이지 않는다
+    smoothing_frequency: 20.0                   # 명령을 내보내는 주기 (Hz)
+    velocity_timeout: 1.0                       # 명령이 이만큼 끊기면 멈춘다 (초)

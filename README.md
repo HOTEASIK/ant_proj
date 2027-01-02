@@ -1,14 +1,22 @@
 # ant_proj
 
 AMR 1대의 단독 주행. [`로직 요약.drawio`](<solo_research/docs/flowcharts/로직 요약.drawio>)의 **AMR(단독)** 쪽을 도면의 스크립트 구성대로 만들었다.
-시뮬레이션까지만 확인했다. **실제 로봇에서는 아직 켜 본 적이 없다.**
+주행 구성이 둘이다 (2027-01-02 기준).
+
+| 구성 | 위치 | 확인한 곳 |
+|---|---|---|
+| 도면대로 만든 주행 (`drive`, `tracker`) | `src/ant_solo/ant_solo/` | 시뮬레이션만. 실제 로봇에서는 켜 본 적이 없다 |
+| **Nav2 MPPI 주행** | `src/ant_solo/mppi/` | **실물 robot4**, LiDAR 모드, 0.15 m/s. 깊이 카메라 모드와 더 빠른 속도는 실물 확인 전 |
 
 ## 폴더
 | 폴더 | 내용 |
 |---|---|
 | `src/ant_solo/` | 단독 주행 코드, 실행 파일, 시뮬레이션 점검, 시험 |
+| `src/ant_solo/mppi/` | 실물을 달린 MPPI 주행. 아래 "MPPI 실물 주행" |
+| `src/ant_obstacle_cloud/` | 깊이 영상 → 장애물 점 (c 맵 담당) |
 | `src/ant_interfaces/` | PC 안에서만 쓰는 메시지, 서비스, 액션 |
 | `maps/` | SLAM으로 만든 지도 (2026-12-30) |
+| `docs/` | 주행 플로우차트. [코드와 실물 주행 비교](docs/2027-01-02_플로우차트_코드와실물비교.html) (코드 위치, 변수 자료형과 크기 포함. 같은 이름의 `.drawio`도 있음) |
 | `solo_research/` | 조사, 기준 문서, 도면, 실험 기록. 소개는 [`solo_research/README.md`](solo_research/README.md) |
 
 `solo_research/`에는 `COLCON_IGNORE`가 있어 빌드하지 않는다. 코드를 처음 읽는다면 `drive_logic.py`부터 본다.
@@ -39,6 +47,28 @@ PYTHONPATH=$PWD/src/ant_solo:$PWD/src/ant_solo/test:$PYTHONPATH PYTEST_DISABLE_P
 src/ant_solo/sim/sim.sh                                      # 터미널 1. "SIM: 준비됨"까지 기다림
 src/ant_solo/sim/sim.sh env /usr/bin/python3 check.py        # 터미널 2. 전체 점검
 ```
+
+## MPPI 실물 주행 (`src/ant_solo/mppi/`)
+2027-01-02에 `solo_research/experiments/mppi_tuning/real/`에서 옮겼다. 실물 robot4를 달린 구성이다. 위의 `ant_solo` 주행 노드(`drive`, `tracker`)와 **동시에 켜지 않는다.** 이름이 같은 `ant_solo/drive.py`와는 다른 프로그램이다.
+
+| 파일 | 하는 일 |
+|---|---|
+| `mppi.launch.py`, `up.py` | 지도, AMCL, Nav2(MPPI), 충돌 방지, 정지 잠금을 차례로 켬 |
+| `nav2_mppi.yaml`, `nav2_mppi_depth.yaml`, `no_backup*.xml`, `profiles/` | 설정값. `mppi_tuning/make_profiles.py`가 만든다 |
+| `drive.py` | ★ 로봇을 움직인다. 점검, 기록, 출발, 멈춤 |
+| `stop_guard.py` | 정지 담당자의 터미널 |
+| `pc_sensors.launch.py`, `depth_from_robot.py` | 깊이 영상을 PC에서 처리 |
+| `view.launch.py`, `mppi.rviz` | RViz |
+| `mcap_peek.py`, `perfmon.py`, `sysprobe.py`, `depth_snap.py`, `bag_qos.yaml` | `drive.py`가 기록할 때 씀 |
+
+처음 한 번은 다시 빌드한다: `colcon build --symlink-install --packages-select ant_solo`. 켜 둔 주행 프로그램을 끄고 한다.
+```bash
+ros2 launch ant_solo mppi.launch.py map:=$HOME/ant_proj/maps/arena_slam_20261230.yaml namespace:=robot4 lock:=true
+ros2 launch ant_solo view.launch.py namespace:=robot4
+/usr/bin/python3 src/ant_solo/mppi/stop_guard.py --robot robot4
+/usr/bin/python3 src/ant_solo/mppi/drive.py go robot <x> <y> <방향> --speed 50 --guard      # ★ 로봇이 움직인다
+```
+분석과 시험(`metrics.py`, `compare_runs.py`, `sim.sh` 등)은 `solo_research/experiments/mppi_tuning/real/`에 남아 있다. 그 폴더의 같은 이름 파일은 이곳을 가리키는 링크다. 주행 순서와 안전 수칙은 그 폴더의 `실물_비교시험.md`를 본다.
 
 ## 다른 파트와 만나는 곳
 | 이름 | 형식 | 상대 |

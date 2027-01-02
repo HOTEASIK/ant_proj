@@ -5,6 +5,7 @@
   drive:=false         위치 추정만 켠다 (로봇이 움직이지 않음)
   lock:=true           정지 잠금 노드도 이 PC에서 켠다. 실제 로봇에서는 라즈베리 파이에서 따로 켠다
   solo_planner:=false  관제의 fleet_planner.py를 쓸 때
+  base_shift_correction:=false  비교 시험용. 충돌 방지가 로봇 위치(odom)를 기다리지 않는다. 빨라지는 대신 센서 점의 위치가 덜 정확하다
 
 obstacle_cloud, obstacle_clear_cloud(깊이 카메라 → 점)를 만드는 노드는 여기서 켜지 않는다. ant_obstacle_cloud를 먼저 켠다.
 """
@@ -30,6 +31,7 @@ ARGUMENTS = {
     'solo_planner': 'true',
     'params': '',                   # 다른 설정 파일을 쓸 때
     'cache': '~/.cache/ant_maps',   # DB에서 꺼낸 지도를 두는 곳
+    'base_shift_correction': 'true',  # 충돌 방지: 센서를 잰 뒤 로봇이 움직인 만큼 점을 옮긴다
 }
 
 # tf를 로봇마다 따로 쓴다 (/robot4/tf). 두 로봇의 위치가 섞이지 않는다
@@ -46,6 +48,8 @@ def launch_setup(context):
     args = {name: context.launch_configurations[name] for name in ARGUMENTS}
     if not args['db'] and not args['map']:
         raise RuntimeError('db:=<ant.db> 또는 map:=<map.yaml>이 필요함')
+    if args['base_shift_correction'] not in ('true', 'false'):
+        raise RuntimeError('base_shift_correction은 true 또는 false')
 
     namespace = args['namespace'].strip('/')
     db = full_path(args['db'])
@@ -53,7 +57,8 @@ def launch_setup(context):
 
     def params(path):
         """설정 파일의 값을 이 로봇의 이름 아래로 넣는다."""
-        yaml_file = RewrittenYaml(source_file=path, root_key=namespace, param_rewrites={}, convert_types=True)
+        yaml_file = RewrittenYaml(source_file=path, root_key=namespace, convert_types=True,
+                                  param_rewrites={'base_shift_correction': args['base_shift_correction']})
         return ParameterFile(yaml_file, allow_substs=True)
 
     def node(package, executable, *parameters, name=None, remap=()):
@@ -75,8 +80,9 @@ def launch_setup(context):
             ros_args += ['-p', parameter]
         return ExecuteProcess(cmd=['/usr/bin/python3', path, *ros_args], output='screen')
 
-    localization_yaml = os.path.join(get_package_share_directory('turtlebot4_navigation'), 'config', 'localization.yaml')
-    solo_yaml = os.path.join(get_package_share_directory('ant_solo'), 'config', 'nav2_solo.yaml')
+    config_dir = os.path.join(get_package_share_directory('ant_solo'), 'config')
+    localization_yaml = os.path.join(config_dir, 'localization.yaml')
+    solo_yaml = os.path.join(config_dir, 'nav2_solo.yaml')
     nav_params = params(full_path(args['params']) or solo_yaml)
 
     # ---------- 1) 지도와 위치 추정 ----------

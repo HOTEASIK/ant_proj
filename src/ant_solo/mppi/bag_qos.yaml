@@ -1,0 +1,6 @@
+# rosbag이 토픽을 받는 방식. drive.py가 robot4를 실제 로봇 이름으로 바꿔 기록 옆(<기록>_qos.yaml)에 두고 쓴다
+#   history, depth: 받은 것을 200개까지 쌓아 둔다. tf는 자주 와서 적게 쌓으면 놓친다
+#   reliable: 못 받은 것을 다시 달라고 한다
+#   volatile: 기록을 켠 뒤의 것만 받는다. 옛 값까지 달라고 하면(transient_local) 그렇게 보내지 않는 노드와 연결되지 않는다
+# rosbag이 모든 노드의 tf를 받게 한다 (경기장 월드에는 형식이 다른 발행자가 섞여 있다)
+/robot4/tf: {history: keep_last, depth: 200, reliability: reliable, durability: volatile}
